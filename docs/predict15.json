@@ -1,6 +1,6 @@
 {
- "updated_at": "2026-12-06T04:42:14+00:00",
- "updated_ts": 1796532134,
+ "updated_at": "2026-12-06T04:47:12+00:00",
+ "updated_ts": 1796532432,
  "next_round": {
   "round_start_ts": 1796532300,
   "round_start_iso": "2026-12-06T04:45:00+00:00",
@@ -27,13 +27,13 @@
   "sim": null
  },
  "stats": {
-  "settled": 1814,
-  "bet_rounds": 957,
+  "settled": 1815,
+  "bet_rounds": 958,
   "bet_hits": 479,
-  "bet_rate": 0.5005224660397074,
-  "all_rounds": 1814,
+  "bet_rate": 0.5,
+  "all_rounds": 1815,
   "all_hits": 479,
-  "all_rate": 0.26405733186328556,
+  "all_rate": 0.26391184573002757,
   "signal_rates": {
    "traders": {
     "hits": 0,
@@ -42,31 +42,31 @@
    },
    "analysis": {
     "hits": 479,
-    "total": 957,
-    "rate": 0.5005224660397074
+    "total": 958,
+    "rate": 0.5
    },
    "verdict": {
     "hits": 479,
-    "total": 957,
-    "rate": 0.5005224660397074
+    "total": 958,
+    "rate": 0.5
    }
   },
   "sim": {
-   "rounds": 957,
+   "rounds": 958,
    "stake_per_round": 4.0,
    "payout_multiple": 2.0,
    "model_note": "virtual_fixed_multiple",
-   "invested": 3828.0,
+   "invested": 3832.0,
    "returned": 3832.0,
-   "pnl": 4.0,
-   "return_rate": 1.0010449320794148
+   "pnl": 0.0,
+   "return_rate": 1.0
   },
-  "coverage": 0.5281456953642384,
+  "coverage": 0.5284059569773856,
   "by_direction": {
    "UP": {
     "hits": 158,
-    "total": 330,
-    "rate": 0.47878787878787876
+    "total": 331,
+    "rate": 0.4773413897280967
    },
    "DOWN": {
     "hits": 321,
@@ -77,20 +77,20 @@
   "by_regime": {
    "scope": "v2.0-regime",
    "TREND": {
-    "rounds": 1052,
-    "directional_rounds": 1052,
-    "bets": 632,
+    "rounds": 1053,
+    "directional_rounds": 1053,
+    "bets": 633,
     "hits": 310,
-    "hit_rate": 0.49050632911392406,
+    "hit_rate": 0.48973143759873616,
     "wilson95": [
-     0.45170628381634537,
-     0.5294210913034958
+     0.4509676789697393,
+     0.5286190816941368
     ],
-    "coverage": 0.6007604562737643,
-    "sim_pnl": -48.0,
-    "ev_per_bet": -0.0759493670886076,
+    "coverage": 0.6011396011396012,
+    "sim_pnl": -52.0,
+    "ev_per_bet": -0.08214849921011058,
     "max_miss_streak": 6,
-    "current_miss_streak": 0
+    "current_miss_streak": 1
    },
    "WEAK_TREND": {
     "rounds": 377,
@@ -126,12 +126,12 @@
    }
   },
   "bet_rate_wilson95": [
-   0.4689048854287221,
-   0.532135868843366
+   0.4684009302587086,
+   0.5315990697412915
   ],
   "streaks": {
    "max_miss": 6,
-   "current_miss": 0
+   "current_miss": 1
   },
   "sample_status": "sufficient",
   "sample_threshold": 100,
@@ -181,12 +181,16 @@
     "flat": 7
    },
    "verdict": "UP",
-   "start_price": null,
-   "end_price": null,
-   "actual": null,
-   "hit": null,
-   "settled": false,
-   "sim": null
+   "start_price": 44383.0,
+   "end_price": 44142.0,
+   "actual": "DOWN",
+   "hit": false,
+   "settled": true,
+   "sim": {
+    "stake": 4.0,
+    "payout": 0.0,
+    "pnl": -4.0
+   }
   },
   {
    "round_start_ts": 1796530500,
