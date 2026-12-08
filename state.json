@@ -7596,12 +7596,6 @@
   ],
   "equity_history": [
     {
-      "timestamp": "2026-11-28T01:15:30.757991+00:00",
-      "equity": 67.29583728439256,
-      "marked_equity": 67.29583728439256,
-      "price": 60057.5
-    },
-    {
       "timestamp": "2026-11-28T01:30:47.319631+00:00",
       "equity": 67.29583728439256,
       "marked_equity": 67.29583728439256,
@@ -13594,6 +13588,12 @@
       "equity": 30.093173951198224,
       "marked_equity": 30.093173951198224,
       "price": 47330.5
+    },
+    {
+      "timestamp": "2026-12-08T05:15:30.616614+00:00",
+      "equity": 30.093173951198224,
+      "marked_equity": 30.093173951198224,
+      "price": 47356.5
     }
   ],
   "position": null,
@@ -15196,7 +15196,7 @@
           "side": null,
           "szi": 0.0,
           "entry_px": null,
-          "updated_ts": 1796706046
+          "updated_ts": 1796706929
         },
         "auto_disabled": false,
         "disabled_reason": null,
@@ -15256,7 +15256,7 @@
           "side": "LONG",
           "szi": 26.729,
           "entry_px": 67290.7,
-          "updated_ts": 1796706046
+          "updated_ts": 1796706929
         },
         "auto_disabled": false,
         "disabled_reason": null,
@@ -15276,7 +15276,7 @@
           "side": null,
           "szi": 0.0,
           "entry_px": null,
-          "updated_ts": 1796706046
+          "updated_ts": 1796706929
         },
         "auto_disabled": false,
         "disabled_reason": null,
@@ -15356,7 +15356,7 @@
           "side": null,
           "szi": 0.0,
           "entry_px": null,
-          "updated_ts": 1796706046
+          "updated_ts": 1796706929
         },
         "auto_disabled": false,
         "disabled_reason": null,
@@ -15373,10 +15373,10 @@
       "0x6bbeaa7c0668557ac6c81b63d4451647db962b76": {
         "label": "HL-2B76",
         "snapshot": {
-          "side": "SHORT",
-          "szi": -3.0,
-          "entry_px": 47458.0,
-          "updated_ts": 1796706046
+          "side": null,
+          "szi": 0.0,
+          "entry_px": null,
+          "updated_ts": 1796706929
         },
         "auto_disabled": false,
         "disabled_reason": null,
@@ -15394,11 +15394,11 @@
     "current": {
       "fetched": 5,
       "long_count": 1,
-      "short_count": 1,
-      "flat_count": 3,
-      "positioned": 2,
-      "long_ratio": 0.5,
-      "short_ratio": 0.5,
+      "short_count": 0,
+      "flat_count": 4,
+      "positioned": 1,
+      "long_ratio": 1.0,
+      "short_ratio": 0.0,
       "valid": true,
       "members": [
         {
@@ -15424,10 +15424,10 @@
         {
           "address": "0x6bbeaa7c0668557ac6c81b63d4451647db962b76",
           "label": "HL-2B76",
-          "side": "SHORT"
+          "side": null
         }
       ],
-      "ts": 1796706046,
+      "ts": 1796706929,
       "enabled_pool": 5
     }
   },
@@ -18435,11 +18435,11 @@
     "last_bar_t": {
       "G": 1796702400000,
       "H": 1796688000000,
-      "I": 1796705100000,
-      "J": 1796705100000,
-      "K": 1796705100000,
-      "L": 1796705100000,
-      "M": 1796705100000
+      "I": 1796706000000,
+      "J": 1796706000000,
+      "K": 1796706000000,
+      "L": 1796706000000,
+      "M": 1796706000000
     },
     "next_id": 76,
     "events": [
@@ -19345,7 +19345,7 @@
       }
     ],
     "last_error": null,
-    "updated_at": "2026-12-08T05:00:47.749306+00:00"
+    "updated_at": "2026-12-08T05:15:30.544408+00:00"
   },
   "risk_shadow": {
     "version": 1,
@@ -19632,14 +19632,14 @@
   "entry_funnel": {
     "version": 1,
     "started_at": "2026-11-20T04:00:51.583397+00:00",
-    "cycles_evaluated": 1774,
+    "cycles_evaluated": 1775,
     "context_cycles": {
-      "flat": 1403,
+      "flat": 1404,
       "position_open": 371,
       "event_blocked": 20,
       "dd_band_10": 48,
       "dd_band_20": 665,
-      "dd_band_30": 1027
+      "dd_band_30": 1028
     },
     "by_setup": {
       "A": {
@@ -19647,7 +19647,7 @@
         "gate_rejected": {
           "score": 0,
           "cost": 0,
-          "other": 3548
+          "other": 3550
         },
         "selected": 0,
         "blocked": {
@@ -19665,7 +19665,7 @@
         "gate_rejected": {
           "score": 2,
           "cost": 0,
-          "other": 3545
+          "other": 3547
         },
         "selected": 1,
         "blocked": {
@@ -19683,7 +19683,7 @@
         "gate_rejected": {
           "score": 0,
           "cost": 2,
-          "other": 3546
+          "other": 3548
         },
         "selected": 0,
         "blocked": {
@@ -19701,7 +19701,7 @@
         "gate_rejected": {
           "score": 5,
           "cost": 2,
-          "other": 3510
+          "other": 3512
         },
         "selected": 13,
         "blocked": {
@@ -19762,17 +19762,17 @@
       "F/SHORT|高ボラティリティで方向が揃っていない": 87,
       "A/SHORT|押し目/戻りが未形成": 233,
       "F/SHORT|ADX不足（高ボラティリティ時）": 39,
-      "A/LONG|レジーム不一致": 834,
-      "B/LONG|レンジレジームではブレイクアウト禁止": 561,
-      "C/LONG|RSI/BB極値でない": 363,
-      "F/LONG|レジーム不一致（確立したトレンド限定）": 1313,
-      "A/SHORT|レジーム不一致": 803,
-      "B/SHORT|レンジレジームではブレイクアウト禁止": 561,
+      "A/LONG|レジーム不一致": 835,
+      "B/LONG|レンジレジームではブレイクアウト禁止": 562,
+      "C/LONG|RSI/BB極値でない": 364,
+      "F/LONG|レジーム不一致（確立したトレンド限定）": 1314,
+      "A/SHORT|レジーム不一致": 804,
+      "B/SHORT|レンジレジームではブレイクアウト禁止": 562,
       "C/SHORT|RSI/BB極値でない": 339,
-      "F/SHORT|レジーム不一致（確立したトレンド限定）": 1282,
+      "F/SHORT|レジーム不一致（確立したトレンド限定）": 1283,
       "C/SHORT|ゾーン端に未到達": 168,
       "C/LONG|ゾーン端に未到達": 112,
-      "C/SHORT|反転トリガー未発生": 31,
+      "C/SHORT|反転トリガー未発生": 32,
       "C/SHORT|対向ゾーンまでの距離が1.5R未満": 22,
       "C/LONG|反転トリガー未発生": 49,
       "C/LONG|対向ゾーンまでの距離が1.5R未満": 36,
@@ -21970,12 +21970,12 @@
       },
       "2026-12-08": {
         "context_cycles": {
-          "flat": 22,
+          "flat": 23,
           "position_open": 0,
           "event_blocked": 0,
           "dd_band_10": 0,
           "dd_band_20": 0,
-          "dd_band_30": 22
+          "dd_band_30": 23
         },
         "by_setup": {
           "A": {
@@ -21983,7 +21983,7 @@
             "gate_rejected": {
               "score": 0,
               "cost": 0,
-              "other": 44
+              "other": 46
             },
             "selected": 0,
             "blocked": {
@@ -22001,7 +22001,7 @@
             "gate_rejected": {
               "score": 0,
               "cost": 0,
-              "other": 44
+              "other": 46
             },
             "selected": 0,
             "blocked": {
@@ -22019,7 +22019,7 @@
             "gate_rejected": {
               "score": 0,
               "cost": 0,
-              "other": 44
+              "other": 46
             },
             "selected": 0,
             "blocked": {
@@ -22037,7 +22037,7 @@
             "gate_rejected": {
               "score": 0,
               "cost": 0,
-              "other": 44
+              "other": 46
             },
             "selected": 0,
             "blocked": {
@@ -22244,14 +22244,10 @@
     "version": "REV_ENGINE_V1_2026-11-21",
     "enabled": true,
     "start_equity": 78.21394105837564,
-    "virtual_equity": 41.45504102693479,
+    "virtual_equity": 42.397455563814226,
     "peak_equity": 133.7507014049639,
-    "last_bar_t": 1796705100000,
+    "last_bar_t": 1796706000000,
     "oi_history": [
-      {
-        "ts": 1796647500,
-        "oi": 47178.69276
-      },
       {
         "ts": 1796648400,
         "oi": 46705.6448
@@ -22503,6 +22499,10 @@
       {
         "ts": 1796705100,
         "oi": 46602.80536
+      },
+      {
+        "ts": 1796706000,
+        "oi": 46324.84834
       }
     ],
     "active_events": {
@@ -22513,7 +22513,7 @@
         "start_time": "2026-12-08T03:30:00+00:00",
         "ref_price": 47073.0,
         "extreme": 46535.0,
-        "bars_active": 6,
+        "bars_active": 7,
         "alpha_fired": false,
         "alpha_attempted": false,
         "beta_fired": false,
@@ -22534,7 +22534,7 @@
         "stages_seen": [
           "candidate"
         ],
-        "track_high": 47350.0,
+        "track_high": 47439.0,
         "track_low": 46892.0,
         "fire_failures": []
       },
@@ -22545,7 +22545,7 @@
         "start_time": "2026-12-08T02:30:00+00:00",
         "ref_price": 47075.0,
         "extreme": 47472.0,
-        "bars_active": 10,
+        "bars_active": 11,
         "alpha_fired": false,
         "alpha_attempted": false,
         "beta_fired": false,
@@ -22577,18 +22577,18 @@
         "r_distance": 457.9346631901426,
         "risk_usd": 4.855708254084779,
         "quantity": 0.008874856572919025,
-        "qty_remaining": 0.008874856572919025,
+        "qty_remaining": 0.006656142429689269,
         "margin_used": 10.415839454003716,
         "leverage": 40.0,
-        "tp1_done": false,
+        "tp1_done": true,
         "tp2_done": false,
-        "hit_1r_t": null,
+        "hit_1r_t": 1796706000000,
         "hit_15r_t": null,
-        "bars_held": 6,
-        "mfe_r": 0.8835601069840834,
+        "bars_held": 7,
+        "mfe_r": 1.0779109765600903,
         "mae_r": -0.1165825701598616,
-        "realized_pnl": -0.20831678908007434,
-        "fees_paid": 0.20831678908007434,
+        "realized_pnl": 0.734097747799357,
+        "fees_paid": 0.2608934819649751,
         "score": 69.53353871384112,
         "score_raw": 69.53353871384112,
         "score_breakdown": {
@@ -29568,7 +29568,7 @@
     "events_total": 229,
     "unfilled_total": 170,
     "last_error": null,
-    "updated_at": "2026-12-08T04:45:00+00:00"
+    "updated_at": "2026-12-08T05:00:00+00:00"
   },
   "rev2": {
     "version": "REV_ENGINE_V2_2026-11-22",
@@ -29577,12 +29577,8 @@
     "start_equity": 78.21394105837564,
     "virtual_equity": -0.01857328283257522,
     "peak_equity": 78.21394105837564,
-    "last_bar_t": 1796705100000,
+    "last_bar_t": 1796706000000,
     "oi_history": [
-      {
-        "ts": 1796647500,
-        "oi": 47178.69276
-      },
       {
         "ts": 1796648400,
         "oi": 46705.6448
@@ -29834,6 +29830,10 @@
       {
         "ts": 1796705100,
         "oi": 46602.80536
+      },
+      {
+        "ts": 1796706000,
+        "oi": 46324.84834
       }
     ],
     "initialized": true,
@@ -29853,7 +29853,7 @@
           "trough": 47628.0
         },
         "extreme": 46535.0,
-        "bars_active": 22,
+        "bars_active": 23,
         "track_high": 48035.0,
         "track_low": 46535.0,
         "fav16": 0.8418356636016311,
@@ -30014,7 +30014,7 @@
           "trough": 47116.0
         },
         "extreme": 47534.0,
-        "bars_active": 19,
+        "bars_active": 20,
         "track_high": 47534.0,
         "track_low": 46535.0,
         "fav16": 1.272939429298825,
@@ -61428,7 +61428,7 @@
     ],
     "candidates_total": 167,
     "last_error": null,
-    "updated_at": "2026-12-08T04:45:00+00:00"
+    "updated_at": "2026-12-08T05:00:00+00:00"
   },
   "rev_eval": {
     "version": "REV_EVAL_V1",
@@ -95120,8 +95120,8 @@
       ]
     },
     "pending_trades": {},
-    "last_bar_t": 1796705100000,
+    "last_bar_t": 1796706000000,
     "last_error": null,
-    "updated_at": "2026-12-08T04:45:00+00:00"
+    "updated_at": "2026-12-08T05:00:00+00:00"
   }
 }
