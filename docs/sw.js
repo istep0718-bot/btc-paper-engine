@@ -1,5 +1,5 @@
-// NEO TERMINAL service worker: shell cache + network-first data
-const CACHE = "neo-terminal-v1";
+// NEO TERMINAL service worker: network-first shell + data, cache fallback
+const CACHE = "neo-terminal-v2";
 const SHELL = ["./", "./index.html", "./assets-data.js", "./manifest.json", "./icon.svg"];
 self.addEventListener("install", e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).then(() => self.skipWaiting()));
@@ -9,8 +9,11 @@ self.addEventListener("activate", e => {
 });
 self.addEventListener("fetch", e => {
   const url = new URL(e.request.url);
-  if (url.pathname.endsWith(".json")) {
-    // data JSON: always network first, fall back to cache
+  const isData = url.pathname.endsWith(".json");
+  const isShell = e.request.mode === "navigate" || url.pathname.endsWith(".html") || url.pathname.endsWith("/btc-paper-engine/") || url.pathname.endsWith("/btc-paper-engine");
+  if (isData || isShell) {
+    // shell and data: network first so page fixes and numbers always
+    // arrive fresh; fall back to cache only when offline
     e.respondWith(fetch(e.request).then(r => {
       const copy = r.clone();
       caches.open(CACHE).then(c => c.put(e.request, copy));
