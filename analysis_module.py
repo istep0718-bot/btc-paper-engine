@@ -214,6 +214,20 @@ def build(data):
                 sup_c.append({"price": a["support"]["price"], "source": a["support"]["source"]})
     nres = nearest(res_c, price, above=True)
     nsup = nearest(sup_c, price, above=False)
+    # take-profit target: the nearest level at least one typical 4h move
+    # away from the current price. A level the price is already sitting on
+    # (e.g. an engine support 0.04% below price) is not a usable target, so
+    # it is skipped on purpose and the basis text says so. Falls back to
+    # the plain nearest level when nothing is far enough away.
+    med4h = tfs["4h"]["expected_range_pct"]["typical"] if tfs.get("4h") else None
+    min_gap = (med4h / 100.0) if med4h else 0.005
+    tp_sup = nearest([c for c in sup_c if c["price"] < price * (1 - min_gap)],
+                     price, above=False) or nsup
+    tp_res = nearest([c for c in res_c if c["price"] > price * (1 + min_gap)],
+                     price, above=True) or nres
+    tp_rule = (f"利確目安＝現在値から短期・4時間足の想定変動幅（中央値 "
+               f"{med4h:.2f}%）以上離れた最初の水準" if med4h
+               else "利確目安＝現在値から0.5%以上離れた最初の水準")
     breakdown = [{
         "timeframe": tf,
         "trend": tfs[tf]["trend"],
@@ -228,17 +242,17 @@ def build(data):
     if overall == "long":
         rec = {"side": "long",
                "entry": nsup["price"] if nsup else None,
-               "take_profit": nres["price"] if nres else None,
+               "take_profit": tp_res["price"] if tp_res else None,
                "basis": (f"押し目買い目安＝直近サポート {nsup['source']}" if nsup else "")
-                        + (f" / 利確目安＝直近抵抗線 {nres['source']}" if nres else ""),
+                        + (f" / {tp_rule} {tp_res['source']}" if tp_res else ""),
                "note": "参考目安（表示専用）。発注には接続していない。"}
         scenarios = {"primary": rec}
     elif overall == "short":
         rec = {"side": "short",
                "entry": nres["price"] if nres else None,
-               "take_profit": nsup["price"] if nsup else None,
+               "take_profit": tp_sup["price"] if tp_sup else None,
                "basis": (f"戻り売り目安＝直近抵抗線 {nres['source']}" if nres else "")
-                        + (f" / 利確目安＝直近サポート {nsup['source']}" if nsup else ""),
+                        + (f" / {tp_rule} {tp_sup['source']}" if tp_sup else ""),
                "note": "参考目安（表示専用）。発注には接続していない。"}
         scenarios = {"primary": rec}
     else:
@@ -256,7 +270,7 @@ def build(data):
                             "basis": f"サポート {nsup['source']} までの下落" if nsup else ""},
             "short_on_rally": {"side": "short",
                                "entry": nres["price"] if nres else None,
-                               "take_profit": nsup["price"] if nsup else None,
+                               "take_profit": tp_sup["price"] if tp_sup else None,
                                "basis": "抵抗線付近での戻り売り目安"},
         }
     confidence = {
