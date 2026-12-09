@@ -85,6 +85,7 @@ nav#tabs button.on .ic{filter:none}
 .lvbox .n{font-size:11px;color:var(--dim);line-height:1.5}
 .stance{margin-top:12px;border-radius:14px;padding:13px;text-align:center;border:1px solid var(--line);background:linear-gradient(180deg,rgba(0,240,255,.10),rgba(255,43,214,.05))}
 .stance .big{font-size:26px;font-weight:900;letter-spacing:.12em}
+.stance .big .bigsub{display:block;font-size:13px;font-weight:700;letter-spacing:.25em;color:var(--dim);margin-top:4px}
 .stance .why{font-size:12px;color:var(--dim);margin-top:5px;line-height:1.6}
 table{width:100%;border-collapse:collapse;font-size:12px}
 th,td{padding:6px 4px;border-bottom:1px solid rgba(0,240,255,.09);text-align:right;font-variant-numeric:tabular-nums}
@@ -253,13 +254,25 @@ function engineLevels(){
   if(f.swing_high)out.res.push({p:f.swing_high,src:"直近スイングハイ"});
   if(f.swing_low)out.sup.push({p:f.swing_low,src:"直近スイングロー"});
   return out}
-function nearestLevels(tfA){
-  const price=DATA.price,eng=engineLevels();
+function levelCands(tfA){
+  const eng=engineLevels();
   const resCand=[...eng.res],supCand=[...eng.sup];
   if(tfA){if(tfA.res)resCand.push({p:tfA.res.p,src:TF_LABEL[tfA.tf]+"の過去の高値帯（"+tfA.res.n+"回タッチ）"});
     if(tfA.sup)supCand.push({p:tfA.sup.p,src:TF_LABEL[tfA.tf]+"の過去の安値帯（"+tfA.sup.n+"回タッチ）"})}
+  return{resCand,supCand}}
+function nearestLevels(tfA){
+  const price=DATA.price,{resCand,supCand}=levelCands(tfA);
   const res=resCand.filter(x=>x.p>price*1.0005).sort((a,b)=>a.p-b.p)[0]||null;
   const sup=supCand.filter(x=>x.p<price*0.9995).sort((a,b)=>b.p-a.p)[0]||null;
+  return{res,sup}}
+/* take-profit target: nearest level at least one typical 4h move away from
+   the current price (a level the price is already sitting on is not a
+   usable target). Mirrors analysis_module.py. */
+function tpLevels(tfA,med){
+  const price=DATA.price,{resCand,supCand}=levelCands(tfA);
+  const gap=((med||0.5)/100);
+  const res=resCand.filter(x=>x.p>price*(1+gap)).sort((a,b)=>a.p-b.p)[0]||null;
+  const sup=supCand.filter(x=>x.p<price*(1-gap)).sort((a,b)=>b.p-a.p)[0]||null;
   return{res,sup}}
 function localAnalysis(){
   const tfs={};for(const tf of TFS){const a=tfAnalysis(tf);if(a)tfs[tf]=a}
@@ -408,7 +421,9 @@ function renderChartTab(){
   let rec=null,reason="";
   if(AN&&AN.stance){reason=AN.stance.reason||"";rec=AN.recommended_limits}
   const lvA=nearestLevels(tfs["4h"]||tfs["1d"]);
-  const stLabel=stance==="long"?"ロング（買い目線）":stance==="short"?"ショート（売り目線）":"待ち（様子見）";
+  const stMain=stance==="long"?"ロング":stance==="short"?"ショート":"待ち";
+  const stSub=stance==="long"?"（買い目線）":stance==="short"?"（売り目線）":"（様子見）";
+  const stLabel=stMain+"<span class='bigsub'>"+stSub+"</span>";
   const stColor=stance==="long"?"var(--grn)":stance==="short"?"var(--red)":"var(--gold)";
   const bd=TFS.map(tf=>{const x=tfs[tf];if(!x)return"";const st=x.trend==="上昇"?"ロング寄り":x.trend==="下降"?"ショート寄り":"待ち";
     return TF_SHORT[tf]+" "+st}).filter(Boolean).join(" ／ ");
@@ -422,8 +437,10 @@ function renderChartTab(){
       html+="<div class='note' style='text-align:left'>おすすめ指値（参考）: エントリー目安 <b style='color:var(--txt)'>"+fmtP(rec.entry)+"</b> / 利確目安 <b style='color:var(--txt)'>"+fmtP(rec.take_profit)+"</b><br>根拠: "+(rec.basis||"")+"</div>";
     }
   }else if(lvA.res||lvA.sup){
-    if(stance==="long")html+="<div class='note' style='text-align:left'>おすすめ指値（参考）: 押し目買い目安 "+fmtP(lvA.sup&&lvA.sup.p)+"（直近サポート付近）/ 利確目安 "+fmtP(lvA.res&&lvA.res.p)+"（直近抵抗線）。根拠: "+((lvA.sup&&lvA.sup.src)||"")+"</div>";
-    else if(stance==="short")html+="<div class='note' style='text-align:left'>おすすめ指値（参考）: 戻り売り目安 "+fmtP(lvA.res&&lvA.res.p)+"（直近抵抗線付近）/ 利確目安 "+fmtP(lvA.sup&&lvA.sup.p)+"（直近サポート）。根拠: "+((lvA.res&&lvA.res.src)||"")+"</div>";
+    const tpA=tpLevels(tfs["4h"]||tfs["1d"],(tfs["4h"]||{}).medMove);
+    const tpRes=tpA.res||lvA.res,tpSup=tpA.sup||lvA.sup;
+    if(stance==="long")html+="<div class='note' style='text-align:left'>おすすめ指値（参考）: 押し目買い目安 "+fmtP(lvA.sup&&lvA.sup.p)+"（直近サポート付近）/ 利確目安 "+fmtP(tpRes&&tpRes.p)+"（現在値から想定変動幅以上離れた直近抵抗線）。根拠: "+((tpRes&&tpRes.src)||"")+"</div>";
+    else if(stance==="short")html+="<div class='note' style='text-align:left'>おすすめ指値（参考）: 戻り売り目安 "+fmtP(lvA.res&&lvA.res.p)+"（直近抵抗線付近）/ 利確目安 "+fmtP(tpSup&&tpSup.p)+"（現在値から想定変動幅以上離れた直近サポート）。根拠: "+((tpSup&&tpSup.src)||"")+"</div>";
     else html+="<div class='note' style='text-align:left'>参考指値（様子見）: 抵抗線 "+fmtP(lvA.res&&lvA.res.p)+" を上抜けたらロング検討圏／サポート "+fmtP(lvA.sup&&lvA.sup.p)+" まで下がったら押し目検討圏。根拠: "+((lvA.res&&lvA.res.src)||"")+"</div>";
   }
   html+="<div class='note'>※ AI考察は表示専用の機械計算です。エンジンの発注・シグナルには接続していません。指値は参考目安であり、利益を約束するものではありません。</div></div>";
