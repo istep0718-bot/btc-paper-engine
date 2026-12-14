@@ -298,6 +298,37 @@ Design pillars (fixing V19.x fatal flaws):
     is swallowed. MEASUREMENT ONLY. Entry logic, risk and
     exits for setups A-F, shadow G-M, REV V1 and REV V2 are
     unchanged from V20.17.
+  * V20.19 (owner-approved 2026-12-15, after Gemini review and
+    round-trip aggregation): sizing-bug fix, three points only.
+    (1) The V20.12 margin floor clamp (raised_min, margin forced
+    up to 25% of equity) is abolished and base risk is fixed at
+    1.0% of equity (RISK_PER_TRADE 0.05 -> 0.01; DD throttle and
+    other multipliers only ever scale DOWN from 1%). Aggregation
+    showed the strategy is ~breakeven in R (overall EV +0.008R,
+    setup F +0.153R) while raised_min inflated effective risk
+    to a median 6.18% / max 67.49% and destroyed dollar equity.
+    Margin is now the isolated-margin requirement
+    notional * max(1/LEVERAGE, sl_pct*1.5 + 0.0125), so the
+    liquidation distance stays ~1.5x the stop distance plus the
+    maintenance margin; wide stops post more margin instead of
+    being skipped. Entries are skipped only when required
+    margin exceeds 25% of equity (or notional < $10, as before).
+    (2) Cost filter: candidates whose stop distance is < 0.70%
+    of entry price are skipped (past 47 round trips: SL<0.70%
+    was 21 trades, EV -0.066R, fees 0.144R/trade). Existing
+    2.0x/1.5x cost filters unchanged. Shadow G-M do not share
+    _finalize_candidate, so their measurement series is intact.
+    (3) EXIT-A shadow comparison continues unchanged in the
+    external exit_lab (frozen definition); promotion criterion
+    is pre-registered there, not in this file.
+    Entry RSI / ATR percentile are now recorded on candidate,
+    position and trade records. Entry logic, exits, scoring,
+    regime and transport are otherwise frozen. Applies to new
+    entries only; open positions are untouched.
+    Pre-registered failure criterion: if any of the first 20
+    round trips after this build shows effective risk > 1.2%,
+    it is an implementation bug and sizing must be stopped and
+    fixed immediately.
 """
 
 import json
@@ -307,7 +338,7 @@ import urllib.request
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
-BUILD = "BTC_PAPER_V20_18_PRO_2026-11-22"
+BUILD = "BTC_PAPER_V20_19_PRO_2026-12-15"
 API = "https://api.hyperliquid.xyz/info"
 COIN = "BTC"
 
@@ -324,19 +355,26 @@ INITIAL_EQUITY = 100.0
 # Fixed leverage (position size is risk-based; leverage only sizes margin).
 LEVERAGE = 40.0
 
-# Unified effective risk per trade: 5% of equity at full stop-out
-# (including estimated round-trip costs), before the margin band clamp
-# below. The clamp can raise the effective risk above this when the
-# risk-based size falls under the margin floor.
-RISK_PER_TRADE = 0.05
+# Unified effective risk per trade (V20.19, 2026-12-15): 1.0% of
+# equity at full stop-out (including estimated round-trip costs).
+# DD throttle and other risk multipliers only ever scale DOWN from
+# this base, so effective risk can never exceed 1.0% on new entries.
+RISK_PER_TRADE = 0.01
 
-# Simulated margin allocation band (V20.12, 2026-11-12 owner decision):
-# after risk-based sizing, the final margin of every NEW position is
-# clamped into [MIN_MARGIN_FRACTION, MAX_MARGIN_FRACTION] of current
-# equity, so the margin always lands between 25% and 50% of equity.
-# Positions opened before V20.12 are untouched.
-MIN_MARGIN_FRACTION = 0.25
-MAX_MARGIN_FRACTION = 0.50
+# Margin model (V20.19): the V20.12 margin band clamp is abolished.
+# There is no margin floor (MIN_MARGIN_FRACTION = 0); quantity comes
+# from the risk budget alone. Allocated isolated margin is
+#   notional * max(1/LEVERAGE, sl_distance_pct*1.5 + 0.0125)
+# (0.0125 = maintenance margin rate), keeping the liquidation
+# distance at ~1.5x the stop distance plus maintenance margin.
+# An entry is skipped only when that required margin would exceed
+# MAX_MARGIN_FRACTION (25%) of equity.
+MIN_MARGIN_FRACTION = 0.0
+MAX_MARGIN_FRACTION = 0.25
+MAINTENANCE_MARGIN_RATE = 0.0125
+# Cost filter (V20.19): skip candidates whose stop distance is
+# narrower than this fraction of entry price (fees dominate).
+MIN_SL_DISTANCE_PCT = 0.0070
 
 FEE_RATE = 0.0005            # taker fee per side (paper model)
 SLIPPAGE_RATE = 0.0002       # base slippage per side
@@ -2023,6 +2061,14 @@ def _finalize_candidate(ctx, side, setup, stop_anchor, breakdown_extra=None):
             f"{cost_mult:g}倍未満）"
         )
 
+    # V20.19 cost filter: a stop narrower than 0.70% of entry price
+    # lets round-trip fees dominate the trade (aggregation
+    # 2026-12-15: SL<0.70% EV -0.066R, fees 0.144R/trade).
+    if distance / entry < MIN_SL_DISTANCE_PCT:
+        return None, (
+            "コストフィルター（損切り幅が価格の0.70%未満）"
+        )
+
     # Zone room: never enter with < 1.5R of room to the opposing zone.
     # (Setup D opts out via _finalize_candidate_no_zone: the source
     # trader's own analysis replaces this gate.)
@@ -2062,6 +2108,9 @@ def _finalize_candidate(ctx, side, setup, stop_anchor, breakdown_extra=None):
             "be_price": entry + sign * entry * ROUND_TRIP_COST_RATE,
         },
         "zone_room_r": room_r,
+        "entry_rsi": ctx.get("rsi"),
+        "atr_percentile": ctx.get("atr_percentile"),
+        "sl_distance_pct": distance / entry,
         "support": structure["support"],
         "resistance": structure["resistance"],
         "atr": av,
@@ -4152,6 +4201,16 @@ def unrealized_net(pos, price):
 
 
 def size_position(equity, entry, stop, risk_fraction):
+    """Risk-budget sizing (V20.19).
+
+    Quantity is exactly risk_budget / (stop distance + round-trip
+    cost per unit); nothing raises it afterwards (the V20.12
+    raised_min margin-floor clamp is abolished). Allocated isolated
+    margin is notional * max(1/LEVERAGE, sl_pct*1.5 + maintenance),
+    so liquidation distance ~= 1.5x stop distance + maintenance.
+    Returns None (entry skipped) when required margin would exceed
+    MAX_MARGIN_FRACTION of equity.
+    """
     distance = abs(entry - stop)
     risk_budget = max(0.0, equity) * risk_fraction
 
@@ -4160,50 +4219,39 @@ def size_position(equity, entry, stop, risk_fraction):
     if equity <= 0 or distance <= 0 or estimated_cost_per_unit <= 0:
         return None
 
-    risk_quantity = risk_budget / estimated_cost_per_unit
-
-    max_margin_quantity = (
-        equity * MAX_MARGIN_FRACTION * LEVERAGE / entry
-    )
-    min_margin_quantity = (
-        equity * MIN_MARGIN_FRACTION * LEVERAGE / entry
-    )
-
-    # V20.12: clamp the final margin into the 25%-50% equity band.
-    # The risk-based quantity (with DD throttle etc. already applied
-    # via risk_fraction) is capped at the band top, then raised to the
-    # band floor when it falls below it.
-    quantity = min(risk_quantity, max_margin_quantity)
-    quantity = max(quantity, min_margin_quantity)
-
+    quantity = risk_budget / estimated_cost_per_unit
     if quantity <= 0:
         return None
 
     notional = quantity * entry
+    sl_distance_pct = distance / entry
+    margin_required = notional * max(
+        1.0 / LEVERAGE,
+        sl_distance_pct * 1.5 + MAINTENANCE_MARGIN_RATE,
+    )
+    if margin_required > equity * MAX_MARGIN_FRACTION:
+        return None
 
     planned_risk = quantity * estimated_cost_per_unit
 
-    # V20.15: sizing provenance for the real-risk monitor. The
-    # calculation above is unchanged; only the returned record grows.
-    if quantity > risk_quantity:
-        clamp_action = "raised_min"
-    elif quantity < risk_quantity:
-        clamp_action = "capped_max"
-    else:
-        clamp_action = "none"
-
     return {
         "quantity": quantity,
-        "margin_used": notional / LEVERAGE,
+        "margin_used": margin_required,
+        "margin_required_usd": margin_required,
         "notional": notional,
         "planned_risk": planned_risk,
         "effective_risk_pct": planned_risk / equity * 100,
         "risk_budget_usd": risk_budget,
-        "risk_quantity_pre_clamp": risk_quantity,
-        "clamp_action": clamp_action,
+        "risk_quantity_pre_clamp": quantity,
+        "clamp_action": "none",
         "cost_per_unit": estimated_cost_per_unit,
         "distance": distance,
         "cost_rate_part": entry * ROUND_TRIP_COST_RATE,
+        "sl_distance_pct": sl_distance_pct,
+        "est_cost_r": ROUND_TRIP_COST_RATE / sl_distance_pct,
+        "liquidation_distance_pct": (
+            margin_required / notional - MAINTENANCE_MARGIN_RATE
+        ),
     }
 
 
@@ -4374,6 +4422,8 @@ def close_position(s, price, reason, fraction=1.0, extra_slippage=0.0,
         "mae_r": f(pos.get("mae_r")),
         "r_multiple": r_multiple,
         "zone_room_r": pos.get("zone_room_r"),
+        "entry_rsi": pos.get("entry_rsi"),
+        "atr_percentile": pos.get("atr_percentile"),
         "event_spanned": bool(pos.get("event_spanned")),
         "event_spanned_names": pos.get("event_spanned_names", []),
         "entry_event_within_24h": pos.get("entry_event_within_24h"),
@@ -5045,7 +5095,7 @@ def open_position(s, candidate, candle_ts, risk_multiplier=1.0,
         s["equity"], entry, stop, RISK_PER_TRADE * risk_multiplier
     )
     if not sizing:
-        return False, "数量計算失敗"
+        return False, "数量計算失敗（必要証拠金が口座の25%超など）"
 
     quantity = sizing["quantity"]
     notional = sizing["notional"]
@@ -5088,6 +5138,8 @@ def open_position(s, candidate, candle_ts, risk_multiplier=1.0,
         "origin_build": BUILD,
         "targets": candidate["targets"],
         "zone_room_r": candidate.get("zone_room_r"),
+        "entry_rsi": candidate.get("entry_rsi"),
+        "atr_percentile": candidate.get("atr_percentile"),
         "source_trader": candidate.get("source_trader"),
         "source_trader_label": candidate.get("source_trader_label"),
         "source_entry_price": candidate.get("source_entry_price"),
@@ -5155,6 +5207,12 @@ def open_position(s, candidate, candle_ts, risk_multiplier=1.0,
             "risk_quantity_pre_clamp"
         ),
         "clamp_action": sizing.get("clamp_action"),
+        "sl_distance_pct": sizing.get("sl_distance_pct"),
+        "est_cost_r": sizing.get("est_cost_r"),
+        "margin_required_usd": sizing.get("margin_required_usd"),
+        "liquidation_distance_pct": sizing.get(
+            "liquidation_distance_pct"
+        ),
         "dd_pct_at_entry": current_drawdown_pct(s, entry_equity),
     }
     _risk_shadow_record_entry(s)
