@@ -4,7 +4,7 @@
     "agreement_ratio": 0.25,
     "summary": "4時間軸中 0 軸が総合スタンスと一致。この値は時間軸間の一致度という機械的な指標であり、予測の的中確率ではない。"
   },
-  "data_generated_at": "2026-12-22T20:30:45.515886+00:00",
+  "data_generated_at": "2026-12-22T20:45:37.220138+00:00",
   "data_source": "docs/data.json (Hyperliquid candleSnapshot + engine signal/fibonacci)",
   "data_window": {
     "timeframes": {
@@ -31,19 +31,19 @@
     }
   },
   "disclaimer": "AI考察は実データからの機械計算による表示専用の参考情報であり、断定・利益の約束ではない。エンジンの発注・シグナル生成には接続していない。",
-  "generated_at": "2026-12-22T20:30:46.982106+00:00",
+  "generated_at": "2026-12-22T20:45:38.734383+00:00",
   "module": "btc-paper-analysis-module",
   "nearest_levels": {
     "resistance": {
-      "price": 46474.0,
-      "source": "短期・4時間足の過去の高値帯（1回タッチ）"
+      "price": 47000.0,
+      "source": "エンジン算出の直近レジスタンス"
     },
     "support": {
       "price": 46298.26,
       "source": "フィボナッチ 0.382（スイング 44456.0→47437.0）"
     }
   },
-  "price": 46344.5,
+  "price": 46719.5,
   "recommended_limits": {
     "basis": "様子見のため単一の指値は出さず、上下両シナリオを併記する。",
     "entry": null,
@@ -54,8 +54,8 @@
   "regime": "HIGH_VOLATILITY",
   "scenarios": {
     "long_on_breakout": {
-      "basis": "抵抗線 短期・4時間足の過去の高値帯（1回タッチ） の上抜け",
-      "breakout_above": 46474.0,
+      "basis": "抵抗線 エンジン算出の直近レジスタンス の上抜け",
+      "breakout_above": 47000.0,
       "side": "long",
       "take_profit": null
     },
@@ -73,9 +73,9 @@
     },
     "short_on_rally": {
       "basis": "抵抗線付近での戻り売り目安",
-      "entry": 46474.0,
+      "entry": 47000.0,
       "side": "short",
-      "take_profit": 45946.5
+      "take_profit": 46298.26
     }
   },
   "schema_version": "1.0",
@@ -118,11 +118,11 @@
   },
   "timeframes": {
     "1d": {
-      "atr_pct": 6.0299,
+      "atr_pct": 6.014,
       "atr_percentile": 77.4,
       "candles": 150,
-      "ema20": 48432.79,
-      "ema50": 56547.24,
+      "ema20": 48468.88,
+      "ema50": 56562.1,
       "expected_range_pct": {
         "basis": "1本あたり変動率（絶対値）の中央値と75パーセンタイル",
         "p75": 2.1384,
@@ -146,27 +146,27 @@
       "window_to": "2026-12-22T00:00:00+00:00"
     },
     "1h": {
-      "atr_pct": 0.9952,
-      "atr_percentile": 60.6,
+      "atr_pct": 1.0198,
+      "atr_percentile": 63.5,
       "candles": 150,
-      "ema20": 45391.55,
-      "ema50": 45497.34,
+      "ema20": 45427.64,
+      "ema50": 45512.2,
       "expected_range_pct": {
         "basis": "1本あたり変動率（絶対値）の中央値と75パーセンタイル",
         "p75": 0.7038,
         "typical": 0.3157
       },
       "resistance": {
-        "price": 46581.0,
-        "source": "超短期・1時間足の過去の高値帯（2回タッチ）",
-        "touches": 2
+        "price": 46966.0,
+        "source": "超短期・1時間足の過去の高値帯（1回タッチ）",
+        "touches": 1
       },
       "score": 1,
       "stance": "long",
       "support": {
-        "price": 46191.0,
-        "source": "超短期・1時間足の過去の安値帯（2回タッチ）",
-        "touches": 2
+        "price": 46554.0,
+        "source": "超短期・1時間足の過去の安値帯（1回タッチ）",
+        "touches": 1
       },
       "trend": "up",
       "trend_label": "上昇",
@@ -174,11 +174,11 @@
       "window_to": "2026-12-22T20:00:00+00:00"
     },
     "1w": {
-      "atr_pct": 15.4882,
+      "atr_pct": 15.3639,
       "atr_percentile": 23.4,
       "candles": 150,
-      "ema20": 65895.45,
-      "ema50": 73187.16,
+      "ema20": 65932.12,
+      "ema50": 73202.26,
       "expected_range_pct": {
         "basis": "1本あたり変動率（絶対値）の中央値と75パーセンタイル",
         "p75": 6.5803,
@@ -198,20 +198,20 @@
       "window_to": "2026-12-17T00:00:00+00:00"
     },
     "4h": {
-      "atr_pct": 1.9848,
-      "atr_percentile": 17.5,
+      "atr_pct": 2.0014,
+      "atr_percentile": 21.2,
       "candles": 150,
-      "ema20": 45710.17,
-      "ema50": 46030.56,
+      "ema20": 45746.27,
+      "ema50": 46045.42,
       "expected_range_pct": {
         "basis": "1本あたり変動率（絶対値）の中央値と75パーセンタイル",
         "p75": 1.7461,
         "typical": 0.7892
       },
       "resistance": {
-        "price": 46474.0,
-        "source": "短期・4時間足の過去の高値帯（1回タッチ）",
-        "touches": 1
+        "price": 47436.5,
+        "source": "短期・4時間足の過去の高値帯（2回タッチ）",
+        "touches": 2
       },
       "score": 1,
       "stance": "long",
