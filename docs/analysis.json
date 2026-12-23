@@ -4,7 +4,7 @@
     "agreement_ratio": 0.25,
     "summary": "4時間軸中 0 軸が総合スタンスと一致。この値は時間軸間の一致度という機械的な指標であり、予測の的中確率ではない。"
   },
-  "data_generated_at": "2026-12-23T21:45:36.246795+00:00",
+  "data_generated_at": "2026-12-23T22:00:51.793760+00:00",
   "data_source": "docs/data.json (Hyperliquid candleSnapshot + engine signal/fibonacci)",
   "data_window": {
     "timeframes": {
@@ -15,8 +15,8 @@
       },
       "1h": {
         "candles": 150,
-        "from": "2026-12-17T16:00:00+00:00",
-        "to": "2026-12-23T21:00:00+00:00"
+        "from": "2026-12-17T17:00:00+00:00",
+        "to": "2026-12-23T22:00:00+00:00"
       },
       "1w": {
         "candles": 150,
@@ -31,19 +31,19 @@
     }
   },
   "disclaimer": "AI考察は実データからの機械計算による表示専用の参考情報であり、断定・利益の約束ではない。エンジンの発注・シグナル生成には接続していない。",
-  "generated_at": "2026-12-23T21:45:37.580431+00:00",
+  "generated_at": "2026-12-23T22:00:53.361884+00:00",
   "module": "btc-paper-analysis-module",
   "nearest_levels": {
     "resistance": {
-      "price": 47000.0,
-      "source": "エンジン算出の直近レジスタンス"
+      "price": 47024.5,
+      "source": "フィボナッチ 0.500（スイング 44456.0→49593.0）"
     },
     "support": {
-      "price": 46705.0,
+      "price": 46930.0,
       "source": "エンジン算出の直近サポート"
     }
   },
-  "price": 46928.5,
+  "price": 46995.5,
   "recommended_limits": {
     "basis": "様子見のため単一の指値は出さず、上下両シナリオを併記する。",
     "entry": null,
@@ -54,14 +54,14 @@
   "regime": "RANGE",
   "scenarios": {
     "long_on_breakout": {
-      "basis": "抵抗線 エンジン算出の直近レジスタンス の上抜け",
-      "breakout_above": 47000.0,
+      "basis": "抵抗線 フィボナッチ 0.500（スイング 44456.0→49593.0） の上抜け",
+      "breakout_above": 47024.5,
       "side": "long",
       "take_profit": null
     },
     "long_on_dip": {
       "basis": "サポート エンジン算出の直近サポート までの下落",
-      "dip_to": 46705.0,
+      "dip_to": 46930.0,
       "side": "long"
     },
     "primary": {
@@ -73,7 +73,7 @@
     },
     "short_on_rally": {
       "basis": "抵抗線付近での戻り売り目安",
-      "entry": 47000.0,
+      "entry": 47024.5,
       "side": "short",
       "take_profit": 46418.33
     }
@@ -118,11 +118,11 @@
   },
   "timeframes": {
     "1d": {
-      "atr_pct": 6.2468,
+      "atr_pct": 6.2379,
       "atr_percentile": 81.8,
       "candles": 150,
-      "ema20": 48434.55,
-      "ema50": 56229.44,
+      "ema20": 48442.83,
+      "ema50": 56232.85,
       "expected_range_pct": {
         "basis": "1本あたり変動率（絶対値）の中央値と75パーセンタイル",
         "p75": 2.1384,
@@ -146,15 +146,15 @@
       "window_to": "2026-12-23T00:00:00+00:00"
     },
     "1h": {
-      "atr_pct": 0.9478,
-      "atr_percentile": 59.1,
+      "atr_pct": 0.8863,
+      "atr_percentile": 51.8,
       "candles": 150,
-      "ema20": 46929.94,
-      "ema50": 46559.55,
+      "ema20": 46940.02,
+      "ema50": 46579.59,
       "expected_range_pct": {
         "basis": "1本あたり変動率（絶対値）の中央値と75パーセンタイル",
-        "p75": 0.6231,
-        "typical": 0.3157
+        "p75": 0.6059,
+        "typical": 0.3141
       },
       "resistance": {
         "price": 47396.33,
@@ -170,18 +170,18 @@
       },
       "trend": "up",
       "trend_label": "上昇",
-      "window_from": "2026-12-17T16:00:00+00:00",
-      "window_to": "2026-12-23T21:00:00+00:00"
+      "window_from": "2026-12-17T17:00:00+00:00",
+      "window_to": "2026-12-23T22:00:00+00:00"
     },
     "1w": {
-      "atr_pct": 15.6189,
+      "atr_pct": 15.5967,
       "atr_percentile": 25.5,
       "candles": 150,
-      "ema20": 65950.88,
-      "ema50": 73209.99,
+      "ema20": 65959.16,
+      "ema50": 73213.4,
       "expected_range_pct": {
         "basis": "1本あたり変動率（絶対値）の中央値と75パーセンタイル",
-        "p75": 6.5803,
+        "p75": 6.6668,
         "typical": 3.7877
       },
       "resistance": {
@@ -198,11 +198,11 @@
       "window_to": "2026-12-17T00:00:00+00:00"
     },
     "4h": {
-      "atr_pct": 2.1291,
+      "atr_pct": 2.126,
       "atr_percentile": 25.5,
       "candles": 150,
-      "ema20": 46400.4,
-      "ema50": 46299.69,
+      "ema20": 46408.12,
+      "ema50": 46302.86,
       "expected_range_pct": {
         "basis": "1本あたり変動率（絶対値）の中央値と75パーセンタイル",
         "p75": 1.7648,
