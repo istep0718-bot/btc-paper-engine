@@ -1,7 +1,7 @@
 {
   "build": "BTC_PAPER_V20_19_PRO_2026-12-15",
   "initial_equity": 1000.0,
-  "equity": 783.5179787723108,
+  "equity": 783.5174868792211,
   "peak_equity": 1245.0380973147633,
   "max_drawdown_pct": 43.7352472926337,
   "realized_pnl": -216.40189384656102,
@@ -9335,12 +9335,6 @@
   ],
   "equity_history": [
     {
-      "timestamp": "2026-12-14T20:30:44.833888+00:00",
-      "equity": 793.0783643505974,
-      "marked_equity": 793.0783643505974,
-      "price": 46588.5
-    },
-    {
       "timestamp": "2026-12-14T20:45:34.394174+00:00",
       "equity": 793.0783643505974,
       "marked_equity": 793.0783643505974,
@@ -15333,6 +15327,12 @@
       "equity": 783.5179787723108,
       "marked_equity": 783.2864410980718,
       "price": 48554.5
+    },
+    {
+      "timestamp": "2026-12-24T21:15:33.339943+00:00",
+      "equity": 783.5174868792211,
+      "marked_equity": 783.1837811265955,
+      "price": 48523.5
     }
   ],
   "position": {
@@ -15348,11 +15348,11 @@
     "initial_stop_price": 48089.05319873756,
     "risk_distance": 501.663001262437,
     "entry_fee": 0.08012738112778377,
-    "funding_pnl": 0.0,
+    "funding_pnl": -0.0004918930897011171,
     "entry_time": "2026-12-24T21:00:49+00:00",
     "opened_timestamp": 1798146049,
-    "last_funding_ts": 1798146049,
-    "last_checked_candle_ts": 1798145100000,
+    "last_funding_ts": 1798146933,
+    "last_checked_candle_ts": 1798146000000,
     "entry_signal_score": 9,
     "score": 9,
     "score_breakdown": {
@@ -15399,10 +15399,10 @@
     "partial_taken": false,
     "be_moved": false,
     "trail_active": false,
-    "best_price": 48581.0,
-    "worst_price": 48581.0,
-    "mfe_r": 0.0,
-    "mae_r": 0.0,
+    "best_price": 48604.0,
+    "worst_price": 48404.0,
+    "mfe_r": 0.026479529019632634,
+    "mae_r": 0.37219448021903795,
     "acc_net_pnl": 0.0,
     "acc_fees": 0.08012738112778377,
     "acc_funding": 0.0,
@@ -15433,7 +15433,9 @@
       "margin_required_usd": 4.4849513538416215,
       "liquidation_distance_pct": 0.015486384246661017,
       "dd_pct_at_entry": 37.062318988996054
-    }
+    },
+    "event_spanned": false,
+    "event_spanned_names": []
   },
   "last_close_ts": 1798134300,
   "last_entry_candle": 1798145100000,
@@ -15583,11 +15585,6 @@
   },
   "last_error": null,
   "events": [
-    {
-      "timestamp": "2026-12-14T15:15:37.112896+00:00",
-      "type": "DAILY_LOSS_LIMIT_CROSSED",
-      "daily_loss_pct": 10.33991812821464
-    },
     {
       "timestamp": "2026-12-14T15:15:37.185317+00:00",
       "type": "PAPER_FUNDING_ESTIMATE",
@@ -16898,6 +16895,12 @@
       "effective_risk_pct": 0.24999999999999978,
       "clamp_action": "none",
       "margin_pct": 0.57
+    },
+    {
+      "timestamp": "2026-12-24T21:15:33.339696+00:00",
+      "type": "PAPER_FUNDING_ESTIMATE",
+      "amount": -0.00049189,
+      "hours": 0.2456
     }
   ],
   "econ_calendar": {
@@ -17180,7 +17183,7 @@
           "side": null,
           "szi": 0.0,
           "entry_px": null,
-          "updated_ts": 1798146049
+          "updated_ts": 1798146933
         },
         "auto_disabled": false,
         "disabled_reason": null,
@@ -17211,7 +17214,7 @@
           "side": null
         }
       ],
-      "ts": 1798146049,
+      "ts": 1798146933,
       "enabled_pool": 1
     }
   },
@@ -21849,11 +21852,11 @@
     "last_bar_t": {
       "G": 1798142400000,
       "H": 1798128000000,
-      "I": 1798145100000,
-      "J": 1798145100000,
-      "K": 1798145100000,
-      "L": 1798145100000,
-      "M": 1798145100000
+      "I": 1798146000000,
+      "J": 1798146000000,
+      "K": 1798146000000,
+      "L": 1798146000000,
+      "M": 1798146000000
     },
     "next_id": 119,
     "events": [
@@ -22759,7 +22762,7 @@
       }
     ],
     "last_error": null,
-    "updated_at": "2026-12-24T21:00:49.525172+00:00"
+    "updated_at": "2026-12-24T21:15:33.265361+00:00"
   },
   "risk_shadow": {
     "version": 1,
@@ -23301,14 +23304,14 @@
   "entry_funnel": {
     "version": 1,
     "started_at": "2026-11-20T04:00:51.583397+00:00",
-    "cycles_evaluated": 3422,
+    "cycles_evaluated": 3423,
     "context_cycles": {
       "flat": 2793,
-      "position_open": 629,
+      "position_open": 630,
       "event_blocked": 78,
       "dd_band_10": 266,
       "dd_band_20": 914,
-      "dd_band_30": 2132
+      "dd_band_30": 2133
     },
     "by_setup": {
       "A": {
@@ -23316,7 +23319,7 @@
         "gate_rejected": {
           "score": 0,
           "cost": 5,
-          "other": 6836
+          "other": 6838
         },
         "selected": 2,
         "blocked": {
@@ -23334,7 +23337,7 @@
         "gate_rejected": {
           "score": 3,
           "cost": 3,
-          "other": 6834
+          "other": 6836
         },
         "selected": 2,
         "blocked": {
@@ -23352,7 +23355,7 @@
         "gate_rejected": {
           "score": 1,
           "cost": 14,
-          "other": 6829
+          "other": 6831
         },
         "selected": 0,
         "blocked": {
@@ -23370,7 +23373,7 @@
         "gate_rejected": {
           "score": 18,
           "cost": 4,
-          "other": 6766
+          "other": 6768
         },
         "selected": 25,
         "blocked": {
@@ -23395,7 +23398,7 @@
           "event": 0,
           "dd": 0,
           "priority": 29,
-          "position_open": 600,
+          "position_open": 601,
           "open_failed": 0,
           "risk_lock": 28
         },
@@ -23413,7 +23416,7 @@
           "event": 0,
           "dd": 0,
           "priority": 29,
-          "position_open": 600,
+          "position_open": 601,
           "open_failed": 0,
           "risk_lock": 28
         },
@@ -23423,11 +23426,11 @@
     "top_reasons": {
       "A/LONG|上位足バイアス不一致": 1428,
       "B/LONG|上位足が逆行": 1960,
-      "C/LONG|レンジレジーム限定": 2407,
+      "C/LONG|レンジレジーム限定": 2408,
       "F/LONG|高ボラティリティで方向が揃っていない": 386,
       "A/SHORT|反転トリガー未発生": 359,
       "B/SHORT|出来高不足": 769,
-      "C/SHORT|レンジレジーム限定": 2407,
+      "C/SHORT|レンジレジーム限定": 2408,
       "F/SHORT|高ボラティリティで方向が揃っていない": 244,
       "A/SHORT|押し目/戻りが未形成": 415,
       "F/SHORT|ADX不足（高ボラティリティ時）": 58,
@@ -23435,10 +23438,10 @@
       "B/LONG|レンジレジームではブレイクアウト禁止": 1015,
       "C/LONG|RSI/BB極値でない": 666,
       "F/LONG|レジーム不一致（確立したトレンド限定）": 2470,
-      "A/SHORT|レジーム不一致": 1540,
+      "A/SHORT|レジーム不一致": 1541,
       "B/SHORT|レンジレジームではブレイクアウト禁止": 1015,
       "C/SHORT|RSI/BB極値でない": 645,
-      "F/SHORT|レジーム不一致（確立したトレンド限定）": 2416,
+      "F/SHORT|レジーム不一致（確立したトレンド限定）": 2417,
       "C/SHORT|ゾーン端に未到達": 271,
       "C/LONG|ゾーン端に未到達": 206,
       "C/SHORT|反転トリガー未発生": 51,
@@ -23454,17 +23457,17 @@
       "F/LONG|上位足バイアス不一致": 319,
       "F/SHORT|EMA21から乖離しすぎ（追いかけ防止）": 3,
       "F/SHORT|RSIが継続エントリー帯域外": 29,
-      "B/SHORT|上位足が逆行": 1426,
+      "B/SHORT|上位足が逆行": 1427,
       "A/SHORT|上位足バイアス不一致": 976,
       "F/SHORT|上位足バイアス不一致": 180,
       "F/SHORT|単一足の急変（ブローオフ）": 12,
-      "A/LONG|押し目/戻りが未形成": 202,
+      "A/LONG|押し目/戻りが未形成": 203,
       "B/LONG|対向ゾーンまでの距離が1.5R未満": 5,
       "B/LONG|ブレイク足の実体が弱い": 62,
       "A/LONG|反転トリガー未発生": 149,
       "B/LONG|ブレイク未成立": 24,
-      "B/LONG|出来高不足": 351,
-      "F/LONG|継続トリガー未発生": 208,
+      "B/LONG|出来高不足": 352,
+      "F/LONG|継続トリガー未発生": 209,
       "F/LONG|ADX不足（高ボラティリティ時）": 2,
       "A/LONG|対向ゾーンまでの距離が1.5R未満": 43,
       "F/SHORT|スコア不足 7<8": 12,
@@ -27570,11 +27573,11 @@
       "2026-12-24": {
         "context_cycles": {
           "flat": 39,
-          "position_open": 50,
+          "position_open": 51,
           "event_blocked": 0,
           "dd_band_10": 0,
           "dd_band_20": 0,
-          "dd_band_30": 89
+          "dd_band_30": 90
         },
         "by_setup": {
           "A": {
@@ -27582,7 +27585,7 @@
             "gate_rejected": {
               "score": 0,
               "cost": 0,
-              "other": 177
+              "other": 179
             },
             "selected": 0,
             "blocked": {
@@ -27600,7 +27603,7 @@
             "gate_rejected": {
               "score": 0,
               "cost": 2,
-              "other": 175
+              "other": 177
             },
             "selected": 1,
             "blocked": {
@@ -27618,7 +27621,7 @@
             "gate_rejected": {
               "score": 0,
               "cost": 3,
-              "other": 175
+              "other": 177
             },
             "selected": 0,
             "blocked": {
@@ -27636,7 +27639,7 @@
             "gate_rejected": {
               "score": 0,
               "cost": 0,
-              "other": 174
+              "other": 176
             },
             "selected": 2,
             "blocked": {
@@ -27661,7 +27664,7 @@
               "event": 0,
               "dd": 0,
               "priority": 3,
-              "position_open": 47,
+              "position_open": 48,
               "open_failed": 0,
               "risk_lock": 2
             },
@@ -27679,7 +27682,7 @@
               "event": 0,
               "dd": 0,
               "priority": 3,
-              "position_open": 47,
+              "position_open": 48,
               "open_failed": 0,
               "risk_lock": 2
             },
@@ -27701,7 +27704,7 @@
         "status": "active",
         "basis": "all-time counters (records = official count, round trips shown alongside)",
         "start_equity": 1000.0,
-        "end_equity": 783.5179787723108,
+        "end_equity": 783.5174868792211,
         "peak_equity": 1245.0380973147633,
         "max_dd_pct": 43.7352472926337,
         "closed_records": 127,
@@ -27845,12 +27848,8 @@
     "start_equity": 78.21394105837564,
     "virtual_equity": 29.565751432477136,
     "peak_equity": 133.7507014049639,
-    "last_bar_t": 1798145100000,
+    "last_bar_t": 1798146000000,
     "oi_history": [
-      {
-        "ts": 1798088400,
-        "oi": 48722.69162
-      },
       {
         "ts": 1798089300,
         "oi": 48904.4537
@@ -28102,6 +28101,10 @@
       {
         "ts": 1798145100,
         "oi": 48230.94658
+      },
+      {
+        "ts": 1798146000,
+        "oi": 48043.26586
       }
     ],
     "active_events": {
@@ -28112,7 +28115,7 @@
         "start_time": "2026-12-24T18:00:00+00:00",
         "ref_price": 49197.0,
         "extreme": 48179.0,
-        "bars_active": 12,
+        "bars_active": 13,
         "alpha_fired": false,
         "alpha_attempted": false,
         "beta_fired": false,
@@ -39641,7 +39644,7 @@
     "events_total": 390,
     "unfilled_total": 305,
     "last_error": null,
-    "updated_at": "2026-12-24T20:45:00+00:00"
+    "updated_at": "2026-12-24T21:00:00+00:00"
   },
   "rev2": {
     "version": "REV_ENGINE_V2_2026-11-22",
@@ -39650,12 +39653,8 @@
     "start_equity": 78.21394105837564,
     "virtual_equity": -0.01857328283257522,
     "peak_equity": 78.21394105837564,
-    "last_bar_t": 1798145100000,
+    "last_bar_t": 1798146000000,
     "oi_history": [
-      {
-        "ts": 1798088400,
-        "oi": 48722.69162
-      },
       {
         "ts": 1798089300,
         "oi": 48904.4537
@@ -39907,6 +39906,10 @@
       {
         "ts": 1798145100,
         "oi": 48230.94658
+      },
+      {
+        "ts": 1798146000,
+        "oi": 48043.26586
       }
     ],
     "initialized": true,
@@ -39927,7 +39930,7 @@
           "trough": 48466.0
         },
         "extreme": 49945.0,
-        "bars_active": 19,
+        "bars_active": 20,
         "track_high": 49945.0,
         "track_low": 48179.0,
         "fav16": 2.8851190716041475,
@@ -86671,7 +86674,7 @@
     ],
     "candidates_total": 295,
     "last_error": null,
-    "updated_at": "2026-12-24T20:45:00+00:00"
+    "updated_at": "2026-12-24T21:00:00+00:00"
   },
   "rev_eval": {
     "version": "REV_EVAL_V1",
@@ -142652,9 +142655,9 @@
       ]
     },
     "pending_trades": {},
-    "last_bar_t": 1798145100000,
+    "last_bar_t": 1798146000000,
     "last_error": null,
-    "updated_at": "2026-12-24T20:45:00+00:00"
+    "updated_at": "2026-12-24T21:00:00+00:00"
   },
   "season": 2,
   "season_started_at": "2026-12-09T01:32:34.204482+00:00",
