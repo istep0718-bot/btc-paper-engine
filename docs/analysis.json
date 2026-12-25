@@ -6,7 +6,7 @@
     "agreement_ratio": 0.125,
     "summary": "4時間軸中 1 軸が総合スタンスと一致。この値は時間軸間の一致度という機械的な指標であり、予測の的中確率ではない。"
   },
-  "data_generated_at": "2026-12-25T13:00:50.650681+00:00",
+  "data_generated_at": "2026-12-25T13:15:35.522084+00:00",
   "data_source": "docs/data.json (Hyperliquid candleSnapshot + engine signal/fibonacci)",
   "data_window": {
     "timeframes": {
@@ -33,19 +33,19 @@
     }
   },
   "disclaimer": "AI考察は実データからの機械計算による表示専用の参考情報であり、断定・利益の約束ではない。エンジンの発注・シグナル生成には接続していない。",
-  "generated_at": "2026-12-25T13:00:52.386742+00:00",
+  "generated_at": "2026-12-25T13:15:37.334094+00:00",
   "module": "btc-paper-analysis-module",
   "nearest_levels": {
     "resistance": {
-      "price": 50665.0,
-      "source": "エンジン算出の直近レジスタンス"
+      "price": 49593.0,
+      "source": "短期・4時間足の過去の高値帯（1回タッチ）"
     },
     "support": {
-      "price": 50083.0,
+      "price": 49391.0,
       "source": "エンジン算出の直近サポート"
     }
   },
-  "price": 50215.5,
+  "price": 49530.5,
   "recommended_limits": {
     "basis": "様子見のため単一の指値は出さず、上下両シナリオを併記する。",
     "entry": null,
@@ -56,14 +56,14 @@
   "regime": "TREND_UP",
   "scenarios": {
     "long_on_breakout": {
-      "basis": "抵抗線 エンジン算出の直近レジスタンス の上抜け",
-      "breakout_above": 50665.0,
+      "basis": "抵抗線 短期・4時間足の過去の高値帯（1回タッチ） の上抜け",
+      "breakout_above": 49593.0,
       "side": "long",
       "take_profit": null
     },
     "long_on_dip": {
       "basis": "サポート エンジン算出の直近サポート までの下落",
-      "dip_to": 50083.0,
+      "dip_to": 49391.0,
       "side": "long"
     },
     "primary": {
@@ -75,9 +75,9 @@
     },
     "short_on_rally": {
       "basis": "抵抗線付近での戻り売り目安",
-      "entry": 50665.0,
+      "entry": 49593.0,
       "side": "short",
-      "take_profit": 49234.37
+      "take_profit": 48349.32
     }
   },
   "schema_version": "1.0",
@@ -120,15 +120,15 @@
   },
   "timeframes": {
     "1d": {
-      "atr_pct": 5.658,
+      "atr_pct": 5.7362,
       "atr_percentile": 75.9,
       "candles": 150,
-      "ema20": 48679.28,
-      "ema50": 55733.61,
+      "ema20": 48611.76,
+      "ema50": 55705.81,
       "expected_range_pct": {
         "basis": "1本あたり変動率（絶対値）の中央値と75パーセンタイル",
         "p75": 2.1384,
-        "typical": 1.0202
+        "typical": 0.9724
       },
       "resistance": {
         "price": 51039.0,
@@ -148,18 +148,18 @@
       "window_to": "2026-12-25T00:00:00+00:00"
     },
     "1h": {
-      "atr_pct": 0.8068,
-      "atr_percentile": 51.1,
+      "atr_pct": 0.9305,
+      "atr_percentile": 76.6,
       "candles": 150,
-      "ema20": 49617.25,
-      "ema50": 48672.12,
+      "ema20": 49549.82,
+      "ema50": 48644.36,
       "expected_range_pct": {
         "basis": "1本あたり変動率（絶対値）の中央値と75パーセンタイル",
-        "p75": 0.5374,
-        "typical": 0.2459
+        "p75": 0.5573,
+        "typical": 0.2472
       },
       "resistance": {
-        "price": 50665.0,
+        "price": 49593.0,
         "source": "超短期・1時間足の過去の高値帯（1回タッチ）",
         "touches": 1
       },
@@ -176,14 +176,14 @@
       "window_to": "2026-12-25T13:00:00+00:00"
     },
     "1w": {
-      "atr_pct": 14.0874,
+      "atr_pct": 14.2822,
       "atr_percentile": 21.9,
       "candles": 150,
-      "ema20": 64462.98,
-      "ema50": 72313.09,
+      "ema20": 64395.55,
+      "ema50": 72285.33,
       "expected_range_pct": {
         "basis": "1本あたり変動率（絶対値）の中央値と75パーセンタイル",
-        "p75": 6.699,
+        "p75": 6.6668,
         "typical": 3.8206
       },
       "resistance": {
@@ -204,18 +204,18 @@
       "window_to": "2026-12-24T00:00:00+00:00"
     },
     "4h": {
-      "atr_pct": 1.9181,
-      "atr_percentile": 24.8,
+      "atr_pct": 2.0495,
+      "atr_percentile": 32.1,
       "candles": 150,
-      "ema20": 48205.04,
-      "ema50": 47221.05,
+      "ema20": 48137.51,
+      "ema50": 47193.24,
       "expected_range_pct": {
         "basis": "1本あたり変動率（絶対値）の中央値と75パーセンタイル",
         "p75": 1.8527,
-        "typical": 0.8806
+        "typical": 0.8949
       },
       "resistance": {
-        "price": 51039.0,
+        "price": 49593.0,
         "source": "短期・4時間足の過去の高値帯（1回タッチ）",
         "touches": 1
       },
