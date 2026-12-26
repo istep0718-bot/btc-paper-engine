@@ -1,12 +1,13 @@
 {
   "confidence": {
     "agreeing_timeframes": [
+      "1h",
       "1d"
     ],
-    "agreement_ratio": 0.125,
-    "summary": "4時間軸中 1 軸が総合スタンスと一致。この値は時間軸間の一致度という機械的な指標であり、予測の的中確率ではない。"
+    "agreement_ratio": 0.0,
+    "summary": "4時間軸中 2 軸が総合スタンスと一致。この値は時間軸間の一致度という機械的な指標であり、予測の的中確率ではない。"
   },
-  "data_generated_at": "2026-12-26T04:45:45.202081+00:00",
+  "data_generated_at": "2026-12-26T05:01:10.869942+00:00",
   "data_source": "docs/data.json (Hyperliquid candleSnapshot + engine signal/fibonacci)",
   "data_window": {
     "timeframes": {
@@ -17,8 +18,8 @@
       },
       "1h": {
         "candles": 150,
-        "from": "2026-12-19T23:00:00+00:00",
-        "to": "2026-12-26T04:00:00+00:00"
+        "from": "2026-12-20T00:00:00+00:00",
+        "to": "2026-12-26T05:00:00+00:00"
       },
       "1w": {
         "candles": 150,
@@ -33,19 +34,19 @@
     }
   },
   "disclaimer": "AI考察は実データからの機械計算による表示専用の参考情報であり、断定・利益の約束ではない。エンジンの発注・シグナル生成には接続していない。",
-  "generated_at": "2026-12-26T04:45:46.219172+00:00",
+  "generated_at": "2026-12-26T05:01:11.999197+00:00",
   "module": "btc-paper-analysis-module",
   "nearest_levels": {
     "resistance": {
-      "price": 49000.0,
+      "price": 49351.0,
       "source": "エンジン算出の直近レジスタンス"
     },
     "support": {
-      "price": 48659.12,
-      "source": "フィボナッチ 0.382（スイング 45414.0→50665.0）"
+      "price": 49000.0,
+      "source": "エンジン算出の直近サポート"
     }
   },
-  "price": 48914.5,
+  "price": 49059.5,
   "recommended_limits": {
     "basis": "様子見のため単一の指値は出さず、上下両シナリオを併記する。",
     "entry": null,
@@ -57,13 +58,13 @@
   "scenarios": {
     "long_on_breakout": {
       "basis": "抵抗線 エンジン算出の直近レジスタンス の上抜け",
-      "breakout_above": 49000.0,
+      "breakout_above": 49351.0,
       "side": "long",
       "take_profit": null
     },
     "long_on_dip": {
-      "basis": "サポート フィボナッチ 0.382（スイング 45414.0→50665.0） までの下落",
-      "dip_to": 48659.12,
+      "basis": "サポート エンジン算出の直近サポート までの下落",
+      "dip_to": 49000.0,
       "side": "long"
     },
     "primary": {
@@ -75,19 +76,19 @@
     },
     "short_on_rally": {
       "basis": "抵抗線付近での戻り売り目安",
-      "entry": 49000.0,
+      "entry": 49351.0,
       "side": "short",
-      "take_profit": 48179.0
+      "take_profit": 48401.5
     }
   },
   "schema_version": "1.0",
   "stance": {
     "breakdown": [
       {
-        "stance": "short",
+        "stance": "wait",
         "timeframe": "1h",
-        "trend": "down",
-        "trend_label": "下降",
+        "trend": "sideways",
+        "trend_label": "横ばい",
         "weight": 1
       },
       {
@@ -114,17 +115,17 @@
     ],
     "label": "待ち（様子見）",
     "overall": "wait",
-    "reason": "超短期・1時間足は下降、短期・4時間足は上昇、中期・日足は横ばい、長期・週足は下降。加重スコア -1（閾値 ±3）で総合は 待ち。",
+    "reason": "超短期・1時間足は横ばい、短期・4時間足は上昇、中期・日足は横ばい、長期・週足は下降。加重スコア +0（閾値 ±3）で総合は 待ち。",
     "threshold": 3,
-    "weighted_score": -1
+    "weighted_score": 0
   },
   "timeframes": {
     "1d": {
-      "atr_pct": 5.5983,
+      "atr_pct": 5.5817,
       "atr_percentile": 73.0,
       "candles": 150,
-      "ema20": 48673.83,
-      "ema50": 55455.97,
+      "ema20": 48688.5,
+      "ema50": 55462.01,
       "expected_range_pct": {
         "basis": "1本あたり変動率（絶対値）の中央値と75パーセンタイル",
         "p75": 2.1384,
@@ -148,11 +149,11 @@
       "window_to": "2026-12-26T00:00:00+00:00"
     },
     "1h": {
-      "atr_pct": 0.8831,
-      "atr_percentile": 61.3,
+      "atr_pct": 0.8304,
+      "atr_percentile": 47.4,
       "candles": 150,
-      "ema20": 49522.61,
-      "ema50": 49048.7,
+      "ema20": 49492.88,
+      "ema50": 49055.15,
       "expected_range_pct": {
         "basis": "1本あたり変動率（絶対値）の中央値と75パーセンタイル",
         "p75": 0.6059,
@@ -163,24 +164,24 @@
         "source": "超短期・1時間足の過去の高値帯（1回タッチ）",
         "touches": 1
       },
-      "score": -1,
-      "stance": "short",
+      "score": 0,
+      "stance": "wait",
       "support": {
         "price": 48179.0,
         "source": "超短期・1時間足の過去の安値帯（1回タッチ）",
         "touches": 1
       },
-      "trend": "down",
-      "trend_label": "下降",
-      "window_from": "2026-12-19T23:00:00+00:00",
-      "window_to": "2026-12-26T04:00:00+00:00"
+      "trend": "sideways",
+      "trend_label": "横ばい",
+      "window_from": "2026-12-20T00:00:00+00:00",
+      "window_to": "2026-12-26T05:00:00+00:00"
     },
     "1w": {
-      "atr_pct": 14.462,
+      "atr_pct": 14.4193,
       "atr_percentile": 21.9,
       "candles": 150,
-      "ema20": 64340.6,
-      "ema50": 72262.7,
+      "ema20": 64355.08,
+      "ema50": 72268.66,
       "expected_range_pct": {
         "basis": "1本あたり変動率（絶対値）の中央値と75パーセンタイル",
         "p75": 6.6668,
@@ -204,11 +205,11 @@
       "window_to": "2026-12-24T00:00:00+00:00"
     },
     "4h": {
-      "atr_pct": 1.9593,
+      "atr_pct": 1.9617,
       "atr_percentile": 24.8,
       "candles": 150,
-      "ema20": 48510.85,
-      "ema50": 47509.96,
+      "ema20": 48525.62,
+      "ema50": 47516.04,
       "expected_range_pct": {
         "basis": "1本あたり変動率（絶対値）の中央値と75パーセンタイル",
         "p75": 1.8035,
