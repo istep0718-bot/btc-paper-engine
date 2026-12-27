@@ -328,7 +328,23 @@ Design pillars (fixing V19.x fatal flaws):
     Pre-registered failure criterion: if any of the first 20
     round trips after this build shows effective risk > 1.2%,
     it is an implementation bug and sizing must be stopped and
-    fixed immediately.
+    fixed immediately. (Superseded by V20.21 below.)
+  * V20.21 (owner decision 2026-12-27 20:42 JST, "restore the
+    margin band to 25-50%"): the owner's fixed conditions are
+    leverage 40x and margin 25-50% of equity. The V20.12 margin
+    band clamp is restored: quantity is first decided from the
+    1.0% risk budget (RISK_PER_TRADE and down-only multipliers
+    unchanged), then clamped so allocated margin
+    (notional / LEVERAGE) lands inside 25.0-50.0% of equity
+    (raised to the floor / capped at the ceiling). Effective
+    risk therefore expands above the nominal 1.0% whenever
+    raised_min fires; clamp_action, effective_risk_pct and
+    margin_pct are recorded on every sizing/position record so
+    the expansion stays visible in the ledger. The V20.19 cost
+    filter (skip stop distance < 0.70% of entry) and the
+    entry_rsi / atr_percentile ledger recording are kept.
+    Applies to new entries only; open positions are untouched.
+    Paper only; live money still requires Stage 0 passage.
 """
 
 import json
@@ -338,7 +354,7 @@ import urllib.request
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
-BUILD = "BTC_PAPER_V20_19_PRO_2026-12-15"
+BUILD = "BTC_PAPER_V20_21_PRO_MARGIN_BAND_2026-12-27"
 API = "https://api.hyperliquid.xyz/info"
 COIN = "BTC"
 
@@ -355,22 +371,24 @@ INITIAL_EQUITY = 100.0
 # Fixed leverage (position size is risk-based; leverage only sizes margin).
 LEVERAGE = 40.0
 
-# Unified effective risk per trade (V20.19, 2026-12-15): 1.0% of
+# Base risk budget per trade (V20.19, kept in V20.21): 1.0% of
 # equity at full stop-out (including estimated round-trip costs).
 # DD throttle and other risk multipliers only ever scale DOWN from
-# this base, so effective risk can never exceed 1.0% on new entries.
+# this base. NOTE (V20.21): the margin band clamp below is applied
+# AFTER this quantity decision and can raise the final quantity,
+# so effective risk on new entries can exceed the nominal 1.0%.
+# The expansion is recorded via clamp_action / effective_risk_pct
+# / margin_pct on every sizing record.
 RISK_PER_TRADE = 0.01
 
-# Margin model (V20.19): the V20.12 margin band clamp is abolished.
-# There is no margin floor (MIN_MARGIN_FRACTION = 0); quantity comes
-# from the risk budget alone. Allocated isolated margin is
-#   notional * max(1/LEVERAGE, sl_distance_pct*1.5 + 0.0125)
-# (0.0125 = maintenance margin rate), keeping the liquidation
-# distance at ~1.5x the stop distance plus maintenance margin.
-# An entry is skipped only when that required margin would exceed
-# MAX_MARGIN_FRACTION (25%) of equity.
-MIN_MARGIN_FRACTION = 0.0
-MAX_MARGIN_FRACTION = 0.25
+# Margin model (V20.21, owner fixed conditions restored
+# 2026-12-27): leverage 40x and allocated margin clamped into
+# 25.0-50.0% of equity. Allocated margin is notional / LEVERAGE;
+# the risk-based quantity is capped at the band ceiling, then
+# raised to the band floor when it falls below it (raised_min /
+# capped_max, as in V20.12).
+MIN_MARGIN_FRACTION = 0.25
+MAX_MARGIN_FRACTION = 0.50
 MAINTENANCE_MARGIN_RATE = 0.0125
 # Cost filter (V20.19): skip candidates whose stop distance is
 # narrower than this fraction of entry price (fees dominate).
@@ -4201,15 +4219,15 @@ def unrealized_net(pos, price):
 
 
 def size_position(equity, entry, stop, risk_fraction):
-    """Risk-budget sizing (V20.19).
+    """Risk-budget sizing with the 25-50% margin band clamp (V20.21).
 
-    Quantity is exactly risk_budget / (stop distance + round-trip
-    cost per unit); nothing raises it afterwards (the V20.12
-    raised_min margin-floor clamp is abolished). Allocated isolated
-    margin is notional * max(1/LEVERAGE, sl_pct*1.5 + maintenance),
-    so liquidation distance ~= 1.5x stop distance + maintenance.
-    Returns None (entry skipped) when required margin would exceed
-    MAX_MARGIN_FRACTION of equity.
+    Quantity is first decided from the risk budget
+    (risk_budget / (stop distance + round-trip cost per unit)),
+    then clamped so allocated margin (notional / LEVERAGE) lands
+    inside [MIN_MARGIN_FRACTION, MAX_MARGIN_FRACTION] of equity:
+    capped at the ceiling, then raised to the floor (raised_min).
+    Effective risk can therefore exceed the nominal risk_fraction;
+    clamp_action, effective_risk_pct and margin_pct record it.
     """
     distance = abs(entry - stop)
     risk_budget = max(0.0, equity) * risk_fraction
@@ -4219,41 +4237,56 @@ def size_position(equity, entry, stop, risk_fraction):
     if equity <= 0 or distance <= 0 or estimated_cost_per_unit <= 0:
         return None
 
-    quantity = risk_budget / estimated_cost_per_unit
+    risk_quantity = risk_budget / estimated_cost_per_unit
+    if risk_quantity <= 0:
+        return None
+
+    max_margin_quantity = (
+        equity * MAX_MARGIN_FRACTION * LEVERAGE / entry
+    )
+    min_margin_quantity = (
+        equity * MIN_MARGIN_FRACTION * LEVERAGE / entry
+    )
+
+    # V20.21: clamp the final margin into the 25%-50% equity band.
+    quantity = min(risk_quantity, max_margin_quantity)
+    quantity = max(quantity, min_margin_quantity)
+
     if quantity <= 0:
         return None
 
     notional = quantity * entry
+    margin_used = notional / LEVERAGE
     sl_distance_pct = distance / entry
-    margin_required = notional * max(
-        1.0 / LEVERAGE,
-        sl_distance_pct * 1.5 + MAINTENANCE_MARGIN_RATE,
-    )
-    if margin_required > equity * MAX_MARGIN_FRACTION:
-        return None
-
     planned_risk = quantity * estimated_cost_per_unit
+
+    if quantity > risk_quantity:
+        clamp_action = "raised_min"
+    elif quantity < risk_quantity:
+        clamp_action = "capped_max"
+    else:
+        clamp_action = "none"
 
     return {
         "quantity": quantity,
-        "margin_used": margin_required,
-        "margin_required_usd": margin_required,
+        "margin_used": margin_used,
+        "margin_required_usd": margin_used,
+        "margin_pct": margin_used / equity * 100,
         "notional": notional,
         "planned_risk": planned_risk,
         "effective_risk_pct": planned_risk / equity * 100,
         "risk_budget_usd": risk_budget,
-        "risk_quantity_pre_clamp": quantity,
-        "clamp_action": "none",
+        "risk_quantity_pre_clamp": risk_quantity,
+        "clamp_action": clamp_action,
         "cost_per_unit": estimated_cost_per_unit,
         "distance": distance,
         "cost_rate_part": entry * ROUND_TRIP_COST_RATE,
         "sl_distance_pct": sl_distance_pct,
         "est_cost_r": ROUND_TRIP_COST_RATE / sl_distance_pct,
         "liquidation_distance_pct": (
-            margin_required / notional - MAINTENANCE_MARGIN_RATE
+            1.0 / LEVERAGE - MAINTENANCE_MARGIN_RATE
         ),
     }
-
 
 def apply_funding(s, funding, now_s=None):
     """
@@ -5095,7 +5128,7 @@ def open_position(s, candidate, candle_ts, risk_multiplier=1.0,
         s["equity"], entry, stop, RISK_PER_TRADE * risk_multiplier
     )
     if not sizing:
-        return False, "数量計算失敗（必要証拠金が口座の25%超など）"
+        return False, "数量計算失敗（資金・損切り幅が不正など）"
 
     quantity = sizing["quantity"]
     notional = sizing["notional"]
