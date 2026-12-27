@@ -6,7 +6,7 @@
     "agreement_ratio": 0.125,
     "summary": "4時間軸中 1 軸が総合スタンスと一致。この値は時間軸間の一致度という機械的な指標であり、予測の的中確率ではない。"
   },
-  "data_generated_at": "2026-12-27T08:45:34.949949+00:00",
+  "data_generated_at": "2026-12-27T09:01:00.952299+00:00",
   "data_source": "docs/data.json (Hyperliquid candleSnapshot + engine signal/fibonacci)",
   "data_window": {
     "timeframes": {
@@ -17,8 +17,8 @@
       },
       "1h": {
         "candles": 150,
-        "from": "2026-12-21T03:00:00+00:00",
-        "to": "2026-12-27T08:00:00+00:00"
+        "from": "2026-12-21T04:00:00+00:00",
+        "to": "2026-12-27T09:00:00+00:00"
       },
       "1w": {
         "candles": 150,
@@ -33,19 +33,19 @@
     }
   },
   "disclaimer": "AI考察は実データからの機械計算による表示専用の参考情報であり、断定・利益の約束ではない。エンジンの発注・シグナル生成には接続していない。",
-  "generated_at": "2026-12-27T08:45:36.264061+00:00",
+  "generated_at": "2026-12-27T09:01:01.926954+00:00",
   "module": "btc-paper-analysis-module",
   "nearest_levels": {
     "resistance": {
-      "price": 50000.0,
-      "source": "エンジン算出の直近レジスタンス"
+      "price": 49780.0,
+      "source": "フィボナッチ 0.236（スイング 46915.0→50665.0）"
     },
     "support": {
-      "price": 49689.0,
-      "source": "エンジン算出の直近サポート"
+      "price": 49232.5,
+      "source": "フィボナッチ 0.382（スイング 46915.0→50665.0）"
     }
   },
-  "price": 49756.5,
+  "price": 49713.5,
   "recommended_limits": {
     "basis": "様子見のため単一の指値は出さず、上下両シナリオを併記する。",
     "entry": null,
@@ -56,14 +56,14 @@
   "regime": "TREND_UP",
   "scenarios": {
     "long_on_breakout": {
-      "basis": "抵抗線 エンジン算出の直近レジスタンス の上抜け",
-      "breakout_above": 50000.0,
+      "basis": "抵抗線 フィボナッチ 0.236（スイング 46915.0→50665.0） の上抜け",
+      "breakout_above": 49780.0,
       "side": "long",
       "take_profit": null
     },
     "long_on_dip": {
-      "basis": "サポート エンジン算出の直近サポート までの下落",
-      "dip_to": 49689.0,
+      "basis": "サポート フィボナッチ 0.382（スイング 46915.0→50665.0） までの下落",
+      "dip_to": 49232.5,
       "side": "long"
     },
     "primary": {
@@ -75,7 +75,7 @@
     },
     "short_on_rally": {
       "basis": "抵抗線付近での戻り売り目安",
-      "entry": 50000.0,
+      "entry": 49780.0,
       "side": "short",
       "take_profit": 49232.5
     }
@@ -120,11 +120,11 @@
   },
   "timeframes": {
     "1d": {
-      "atr_pct": 5.2335,
+      "atr_pct": 5.238,
       "atr_percentile": 68.6,
       "candles": 150,
-      "ema20": 48813.13,
-      "ema50": 55243.58,
+      "ema20": 48809.04,
+      "ema50": 55241.89,
       "expected_range_pct": {
         "basis": "1本あたり変動率（絶対値）の中央値と75パーセンタイル",
         "p75": 2.1106,
@@ -148,15 +148,15 @@
       "window_to": "2026-12-27T00:00:00+00:00"
     },
     "1h": {
-      "atr_pct": 0.5568,
-      "atr_percentile": 2.9,
+      "atr_pct": 0.5259,
+      "atr_percentile": 0.7,
       "candles": 150,
-      "ema20": 49364.6,
-      "ema50": 49229.18,
+      "ema20": 49397.48,
+      "ema50": 49248.29,
       "expected_range_pct": {
         "basis": "1本あたり変動率（絶対値）の中央値と75パーセンタイル",
         "p75": 0.5269,
-        "typical": 0.2458
+        "typical": 0.2412
       },
       "resistance": {
         "price": 50109.33,
@@ -172,15 +172,15 @@
       },
       "trend": "up",
       "trend_label": "上昇",
-      "window_from": "2026-12-21T03:00:00+00:00",
-      "window_to": "2026-12-27T08:00:00+00:00"
+      "window_from": "2026-12-21T04:00:00+00:00",
+      "window_to": "2026-12-27T09:00:00+00:00"
     },
     "1w": {
-      "atr_pct": 14.2173,
+      "atr_pct": 14.2296,
       "atr_percentile": 21.9,
       "candles": 150,
-      "ema20": 64420.79,
-      "ema50": 72295.72,
+      "ema20": 64417.93,
+      "ema50": 72294.54,
       "expected_range_pct": {
         "basis": "1本あたり変動率（絶対値）の中央値と75パーセンタイル",
         "p75": 6.6668,
@@ -204,11 +204,11 @@
       "window_to": "2026-12-24T00:00:00+00:00"
     },
     "4h": {
-      "atr_pct": 1.5524,
+      "atr_pct": 1.5538,
       "atr_percentile": 0.7,
       "candles": 150,
-      "ema20": 49005.74,
-      "ema50": 47989.42,
+      "ema20": 49001.64,
+      "ema50": 47987.73,
       "expected_range_pct": {
         "basis": "1本あたり変動率（絶対値）の中央値と75パーセンタイル",
         "p75": 1.8035,
