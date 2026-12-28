@@ -345,6 +345,26 @@ Design pillars (fixing V19.x fatal flaws):
     entry_rsi / atr_percentile ledger recording are kept.
     Applies to new entries only; open positions are untouched.
     Paper only; live money still requires Stage 0 passage.
+  * V20.22 (2026-12-28, owner instruction to modify after the
+    05:30 JST F LONG stopped out in 15 minutes at -$120 with
+    zone_room_r = 0.049): setup F only, both directions, new
+    entries with zone_room_r < 0.5 are rejected. Corrected
+    round trips: F zone<0.5 n=25 EV -0.410R win 24% vs
+    zone>=0.5 n=9 EV +0.489R. F previously bypassed the
+    1.5R zone gate entirely (momentum continuation through
+    the zone); this adds a 0.5R floor, not the full 1.5R.
+    Rejected F candidates are recorded as
+    F_ZONE_GATE_REJECTED events (side, score, zone_room_r,
+    entry/stop/TP) for forward falsification: if the
+    rejected group runs EV >= 0 over its first 20 forward
+    candidates, or beats the surviving group, re-examine
+    the gate. Missing zone_room_r (no opposing zone on
+    record) does not reject: past F round trips had no
+    missing values, and blocking on a data gap would lose
+    entries for a recording fault; an entered candidate
+    still records zone_room_r = null in the ledger.
+    Margin band, leverage, cost filter and
+    PAPER_NEVER_STOP are unchanged.
 """
 
 import json
@@ -354,7 +374,7 @@ import urllib.request
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
-BUILD = "BTC_PAPER_V20_21_PRO_MARGIN_BAND_2026-12-27"
+BUILD = "BTC_PAPER_V20_22_PRO_2026-12-28"
 API = "https://api.hyperliquid.xyz/info"
 COIN = "BTC"
 
@@ -434,6 +454,9 @@ MIN_SCORE = 8                # confluence threshold for setups A / B
 MIN_SCORE_C = 6              # confluence threshold for setup C (range fade;
                              # half size, and its score mix differs by design)
 MIN_ZONE_ROOM_R = 1.5        # required room to opposing zone, in R
+F_MIN_ZONE_ROOM_R = 0.5      # V20.22: setup F floor (both directions);
+                             # F bypasses the 1.5R gate above, but
+                             # zone<0.5 was EV -0.410R (n=25)
 COST_FILTER_MULT = 2.0       # risk distance must be >= 2x round-trip cost
 # NOTE: with the stop clamped to <= 2.6 x ATR and typical 15m ATR at
 # 0.16-0.25% of price, a 3x multiple could mathematically never pass
@@ -2318,6 +2341,19 @@ def _candidate_c(ctx, side):
     return candidate, None
 
 
+def _f_zone_gate_rejected(candidate):
+    """V20.22: setup F with < 0.5R of room to the opposing zone.
+
+    Both directions. Missing zone_room_r does not reject (see
+    the V20.22 build note): no opposing zone on record is a
+    data gap, not evidence of a wall in front of the entry.
+    """
+    if candidate.get("setup") != "F":
+        return False
+    room_r = candidate.get("zone_room_r")
+    return room_r is not None and room_r < F_MIN_ZONE_ROOM_R
+
+
 def _candidate_f(ctx, side):
     """Setup F: trend continuation (momentum) entry.
 
@@ -2424,6 +2460,28 @@ def _candidate_f(ctx, side):
         return None, reason
     if candidate["score"] < MIN_SCORE:
         return None, f"スコア不足 {candidate['score']}<{MIN_SCORE}"
+    if _f_zone_gate_rejected(candidate):
+        # V20.22 shadow record: keep the rejected candidate so
+        # the gate can be falsified forward (main cycle writes
+        # it to state events, deduped per candle+side).
+        ctx.setdefault("f_zone_rejected", []).append({
+            "side": candidate["side"],
+            "setup": "F",
+            "regime": candidate.get("regime"),
+            "score": candidate["score"],
+            "zone_room_r": candidate["zone_room_r"],
+            "entry_price": candidate["entry_price"],
+            "stop_price": candidate["stop_price"],
+            "tp1_price": candidate["targets"]["tp1_price"],
+            "tp2_price": candidate["targets"]["tp2_price"],
+            "risk_distance": candidate["risk_distance"],
+            "entry_rsi": candidate.get("entry_rsi"),
+            "atr_percentile": candidate.get("atr_percentile"),
+        })
+        return None, (
+            f"F zone-roomゲート（進行余地"
+            f"{candidate['zone_room_r']:.3f}R<0.5R）"
+        )
     return candidate, None
 
 
@@ -6052,6 +6110,20 @@ def main():
         candidate, side_scores, notes, all_candidates = evaluate_entry(
             ctx, allowed_setups
         )
+        # V20.22: persist F zone-gate rejections as shadow
+        # records (deduped per candle+side so a persisting
+        # trigger is recorded once, not every cycle).
+        _fz_keys = s.setdefault("f_zone_rejected_keys", [])
+        for _rec in ctx.get("f_zone_rejected", []):
+            _key = f"{latest_candle}:{_rec['side']}"
+            if _key in _fz_keys:
+                continue
+            _fz_keys.append(_key)
+            event(
+                s, "F_ZONE_GATE_REJECTED",
+                candle_ts=latest_candle, **_rec,
+            )
+        s["f_zone_rejected_keys"] = _fz_keys[-200:]
         funnel_notes = list(notes)
         for _cs in copy_signals:
             notes.append(
