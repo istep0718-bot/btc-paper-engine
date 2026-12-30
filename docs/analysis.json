@@ -4,7 +4,7 @@
     "agreement_ratio": 0.25,
     "summary": "4時間軸中 0 軸が総合スタンスと一致。この値は時間軸間の一致度という機械的な指標であり、予測の的中確率ではない。"
   },
-  "data_generated_at": "2026-12-30T15:01:09.580476+00:00",
+  "data_generated_at": "2026-12-30T15:15:56.262327+00:00",
   "data_source": "docs/data.json (Hyperliquid candleSnapshot + engine signal/fibonacci)",
   "data_window": {
     "timeframes": {
@@ -31,19 +31,19 @@
     }
   },
   "disclaimer": "AI考察は実データからの機械計算による表示専用の参考情報であり、断定・利益の約束ではない。エンジンの発注・シグナル生成には接続していない。",
-  "generated_at": "2026-12-30T15:01:10.671175+00:00",
+  "generated_at": "2026-12-30T15:15:57.241707+00:00",
   "module": "btc-paper-analysis-module",
   "nearest_levels": {
     "resistance": {
-      "price": 49165.0,
+      "price": 48972.0,
       "source": "エンジン算出の直近レジスタンス"
     },
     "support": {
-      "price": 49024.5,
-      "source": "フィボナッチ 0.500（スイング 47668.0→50381.0）"
+      "price": 48816.0,
+      "source": "エンジン算出の直近サポート"
     }
   },
-  "price": 49106.5,
+  "price": 48865.5,
   "recommended_limits": {
     "basis": "様子見のため単一の指値は出さず、上下両シナリオを併記する。",
     "entry": null,
@@ -55,13 +55,13 @@
   "scenarios": {
     "long_on_breakout": {
       "basis": "抵抗線 エンジン算出の直近レジスタンス の上抜け",
-      "breakout_above": 49165.0,
+      "breakout_above": 48972.0,
       "side": "long",
       "take_profit": null
     },
     "long_on_dip": {
-      "basis": "サポート フィボナッチ 0.500（スイング 47668.0→50381.0） までの下落",
-      "dip_to": 49024.5,
+      "basis": "サポート エンジン算出の直近サポート までの下落",
+      "dip_to": 48816.0,
       "side": "long"
     },
     "primary": {
@@ -73,9 +73,9 @@
     },
     "short_on_rally": {
       "basis": "抵抗線付近での戻り売り目安",
-      "entry": 49165.0,
+      "entry": 48972.0,
       "side": "short",
-      "take_profit": 48704.37
+      "take_profit": 48248.58
     }
   },
   "schema_version": "1.0",
@@ -118,11 +118,11 @@
   },
   "timeframes": {
     "1d": {
-      "atr_pct": 4.9838,
+      "atr_pct": 5.0084,
       "atr_percentile": 60.6,
       "candles": 150,
-      "ema20": 48753.28,
-      "ema50": 54489.48,
+      "ema20": 48732.42,
+      "ema50": 54480.89,
       "expected_range_pct": {
         "basis": "1本あたり変動率（絶対値）の中央値と75パーセンタイル",
         "p75": 2.1106,
@@ -146,20 +146,20 @@
       "window_to": "2026-12-30T00:00:00+00:00"
     },
     "1h": {
-      "atr_pct": 0.6929,
-      "atr_percentile": 27.7,
+      "atr_pct": 0.7401,
+      "atr_percentile": 47.4,
       "candles": 150,
-      "ema20": 48605.71,
-      "ema50": 48588.38,
+      "ema20": 48584.85,
+      "ema50": 48579.79,
       "expected_range_pct": {
         "basis": "1本あたり変動率（絶対値）の中央値と75パーセンタイル",
-        "p75": 0.4502,
-        "typical": 0.2081
+        "p75": 0.4532,
+        "typical": 0.2111
       },
       "resistance": {
-        "price": 49429.33,
-        "source": "超短期・1時間足の過去の高値帯（3回タッチ）",
-        "touches": 3
+        "price": 48948.5,
+        "source": "超短期・1時間足の過去の高値帯（2回タッチ）",
+        "touches": 2
       },
       "score": 1,
       "stance": "long",
@@ -174,11 +174,11 @@
       "window_to": "2026-12-30T15:00:00+00:00"
     },
     "1w": {
-      "atr_pct": 14.4055,
+      "atr_pct": 14.4766,
       "atr_percentile": 21.9,
       "candles": 150,
-      "ema20": 64355.46,
-      "ema50": 72268.82,
+      "ema20": 64334.6,
+      "ema50": 72260.23,
       "expected_range_pct": {
         "basis": "1本あたり変動率（絶対値）の中央値と75パーセンタイル",
         "p75": 6.6668,
@@ -192,7 +192,7 @@
       "score": -1,
       "stance": "short",
       "support": {
-        "price": 49020.0,
+        "price": 40806.0,
         "source": "長期・週足の過去の安値帯（1回タッチ）",
         "touches": 1
       },
@@ -202,15 +202,15 @@
       "window_to": "2026-12-24T00:00:00+00:00"
     },
     "4h": {
-      "atr_pct": 1.491,
+      "atr_pct": 1.4983,
       "atr_percentile": 1.5,
       "candles": 150,
-      "ema20": 48613.83,
-      "ema50": 48288.68,
+      "ema20": 48592.97,
+      "ema50": 48280.09,
       "expected_range_pct": {
         "basis": "1本あたり変動率（絶対値）の中央値と75パーセンタイル",
         "p75": 1.4009,
-        "typical": 0.7866
+        "typical": 0.7625
       },
       "resistance": {
         "price": 49283.0,
