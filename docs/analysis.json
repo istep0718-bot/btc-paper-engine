@@ -1,10 +1,12 @@
 {
   "confidence": {
-    "agreeing_timeframes": [],
-    "agreement_ratio": 0.25,
-    "summary": "4時間軸中 0 軸が総合スタンスと一致。この値は時間軸間の一致度という機械的な指標であり、予測の的中確率ではない。"
+    "agreeing_timeframes": [
+      "1d"
+    ],
+    "agreement_ratio": 0.125,
+    "summary": "4時間軸中 1 軸が総合スタンスと一致。この値は時間軸間の一致度という機械的な指標であり、予測の的中確率ではない。"
   },
-  "data_generated_at": "2026-12-30T22:00:52.659995+00:00",
+  "data_generated_at": "2026-12-30T22:15:35.457319+00:00",
   "data_source": "docs/data.json (Hyperliquid candleSnapshot + engine signal/fibonacci)",
   "data_window": {
     "timeframes": {
@@ -31,19 +33,19 @@
     }
   },
   "disclaimer": "AI考察は実データからの機械計算による表示専用の参考情報であり、断定・利益の約束ではない。エンジンの発注・シグナル生成には接続していない。",
-  "generated_at": "2026-12-30T22:00:54.526689+00:00",
+  "generated_at": "2026-12-30T22:15:36.896054+00:00",
   "module": "btc-paper-analysis-module",
   "nearest_levels": {
     "resistance": {
-      "price": 48972.0,
-      "source": "エンジン算出の直近レジスタンス"
+      "price": 49740.73,
+      "source": "フィボナッチ 0.236（スイング 47668.0→50381.0）"
     },
     "support": {
-      "price": 48704.37,
-      "source": "フィボナッチ 0.618（スイング 47668.0→50381.0）"
+      "price": 49344.63,
+      "source": "フィボナッチ 0.382（スイング 47668.0→50381.0）"
     }
   },
-  "price": 48815.5,
+  "price": 49715.5,
   "recommended_limits": {
     "basis": "様子見のため単一の指値は出さず、上下両シナリオを併記する。",
     "entry": null,
@@ -54,14 +56,14 @@
   "regime": "HIGH_VOLATILITY",
   "scenarios": {
     "long_on_breakout": {
-      "basis": "抵抗線 エンジン算出の直近レジスタンス の上抜け",
-      "breakout_above": 48972.0,
+      "basis": "抵抗線 フィボナッチ 0.236（スイング 47668.0→50381.0） の上抜け",
+      "breakout_above": 49740.73,
       "side": "long",
       "take_profit": null
     },
     "long_on_dip": {
-      "basis": "サポート フィボナッチ 0.618（スイング 47668.0→50381.0） までの下落",
-      "dip_to": 48704.37,
+      "basis": "サポート フィボナッチ 0.382（スイング 47668.0→50381.0） までの下落",
+      "dip_to": 49344.63,
       "side": "long"
     },
     "primary": {
@@ -73,9 +75,9 @@
     },
     "short_on_rally": {
       "basis": "抵抗線付近での戻り売り目安",
-      "entry": 48972.0,
+      "entry": 49740.73,
       "side": "short",
-      "take_profit": 48248.58
+      "take_profit": 49024.5
     }
   },
   "schema_version": "1.0",
@@ -96,10 +98,10 @@
         "weight": 2
       },
       {
-        "stance": "short",
+        "stance": "wait",
         "timeframe": "1d",
-        "trend": "down",
-        "trend_label": "下降",
+        "trend": "sideways",
+        "trend_label": "横ばい",
         "weight": 3
       },
       {
@@ -112,20 +114,20 @@
     ],
     "label": "待ち（様子見）",
     "overall": "wait",
-    "reason": "超短期・1時間足は上昇、短期・4時間足は上昇、中期・日足は下降、長期・週足は下降。加重スコア -2（閾値 ±3）で総合は 待ち。",
+    "reason": "超短期・1時間足は上昇、短期・4時間足は上昇、中期・日足は横ばい、長期・週足は下降。加重スコア +1（閾値 ±3）で総合は 待ち。",
     "threshold": 3,
-    "weighted_score": -2
+    "weighted_score": 1
   },
   "timeframes": {
     "1d": {
-      "atr_pct": 5.0135,
-      "atr_percentile": 60.6,
+      "atr_pct": 5.0327,
+      "atr_percentile": 64.2,
       "candles": 150,
-      "ema20": 48729.09,
-      "ema50": 54479.52,
+      "ema20": 48813.09,
+      "ema50": 54514.11,
       "expected_range_pct": {
         "basis": "1本あたり変動率（絶対値）の中央値と75パーセンタイル",
-        "p75": 2.1106,
+        "p75": 2.1384,
         "typical": 1.0202
       },
       "resistance": {
@@ -133,40 +135,40 @@
         "source": "中期・日足の過去の高値帯（1回タッチ）",
         "touches": 1
       },
-      "score": -1,
-      "stance": "short",
+      "score": 0,
+      "stance": "wait",
       "support": {
         "price": 42489.0,
         "source": "中期・日足の過去の安値帯（1回タッチ）",
         "touches": 1
       },
-      "trend": "down",
-      "trend_label": "下降",
+      "trend": "sideways",
+      "trend_label": "横ばい",
       "window_from": "2026-08-03T00:00:00+00:00",
       "window_to": "2026-12-30T00:00:00+00:00"
     },
     "1h": {
-      "atr_pct": 0.7403,
-      "atr_percentile": 48.9,
+      "atr_pct": 0.8885,
+      "atr_percentile": 92.0,
       "candles": 150,
-      "ema20": 48573.69,
-      "ema50": 48575.28,
+      "ema20": 48657.69,
+      "ema50": 48609.87,
       "expected_range_pct": {
         "basis": "1本あたり変動率（絶対値）の中央値と75パーセンタイル",
-        "p75": 0.4502,
-        "typical": 0.2111
+        "p75": 0.4532,
+        "typical": 0.2277
       },
       "resistance": {
-        "price": 49103.75,
+        "price": 50237.25,
         "source": "超短期・1時間足の過去の高値帯（4回タッチ）",
         "touches": 4
       },
       "score": 1,
       "stance": "long",
       "support": {
-        "price": 48189.0,
-        "source": "超短期・1時間足の過去の安値帯（3回タッチ）",
-        "touches": 3
+        "price": 49187.25,
+        "source": "超短期・1時間足の過去の安値帯（4回タッチ）",
+        "touches": 4
       },
       "trend": "up",
       "trend_label": "上昇",
@@ -174,15 +176,15 @@
       "window_to": "2026-12-30T22:00:00+00:00"
     },
     "1w": {
-      "atr_pct": 14.4914,
+      "atr_pct": 14.229,
       "atr_percentile": 21.9,
       "candles": 150,
-      "ema20": 64331.27,
-      "ema50": 72258.86,
+      "ema20": 64415.27,
+      "ema50": 72293.45,
       "expected_range_pct": {
         "basis": "1本あたり変動率（絶対値）の中央値と75パーセンタイル",
         "p75": 6.6668,
-        "typical": 3.7877
+        "typical": 3.8206
       },
       "resistance": {
         "price": 66918.0,
@@ -192,7 +194,7 @@
       "score": -1,
       "stance": "short",
       "support": {
-        "price": 40806.0,
+        "price": 49020.0,
         "source": "長期・週足の過去の安値帯（1回タッチ）",
         "touches": 1
       },
@@ -202,20 +204,20 @@
       "window_to": "2026-12-24T00:00:00+00:00"
     },
     "4h": {
-      "atr_pct": 1.5247,
-      "atr_percentile": 4.4,
+      "atr_pct": 1.6291,
+      "atr_percentile": 13.1,
       "candles": 150,
-      "ema20": 48600.83,
-      "ema50": 48309.44,
+      "ema20": 48684.83,
+      "ema50": 48344.02,
       "expected_range_pct": {
         "basis": "1本あたり変動率（絶対値）の中央値と75パーセンタイル",
-        "p75": 1.3764,
+        "p75": 1.4009,
         "typical": 0.7866
       },
       "resistance": {
-        "price": 49283.0,
-        "source": "短期・4時間足の過去の高値帯（1回タッチ）",
-        "touches": 1
+        "price": 50523.0,
+        "source": "短期・4時間足の過去の高値帯（2回タッチ）",
+        "touches": 2
       },
       "score": 1,
       "stance": "long",
