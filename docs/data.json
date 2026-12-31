@@ -1,8 +1,8 @@
 {
   "build": "BTC_PAPER_V20_22_PRO_2026-12-28",
-  "generated_at": "2026-12-31T07:30:47.522137+00:00",
+  "generated_at": "2026-12-31T07:45:35.385443+00:00",
   "market_status": "OK",
-  "price": 51139.5,
+  "price": 51288.5,
   "funding_rate": 1.25e-05,
   "funding_rate_pct": 0.00125,
   "initial_equity": 1000.0,
@@ -22,26 +22,26 @@
     "long_score": 0,
     "short_score": 0,
     "score_edge": 0,
-    "rsi": 55.84,
-    "atr": 233.00786,
-    "ema9": 51108.46518790699,
-    "ema21": 51006.7662431678,
+    "rsi": 60.159,
+    "atr": 230.43587,
+    "ema9": 51146.9721503256,
+    "ema21": 51033.514766516186,
     "trend_15m": "UP",
     "trend_1h": "UP",
     "trend_4h": "UP",
-    "timestamp": "2026-12-31T07:30:47.522018+00:00",
-    "reference_price": 51104.0,
-    "previous_close": 50875.0,
+    "timestamp": "2026-12-31T07:45:35.385349+00:00",
+    "reference_price": 51301.0,
+    "previous_close": 51104.0,
     "reasons": [
       "明確な方向優位性なし"
     ],
     "flags": [],
     "bollinger": {
-      "middle": 51118.1,
-      "upper": 51464.344364575074,
-      "lower": 50771.85563542492,
-      "width_pct": 1.3546840143709389,
-      "position": 0.47963865777670833,
+      "middle": 51137.35,
+      "upper": 51479.29226120794,
+      "lower": 50795.407738792055,
+      "width_pct": 1.3373483812045146,
+      "position": 0.7392947853562943,
       "state": "INSIDE"
     },
     "fibonacci": {
@@ -57,21 +57,21 @@
       "trend": "UP"
     },
     "regime": "TREND_UP",
-    "adx": 35.56,
-    "atr_percentile": 63.0,
+    "adx": 34.53,
+    "atr_percentile": 61.0,
     "macd": {
-      "line": 196.9465,
-      "signal": 290.9124,
-      "hist": -93.9659,
-      "hist_prev": -101.1875
+      "line": 197.67,
+      "signal": 272.2639,
+      "hist": -74.5939,
+      "hist_prev": -93.9659
     },
-    "vwap": 51024.46369067026,
-    "relative_volume": 1.337,
+    "vwap": 51028.285621432864,
+    "relative_volume": 0.884,
     "htf_bias": "UP",
     "structure_bias": "UP",
     "support": 51101.0,
-    "resistance": 51140.0,
-    "premium": 0.0,
+    "resistance": 51440.0,
+    "premium": -0.0002494747,
     "setup": null,
     "score_breakdown": {},
     "entry_status": "WAIT（LONG 0 / SHORT 0、必要スコア 8、レジーム TREND_UP）",
@@ -79,7 +79,7 @@
       "A/LONG: 押し目/戻りが未形成",
       "B/LONG: 出来高不足",
       "C/LONG: レンジレジーム限定",
-      "F/LONG: 継続トリガー未発生",
+      "F/LONG: F zone-roomゲート（進行余地0.310R<0.5R）",
       "A/SHORT: レジーム不一致",
       "B/SHORT: 上位足が逆行",
       "C/SHORT: レンジレジーム限定",
@@ -29891,12 +29891,6 @@
   ],
   "equity_history": [
     {
-      "timestamp": "2026-12-21T07:00:53.768360+00:00",
-      "equity": 784.4298125605833,
-      "marked_equity": 784.4298125605833,
-      "price": 45863.5
-    },
-    {
       "timestamp": "2026-12-21T07:14:59.692379+00:00",
       "equity": 784.4298125605833,
       "marked_equity": 784.4298125605833,
@@ -35889,15 +35883,15 @@
       "equity": 877.8670755721133,
       "marked_equity": 877.8670755721133,
       "price": 51139.5
+    },
+    {
+      "timestamp": "2026-12-31T07:45:35.385433+00:00",
+      "equity": 877.8670755721133,
+      "marked_equity": 877.8670755721133,
+      "price": 51288.5
     }
   ],
   "events": [
-    {
-      "timestamp": "2026-12-25T01:15:40.855074+00:00",
-      "type": "PAPER_FUNDING_ESTIMATE",
-      "amount": -0.0003953,
-      "hours": 0.2467
-    },
     {
       "timestamp": "2026-12-25T01:30:41.727908+00:00",
       "type": "PAPER_FUNDING_ESTIMATE",
@@ -36550,6 +36544,23 @@
     {
       "timestamp": "2026-12-31T00:00:52.156919+00:00",
       "type": "DAILY_RESET"
+    },
+    {
+      "timestamp": "2026-12-31T07:45:35.385279+00:00",
+      "type": "F_ZONE_GATE_REJECTED",
+      "candle_ts": 1798702200000,
+      "side": "LONG",
+      "setup": "F",
+      "regime": "TREND_UP",
+      "score": 10,
+      "zone_room_r": 0.31037750988431534,
+      "entry_price": 51311.2602,
+      "stop_price": 50896.47563636332,
+      "tp1_price": 51933.43704545501,
+      "tp2_price": 52555.61389091002,
+      "risk_distance": 414.7845636366734,
+      "entry_rsi": 60.159432161234804,
+      "atr_percentile": 61.0
     }
   ],
   "stats_by_setup": {
@@ -36700,26 +36711,26 @@
     }
   },
   "indicators": {
-    "rsi_15m": 55.84,
-    "atr": 233.00786,
+    "rsi_15m": 60.159,
+    "atr": 230.43587,
     "bollinger": {
-      "middle": 51118.1,
-      "upper": 51464.344364575074,
-      "lower": 50771.85563542492,
-      "width_pct": 1.3546840143709389,
-      "position": 0.47963865777670833,
+      "middle": 51137.35,
+      "upper": 51479.29226120794,
+      "lower": 50795.407738792055,
+      "width_pct": 1.3373483812045146,
+      "position": 0.7392947853562943,
       "state": "INSIDE"
     },
-    "adx": 35.56,
-    "atr_percentile": 63.0,
+    "adx": 34.53,
+    "atr_percentile": 61.0,
     "macd": {
-      "line": 196.9465,
-      "signal": 290.9124,
-      "hist": -93.9659,
-      "hist_prev": -101.1875
+      "line": 197.67,
+      "signal": 272.2639,
+      "hist": -74.5939,
+      "hist_prev": -93.9659
     },
-    "vwap": 51024.46369067026,
-    "relative_volume": 1.337
+    "vwap": 51028.285621432864,
+    "relative_volume": 0.884
   },
   "fibonacci": {
     "swing_high": 51750.0,
@@ -36843,7 +36854,7 @@
     "short_ratio": 1.0,
     "enabled_pool": 1,
     "valid": false,
-    "updated_ts": 1798702247,
+    "updated_ts": 1798703135,
     "traders": [
       {
         "address": "0xe6ccc91418221ea04c4dac609b0eaee7f34ef79d",
@@ -38132,7 +38143,7 @@
       }
     ],
     "last_error": null,
-    "updated_at": "2026-12-31T07:30:47.441659+00:00"
+    "updated_at": "2026-12-31T07:45:35.327076+00:00"
   },
   "risk_monitor": {
     "note": "リスク上限はShadow測定のみ（本隊の見送り・サイズ変更は行わない）。variant_equityは決済ベース近似で、見送りによる後続トレードのサイズ変化は再現しない。",
@@ -38523,12 +38534,12 @@
   },
   "entry_funnel": {
     "started_at": "2026-11-20T04:00:51.583397+00:00",
-    "cycles_evaluated": 4062,
+    "cycles_evaluated": 4063,
     "context_cycles": {
-      "flat": 3343,
+      "flat": 3344,
       "position_open": 719,
       "event_blocked": 94,
-      "dd_band_10": 606,
+      "dd_band_10": 607,
       "dd_band_20": 914,
       "dd_band_30": 2394
     },
@@ -38538,7 +38549,7 @@
         "gate_rejected": {
           "score": 0,
           "cost": 15,
-          "other": 8106
+          "other": 8108
         },
         "selected": 2,
         "blocked": {
@@ -38556,7 +38567,7 @@
         "gate_rejected": {
           "score": 3,
           "cost": 4,
-          "other": 8112
+          "other": 8114
         },
         "selected": 2,
         "blocked": {
@@ -38574,7 +38585,7 @@
         "gate_rejected": {
           "score": 1,
           "cost": 36,
-          "other": 8087
+          "other": 8089
         },
         "selected": 0,
         "blocked": {
@@ -38592,7 +38603,7 @@
         "gate_rejected": {
           "score": 19,
           "cost": 12,
-          "other": 8023
+          "other": 8025
         },
         "selected": 28,
         "blocked": {
@@ -38643,14 +38654,14 @@
       }
     },
     "top_reasons": {
-      "C/LONG|レンジレジーム限定": 2886,
-      "C/SHORT|レンジレジーム限定": 2886,
+      "C/LONG|レンジレジーム限定": 2887,
+      "C/SHORT|レンジレジーム限定": 2887,
       "F/LONG|レジーム不一致（確立したトレンド限定）": 2877,
-      "F/SHORT|レジーム不一致（確立したトレンド限定）": 2867,
+      "F/SHORT|レジーム不一致（確立したトレンド限定）": 2868,
       "B/LONG|上位足が逆行": 2190,
       "A/LONG|レジーム不一致": 1868,
-      "A/SHORT|レジーム不一致": 1858,
-      "B/SHORT|上位足が逆行": 1817,
+      "A/SHORT|レジーム不一致": 1859,
+      "B/SHORT|上位足が逆行": 1818,
       "A/LONG|上位足バイアス不一致": 1585,
       "A/SHORT|上位足バイアス不一致": 1224,
       "B/LONG|レンジレジームではブレイクアウト禁止": 1176,
@@ -38658,7 +38669,7 @@
       "B/SHORT|出来高不足": 836,
       "C/LONG|RSI/BB極値でない": 785,
       "C/SHORT|RSI/BB極値でない": 739,
-      "B/LONG|出来高不足": 553,
+      "B/LONG|出来高不足": 554,
       "F/SHORT|継続トリガー未発生": 450,
       "A/SHORT|押し目/戻りが未形成": 441,
       "F/LONG|高ボラティリティで方向が揃っていない": 433,
@@ -38732,7 +38743,7 @@
       "LONG": {
         "event_id": "REV-L-1798699500000",
         "best_score": 0.0,
-        "bars_active": 3,
+        "bars_active": 4,
         "alpha_fired": false,
         "beta_fired": false,
         "beta_pending": false
@@ -38740,7 +38751,7 @@
       "SHORT": {
         "event_id": "REV-S-1798689600000",
         "best_score": 0.0,
-        "bars_active": 14,
+        "bars_active": 15,
         "alpha_fired": false,
         "beta_fired": false,
         "beta_pending": false
@@ -39155,8 +39166,8 @@
         "fire_failures": []
       }
     ],
-    "last_bar_time": "2026-12-31T07:15:00+00:00",
-    "updated_at": "2026-12-31T07:15:00+00:00",
+    "last_bar_time": "2026-12-31T07:30:00+00:00",
+    "updated_at": "2026-12-31T07:30:00+00:00",
     "last_error": null
   },
   "rev2": {
@@ -39181,7 +39192,7 @@
       "LONG": {
         "candidate_id": "REV2-L-1798695000000",
         "phase": "forward",
-        "bars_active": 8,
+        "bars_active": 9,
         "fired_any": false,
         "best_scores": {
           "L": null,
@@ -39192,7 +39203,7 @@
       "SHORT": {
         "candidate_id": "REV2-S-1798695900000",
         "phase": "forward",
-        "bars_active": 7,
+        "bars_active": 8,
         "fired_any": false,
         "best_scores": {
           "L": null,
@@ -40683,8 +40694,8 @@
         "trend_4h": "DOWN"
       }
     ],
-    "last_bar_time": "2026-12-31T07:15:00+00:00",
-    "updated_at": "2026-12-31T07:15:00+00:00",
+    "last_bar_time": "2026-12-31T07:30:00+00:00",
+    "updated_at": "2026-12-31T07:30:00+00:00",
     "last_error": null
   },
   "rev_eval": {
@@ -42441,12 +42452,12 @@
         "net_r": null
       }
     ],
-    "last_bar_time": "2026-12-31T07:15:00+00:00",
-    "updated_at": "2026-12-31T07:15:00+00:00",
+    "last_bar_time": "2026-12-31T07:30:00+00:00",
+    "updated_at": "2026-12-31T07:30:00+00:00",
     "last_error": null
   },
   "chart": {
-    "generated_at": "2026-12-31T07:30:48Z",
+    "generated_at": "2026-12-31T07:45:36Z",
     "source": "Hyperliquid candleSnapshot",
     "timeframes": {
       "1h": {
@@ -43497,9 +43508,9 @@
           [
             1798700400,
             50966.0,
-            51151.0,
+            51320.0,
             50840.0,
-            51151.0
+            51294.0
           ]
         ],
         "lines": {
@@ -44584,7 +44595,7 @@
             51123.0,
             51455.0,
             50840.0,
-            51151.0
+            51294.0
           ]
         ],
         "lines": {
@@ -45668,7 +45679,7 @@
             49992.0,
             51750.0,
             49948.0,
-            51151.0
+            51294.0
           ]
         ],
         "lines": {
@@ -46753,7 +46764,7 @@
             49992.0,
             51750.0,
             49948.0,
-            51151.0
+            51294.0
           ]
         ],
         "lines": {
@@ -47411,7 +47422,7 @@
             58904.0,
             59627.0,
             40806.0,
-            51151.0
+            51294.0
           ]
         ],
         "lines": {
