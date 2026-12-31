@@ -6,7 +6,7 @@
     "agreement_ratio": 0.125,
     "summary": "4時間軸中 1 軸が総合スタンスと一致。この値は時間軸間の一致度という機械的な指標であり、予測の的中確率ではない。"
   },
-  "data_generated_at": "2026-12-31T12:45:34.255730+00:00",
+  "data_generated_at": "2026-12-31T13:00:46.354914+00:00",
   "data_source": "docs/data.json (Hyperliquid candleSnapshot + engine signal/fibonacci)",
   "data_window": {
     "timeframes": {
@@ -17,8 +17,8 @@
       },
       "1h": {
         "candles": 150,
-        "from": "2026-12-25T07:00:00+00:00",
-        "to": "2026-12-31T12:00:00+00:00"
+        "from": "2026-12-25T08:00:00+00:00",
+        "to": "2026-12-31T13:00:00+00:00"
       },
       "1w": {
         "candles": 150,
@@ -33,19 +33,19 @@
     }
   },
   "disclaimer": "AI考察は実データからの機械計算による表示専用の参考情報であり、断定・利益の約束ではない。エンジンの発注・シグナル生成には接続していない。",
-  "generated_at": "2026-12-31T12:45:35.846099+00:00",
+  "generated_at": "2026-12-31T13:00:47.678378+00:00",
   "module": "btc-paper-analysis-module",
   "nearest_levels": {
     "resistance": {
-      "price": 51140.0,
-      "source": "エンジン算出の直近レジスタンス"
+      "price": 51750.0,
+      "source": "直近スイングハイ"
     },
     "support": {
-      "price": 50786.65,
-      "source": "フィボナッチ 0.236（スイング 47668.0→51750.0）"
+      "price": 50840.0,
+      "source": "エンジン算出の直近サポート"
     }
   },
-  "price": 51014.5,
+  "price": 51038.5,
   "recommended_limits": {
     "basis": "様子見のため単一の指値は出さず、上下両シナリオを併記する。",
     "entry": null,
@@ -56,14 +56,14 @@
   "regime": "RANGE",
   "scenarios": {
     "long_on_breakout": {
-      "basis": "抵抗線 エンジン算出の直近レジスタンス の上抜け",
-      "breakout_above": 51140.0,
+      "basis": "抵抗線 直近スイングハイ の上抜け",
+      "breakout_above": 51750.0,
       "side": "long",
       "take_profit": null
     },
     "long_on_dip": {
-      "basis": "サポート フィボナッチ 0.236（スイング 47668.0→51750.0） までの下落",
-      "dip_to": 50786.65,
+      "basis": "サポート エンジン算出の直近サポート までの下落",
+      "dip_to": 50840.0,
       "side": "long"
     },
     "primary": {
@@ -75,7 +75,7 @@
     },
     "short_on_rally": {
       "basis": "抵抗線付近での戻り売り目安",
-      "entry": 51140.0,
+      "entry": 51750.0,
       "side": "short",
       "take_profit": 50190.68
     }
@@ -120,11 +120,11 @@
   },
   "timeframes": {
     "1d": {
-      "atr_pct": 4.8296,
+      "atr_pct": 4.8274,
       "atr_percentile": 61.3,
       "candles": 150,
-      "ema20": 49047.6,
-      "ema50": 54389.16,
+      "ema20": 49049.22,
+      "ema50": 54389.83,
       "expected_range_pct": {
         "basis": "1本あたり変動率（絶対値）の中央値と75パーセンタイル",
         "p75": 2.1384,
@@ -148,15 +148,15 @@
       "window_to": "2026-12-31T00:00:00+00:00"
     },
     "1h": {
-      "atr_pct": 0.8772,
-      "atr_percentile": 89.1,
+      "atr_pct": 0.8224,
+      "atr_percentile": 87.6,
       "candles": 150,
-      "ema20": 50432.87,
-      "ema50": 49635.31,
+      "ema20": 50488.54,
+      "ema50": 49690.05,
       "expected_range_pct": {
         "basis": "1本あたり変動率（絶対値）の中央値と75パーセンタイル",
-        "p75": 0.4532,
-        "typical": 0.2277
+        "p75": 0.4502,
+        "typical": 0.2236
       },
       "resistance": {
         "price": 51602.5,
@@ -172,15 +172,15 @@
       },
       "trend": "up",
       "trend_label": "上昇",
-      "window_from": "2026-12-25T07:00:00+00:00",
-      "window_to": "2026-12-31T12:00:00+00:00"
+      "window_from": "2026-12-25T08:00:00+00:00",
+      "window_to": "2026-12-31T13:00:00+00:00"
     },
     "1w": {
-      "atr_pct": 13.1286,
+      "atr_pct": 13.1224,
       "atr_percentile": 15.3,
       "candles": 150,
-      "ema20": 63163.86,
-      "ema50": 71496.26,
+      "ema20": 63165.1,
+      "ema50": 71496.77,
       "expected_range_pct": {
         "basis": "1本あたり変動率（絶対値）の中央値と75パーセンタイル",
         "p75": 6.5803,
@@ -204,11 +204,11 @@
       "window_to": "2026-12-31T00:00:00+00:00"
     },
     "4h": {
-      "atr_pct": 1.5898,
+      "atr_pct": 1.5891,
       "atr_percentile": 13.1,
       "candles": 150,
-      "ema20": 49502.64,
-      "ema50": 48768.96,
+      "ema20": 49504.26,
+      "ema50": 48769.63,
       "expected_range_pct": {
         "basis": "1本あたり変動率（絶対値）の中央値と75パーセンタイル",
         "p75": 1.3764,
