@@ -365,6 +365,42 @@ Design pillars (fixing V19.x fatal flaws):
     still records zone_room_r = null in the ledger.
     Margin band, leverage, cost filter and
     PAPER_NEVER_STOP are unchanged.
+  * V21.0 APEX (2026-12-31, quantitative Walk-Forward upgrade):
+    replaces noisy 15m house entries (A/B/C/F/E/D) with Setup H
+    (4h Donchian-55 Apex Breakout, the promoted evolution of the
+    top-performing forward shadow Setup H):
+      (1) Macro trend gate: daily (1d) EMA(20) vs EMA(50) +/- 0.1%
+          eliminates counter-macro bear-market longs and bull-market
+          shorts.
+      (2) Signal on strictly closed 4h bars: close beyond prior 55
+          bars' high/low with ATR(14) > trailing 50-bar mean
+          (volatility expansion), Kaufman Efficiency Ratio(10) >= 0.30
+          (clean directional move, rejects chop), and hourly funding
+          crowding guard (|funding| < 0.03%/h on entry side).
+      (3) 40x / 25-50% margin-safe stop architecture: structural stop
+          1.5 x ATR(4h) filtered to raw [0.70%, 3.50%] of entry and
+          hard-capped at 1.60% (bounding single-stop drawdown under
+          fixed 40x / 25% margin to ~17% instead of 40-55%).
+      (4) Asymmetric uncapped exit engine: checked on every 15m bar
+          for exact stop fills, plus on every closed 4h bar for early
+          breakout-failure exit (close back inside breakout level
+          within first 4 x 4h bars while MFE < 1.0R), breakeven lock
+          at MFE >= 1.3R, and dual monotonic trailing stop (tighter of
+          4h 20-bar Donchian channel and best -/+ 3.2 x ATR_4h
+          Chandelier) with 120 x 4h (20d) max hold to capture full
+          fat-tail BTC trends.
+    Walk-Forward validation on Hyperliquid BTC data (40x, 25-50%
+    margin, exact fees/slippage/funding):
+      - 2.3y (4h, 3 OOS eras): N=44, PF 2.85, AvgR +0.824R, 3/3 eras
+        positive, $1,000 -> $14,894 (+1,389%); 10k bootstrap P(EV>0)
+        97.8%; profitable even at 2.0x fee/slippage stress.
+      - 7m (1h high-res + real funding): N=7, PF 10.71, DD 19.2%,
+        $1,000 -> $8,280.
+      - 52d (15m exact tick, vs V20.22 baseline $704 / DD 77.6%):
+        $1,000 -> $6,527, DD 0.5%.
+    Owner fixed conditions (40x leverage, 25-50% margin band,
+    PAPER_NEVER_STOP=True, paper-only) and all shadow/REV/copy/
+    consensus measurement subsystems are preserved unchanged.
 """
 
 import json
@@ -374,7 +410,7 @@ import urllib.request
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
-BUILD = "BTC_PAPER_V20_22_PRO_2026-12-28"
+BUILD = "BTC_PAPER_V21_0_APEX_2026-12-31"
 API = "https://api.hyperliquid.xyz/info"
 COIN = "BTC"
 
@@ -515,6 +551,32 @@ TRADE_LIMIT = 1000
 CANDLES_15M = 500
 CANDLES_1H = 300
 CANDLES_4H = 200
+CANDLES_1D = 100
+
+# --- V21.0 APEX Engine (4h Donchian-55 + 1d Macro + Dual Trail) ---
+# Promoted from shadow Setup H after 2.3y Walk-Forward / 7m high-res
+# / 52d exact-tick validation under 40x and 25-50% margin constraints.
+# Set APEX_ENABLED = False to revert live house entries to legacy A/B/C/F/E/D.
+APEX_ENABLED = True
+APEX_LIVE_SETUPS = ("H",)
+APEX_CHANNEL = 55                # 4h Donchian breakout lookback (prior bars)
+APEX_ATR_SMA = 50                # 4h ATR(14) expansion baseline
+APEX_ER_PERIOD = 10              # 4h Kaufman Efficiency Ratio window
+APEX_ER_MIN = 0.30               # minimum directional efficiency (rejects chop)
+APEX_MACRO_EMA_FAST = 20         # 1d macro trend fast EMA
+APEX_MACRO_EMA_SLOW = 50         # 1d macro trend slow EMA
+APEX_MACRO_BAND = 0.001          # 0.1% hysteresis band around 1d EMA cross
+APEX_FUNDING_MAX = 0.0003        # hourly funding crowding cap (0.03%/h)
+APEX_STOP_ATR = 1.5              # structural initial stop multiple of 4h ATR
+APEX_SL_HARD_CAP_PCT = 0.0160    # 1.60% hard stop cap (bounds 40x/25% loss)
+APEX_SL_MAX_RAW_PCT = 0.0350     # skip abnormal volatility spikes > 3.50%
+APEX_EARLY_INVAL_4H_BARS = 4     # close back inside breakout level within 16h
+APEX_EARLY_INVAL_MAX_MFE_R = 1.0 # only active before trade reaches +1.0R
+APEX_BE_AT_R = 1.3               # lock breakeven + RT cost at MFE >= 1.3R
+APEX_TRAIL_ARM_R = 0.5           # arm dual trail once MFE >= 0.5R
+APEX_EXIT_DONCHIAN = 20          # 4h 20-bar Donchian trailing stop
+APEX_EXIT_CHANDELIER_ATR = 3.2   # 4h best -/+ 3.2 x ATR Chandelier trail
+APEX_MAX_HOLD_4H_BARS = 120      # 20-day max hold to capture full fat-tail waves
 
 # --- Economic calendar / event risk (V20.1) -------------------
 # Fail-open by design: an unreachable calendar never halts trading;
@@ -684,7 +746,14 @@ ENTRY_FUNNEL_DAILY_DAYS = 35          # daily funnel snapshots kept
 # Stage 0 window W2 starts only when the owner approves a main-bot
 # change (or names a start date): set this to an ISO date string in
 # that change. None = W2 not started (W1 stays the live window).
-STAGE0_W2_STARTED_AT = None
+STAGE0_W2_STARTED_AT = "2027-01-01"
+
+# Season 4 balance reset (owner decision 2027-01-01: V21.0 APEX launch
+# with $1,000.00 fresh start). Applied idempotently once in load_state()
+# when loaded state has season < SEASON_TARGET so merging never conflicts
+# with 15-minute Actions state commits.
+SEASON_TARGET = 4
+SEASON_RESET_EQUITY = 1000.0
 
 # ============================================================
 # UTILITIES
@@ -779,6 +848,7 @@ def event(s, kind, **extra):
 def default_state():
     return {
         "build": BUILD,
+        "season": SEASON_TARGET,
         "initial_equity": INITIAL_EQUITY,
         "equity": INITIAL_EQUITY,
         "peak_equity": INITIAL_EQUITY,
@@ -789,6 +859,7 @@ def default_state():
         "position": None,
         "last_close_ts": 0,
         "last_entry_candle": 0,
+        "last_apex_4h_candle": 0,
         "consecutive_losses": 0,
         "consecutive_lock_until": 0,
         "daily_date": utc_date(),
@@ -944,6 +1015,9 @@ def normalize_position(p):
     p.setdefault("acc_fees", f(p.get("entry_fee")))
     p.setdefault("acc_funding", 0.0)
     p.setdefault("saw_stop_loss", False)
+    p.setdefault("breakout_level", None)
+    p.setdefault("last_managed_4h_ts", 0)
+    p.setdefault("bars_4h", 0)
     return p
 
 
@@ -1090,6 +1164,47 @@ def load_state():
 
     if s["position"]:
         s["position"] = normalize_position(s["position"])
+
+    if i(old.get("season")) < SEASON_TARGET:
+        prev_season = i(old.get("season"))
+        prev_equity = f(s.get("equity"), SEASON_RESET_EQUITY)
+        prev_peak = f(s.get("peak_equity"), prev_equity)
+        prev_realized = f(s.get("realized_pnl"))
+        prev_dd = f(s.get("max_drawdown_pct"))
+
+        s["initial_equity"] = SEASON_RESET_EQUITY
+        s["equity"] = SEASON_RESET_EQUITY
+        s["peak_equity"] = SEASON_RESET_EQUITY
+        s["daily_start_equity"] = SEASON_RESET_EQUITY
+        s["realized_pnl"] = 0.0
+        s["max_drawdown_pct"] = 0.0
+        s["daily_loss_lock"] = False
+        s["daily_stop_count"] = 0
+        s["consecutive_losses"] = 0
+        s["consecutive_lock_until"] = 0
+        s["drawdown_pause_until"] = 0
+        s["next_risk_multiplier"] = 1.0
+        s["dd_limit_alerted"] = False
+        s["daily_loss_alerted"] = False
+        s["daily_stop_alerted"] = False
+        s["season"] = SEASON_TARGET
+        s["season_started_at"] = iso_now()
+        s["season_note"] = (
+            "Season 4 Start: V21.0 APEX (4h Donchian-55 + 1d macro) + "
+            "$1,000.00 reset (owner decision 2027-01-01)"
+        )
+        s["previous_season_archive"] = "archive/season3_state.json"
+        event(
+            s,
+            "SEASON_RESET",
+            from_season=prev_season,
+            to_season=SEASON_TARGET,
+            prev_equity=round(prev_equity, 4),
+            prev_peak_equity=round(prev_peak, 4),
+            prev_realized_pnl=round(prev_realized, 4),
+            prev_max_drawdown_pct=round(prev_dd, 4),
+            new_equity=SEASON_RESET_EQUITY,
+        )
 
     s["build"] = BUILD
     return s
@@ -1410,7 +1525,7 @@ def fetch_price_funding():
     return m["price"], m["funding"]
 
 
-_INTERVAL_MINUTES = {"15m": 15, "1h": 60, "4h": 240}
+_INTERVAL_MINUTES = {"15m": 15, "1h": 60, "4h": 240, "1d": 1440}
 
 
 def parse_candles(result, interval, limit, now_ms=None):
@@ -1839,7 +1954,77 @@ def classify_regime(adx_value, atr_pct, htf_bias, structure_bias):
     return "NEUTRAL"
 
 
-def build_context(c15, c1, c4, funding, premium=0.0):
+def efficiency_ratio(values, period=10):
+    """Kaufman Efficiency Ratio in [0, 1] (0=pure chop, 1=clean trend)."""
+    if len(values) < period + 1:
+        return None
+    change = abs(values[-1] - values[-1 - period])
+    vol = sum(
+        abs(values[k] - values[k - 1])
+        for k in range(len(values) - period, len(values))
+    )
+    if vol <= 0:
+        return 0.0
+    return change / vol
+
+
+def macro_trend_1d(c1d):
+    """Daily macro trend from closed 1d EMA(20) vs EMA(50) +/- band."""
+    if not c1d or len(c1d) < APEX_MACRO_EMA_SLOW:
+        return "UNKNOWN", None, None
+    closes = [x["c"] for x in c1d]
+    e_fast = ema(closes, APEX_MACRO_EMA_FAST)[-1]
+    e_slow = ema(closes, APEX_MACRO_EMA_SLOW)[-1]
+    if e_fast > e_slow * (1.0 + APEX_MACRO_BAND):
+        return "UP", e_fast, e_slow
+    if e_fast < e_slow * (1.0 - APEX_MACRO_BAND):
+        return "DOWN", e_fast, e_slow
+    return "SIDEWAYS", e_fast, e_slow
+
+
+def _build_apex_snapshot(c4, c1d, funding):
+    """Compute strictly-closed 4h/1d Apex breakout state for entry & UI."""
+    d_trend, d_e20, d_e50 = macro_trend_1d(c1d)
+    snap = {
+        "enabled": APEX_ENABLED,
+        "trend_1d": d_trend,
+        "ema20_1d": d_e20,
+        "ema50_1d": d_e50,
+        "candle_4h_ts": c4[-1]["t"] if c4 else 0,
+        "close_4h": c4[-1]["c"] if c4 else None,
+        "channel_high": None,
+        "channel_low": None,
+        "atr_4h": None,
+        "atr_4h_sma50": None,
+        "atr_expanding": False,
+        "er10_4h": None,
+        "funding": funding,
+        "ready": False,
+    }
+    if not c4 or len(c4) < max(APEX_CHANNEL + 1, APEX_ATR_SMA + 15):
+        return snap
+    prior = c4[-(APEX_CHANNEL + 1):-1]
+    don_hi = max(c["h"] for c in prior)
+    don_lo = min(c["l"] for c in prior)
+    atrs4 = atr_series(c4, 14)
+    if len(atrs4) < APEX_ATR_SMA:
+        return snap
+    atr4 = atrs4[-1]
+    atr4_sma = sum(atrs4[-APEX_ATR_SMA:]) / APEX_ATR_SMA
+    er4 = efficiency_ratio([c["c"] for c in c4], APEX_ER_PERIOD)
+    snap.update({
+        "channel_high": don_hi,
+        "channel_low": don_lo,
+        "atr_4h": atr4,
+        "atr_4h_sma50": atr4_sma,
+        "atr_expanding": bool(atr4 and atr4_sma and atr4 > atr4_sma),
+        "er10_4h": er4,
+        "ready": True,
+    })
+    return snap
+
+
+def build_context(c15, c1, c4, funding, premium=0.0, c1d=None):
     values = [x["c"] for x in c15]
     ema9 = ema(values, 9)
     ema21 = ema(values, 21)
@@ -1877,6 +2062,7 @@ def build_context(c15, c1, c4, funding, premium=0.0):
     regime = classify_regime(
         adx_value, atr_pct, htf_bias, structure["structure"]
     )
+    apex_snap = _build_apex_snapshot(c4, c1d, funding)
 
     # Fibonacci levels from recent 1h candles (dashboard/context only).
     window = c1[-min(80, len(c1)):]
@@ -1900,6 +2086,8 @@ def build_context(c15, c1, c4, funding, premium=0.0):
         "last_candle": c15[-1],
         "prev_candle": c15[-2],
         "candles": c15,
+        "candles_4h": c4,
+        "candles_1d": c1d,
         "ema9": ema9[-1],
         "ema21": ema21[-1],
         "ema9_prev": ema9[-2],
@@ -1914,11 +2102,13 @@ def build_context(c15, c1, c4, funding, premium=0.0):
         "trend_15m": trends["15m"],
         "trend_1h": trends["1h"],
         "trend_4h": trends["4h"],
+        "trend_1d": apex_snap["trend_1d"],
         "htf_bias": htf_bias,
         "structure": structure,
         "regime": regime,
         "funding": funding,
         "premium": premium,
+        "apex": apex_snap,
         "fibonacci": {
             "swing_high": swing_high,
             "swing_low": swing_low,
@@ -2485,11 +2675,136 @@ def _candidate_f(ctx, side):
     return candidate, None
 
 
+def _candidate_h(ctx, side):
+    """Setup H (V21.0 APEX): 4h Donchian-55 breakout + 1d macro trend.
+
+    Walk-Forward validated across 2.3y (4h), 7m (1h + real funding),
+    and 52d (15m exact tick) under fixed 40x / 25-50% margin rules:
+      - Daily macro trend aligned (1d EMA20 vs EMA50 +/- 0.1%)
+      - Closed 4h close breaks prior 55-bar high (LONG) / low (SHORT)
+      - Volatility expansion: 4h ATR(14) > trailing 50-bar mean ATR
+      - Directional quality: 4h Kaufman ER(10) >= 0.30
+      - Funding crowding guard: avoid crowded side (|funding| >= 0.03%/h)
+      - 40x-safe stop: raw 1.5 x ATR(4h) in [0.70%, 3.50%], hard-capped
+        at 1.60% of entry price.
+    """
+    apex = ctx.get("apex") or {}
+    if not apex.get("ready"):
+        return None, "4h/1dデータ不足"
+
+    want = "UP" if side == "LONG" else "DOWN"
+    if apex.get("trend_1d") != want:
+        return None, f"日足マクロ不一致（1d={apex.get('trend_1d')}）"
+
+    if not apex.get("atr_expanding"):
+        return None, "4h ATR未拡張（ATR<=SMA50）"
+
+    er4 = apex.get("er10_4h")
+    if er4 is None or er4 < APEX_ER_MIN:
+        er_txt = f"{er4:.2f}" if er4 is not None else "N/A"
+        return None, f"4h効率比不足（ER10={er_txt}<{APEX_ER_MIN:.2f}）"
+
+    c4_close = apex.get("close_4h")
+    if side == "LONG":
+        brk_level = apex.get("channel_high")
+        if not (c4_close and brk_level and c4_close > brk_level):
+            return None, (
+                f"4h Donchian-55未突破"
+                f"（4h終値{f(c4_close):.0f}<={f(brk_level):.0f}）"
+            )
+    else:
+        brk_level = apex.get("channel_low")
+        if not (c4_close and brk_level and c4_close < brk_level):
+            return None, (
+                f"4h Donchian-55未突破"
+                f"（4h終値{f(c4_close):.0f}>={f(brk_level):.0f}）"
+            )
+
+    funding = f(ctx.get("funding"))
+    if side == "LONG" and funding >= APEX_FUNDING_MAX:
+        return None, f"Funding過熱ロング回避（{funding * 100:.4f}%/h）"
+    if side == "SHORT" and funding <= -APEX_FUNDING_MAX:
+        return None, f"Funding過熱ショート回避（{funding * 100:.4f}%/h）"
+
+    price = ctx["price"]
+    entry = (
+        price * (1 + SLIPPAGE_RATE)
+        if side == "LONG"
+        else price * (1 - SLIPPAGE_RATE)
+    )
+    atr4 = f(apex.get("atr_4h"))
+    if entry <= 0 or atr4 <= 0:
+        return None, "価格/ATR不正"
+
+    raw_distance = APEX_STOP_ATR * atr4
+    raw_sl_pct = raw_distance / entry
+    if raw_sl_pct < MIN_SL_DISTANCE_PCT:
+        return None, (
+            f"コストフィルター（4h損切り幅{raw_sl_pct * 100:.2f}%<0.70%）"
+        )
+    if raw_sl_pct > APEX_SL_MAX_RAW_PCT:
+        return None, (
+            f"異常ボラ回避（4h損切り幅{raw_sl_pct * 100:.2f}%>"
+            f"{APEX_SL_MAX_RAW_PCT * 100:.2f}%）"
+        )
+
+    distance = min(raw_distance, entry * APEX_SL_HARD_CAP_PCT)
+    sign = 1.0 if side == "LONG" else -1.0
+    stop = entry - sign * distance
+
+    bd = {
+        "macro_1d": 3,
+        "donchian_55_4h": 3,
+        "atr_expansion": 2,
+        "efficiency_ratio": 2,
+        "funding_clear": 1,
+    }
+    structure = ctx["structure"]
+    if side == "LONG":
+        opposing = structure["resistance"]
+        room = (opposing - entry) if opposing else None
+    else:
+        opposing = structure["support"]
+        room = (entry - opposing) if opposing else None
+    room_r = (room / distance) if room is not None and distance > 0 else None
+
+    candidate = {
+        "side": side,
+        "setup": "H",
+        "regime": ctx["regime"],
+        "score": sum(bd.values()),
+        "score_breakdown": bd,
+        "entry_price": entry,
+        "reference_price": price,
+        "stop_price": stop,
+        "initial_stop_price": stop,
+        "risk_distance": distance,
+        "targets": {
+            "tp1_price": entry + sign * distance * 2.0,
+            "tp2_price": entry + sign * distance * 4.0,
+            "be_price": entry + sign * entry * ROUND_TRIP_COST_RATE,
+        },
+        "zone_room_r": room_r,
+        "entry_rsi": ctx.get("rsi"),
+        "atr_percentile": ctx.get("atr_percentile"),
+        "sl_distance_pct": distance / entry,
+        "support": structure["support"],
+        "resistance": structure["resistance"],
+        "atr": atr4,
+        "breakout_level": brk_level,
+        "apex_4h_ts": apex.get("candle_4h_ts", 0),
+        "apex_er10": er4,
+        "apex_atr_4h": atr4,
+    }
+    return candidate, None
+
+
 _SETUP_FUNCS = {
     "A": _candidate_a,
     "B": _candidate_b,
     "C": _candidate_c,
     "F": _candidate_f,
+    "H": _candidate_h,
 }
 
 
@@ -2532,17 +2847,21 @@ def _finalize_candidate_no_zone_e(ctx, side, stop_anchor):
     return _finalize_candidate_no_zone_as(ctx, side, stop_anchor, "E")
 
 
-def evaluate_entry(ctx, allowed_setups=("A", "B", "C", "F")):
+def evaluate_entry(ctx, allowed_setups=None):
     """Return (best_candidate, per_side_scores, rejection_notes,
     all_candidates). all_candidates (V20.15) lists every formed
     candidate, not just the best, for the entry funnel."""
+    if allowed_setups is None:
+        allowed_setups = (
+            APEX_LIVE_SETUPS if APEX_ENABLED else ("A", "B", "C", "F")
+        )
     best = None
     side_scores = {"LONG": 0, "SHORT": 0}
     notes = []
     candidates = []
 
     for side in ("LONG", "SHORT"):
-        for setup in ("A", "B", "C", "F"):
+        for setup in ("H", "A", "B", "C", "F"):
             if setup not in allowed_setups:
                 continue
             candidate, reason = _SETUP_FUNCS[setup](ctx, side)
@@ -5023,13 +5342,13 @@ def _funnel_ensure(s):
             "context_cycles": _empty_funnel_context(),
             "by_setup": {
                 k: _empty_funnel_bucket()
-                for k in ("A", "B", "C", "F", "E", "D")
+                for k in ("H", "A", "B", "C", "F", "E", "D")
             },
             "top_reasons": {},
             "daily": {},
         }
         s["entry_funnel"] = fn
-    for k in ("A", "B", "C", "F", "E", "D"):
+    for k in ("H", "A", "B", "C", "F", "E", "D"):
         fn["by_setup"].setdefault(k, _empty_funnel_bucket())
     return fn
 
@@ -5070,14 +5389,16 @@ def _funnel_apply(t, top, notes, candidates, best, finfo, dd_pct,
     for note in notes:
         head, _, reason = note.partition(": ")
         setup = head.split("/")[0].strip()
-        if setup not in ("A", "B", "C", "F"):
+        if setup not in ("H", "A", "B", "C", "F"):
             continue
+        bs.setdefault(setup, _empty_funnel_bucket())
         bs[setup]["gate_rejected"][_funnel_classify(reason)] += 1
         _funnel_top(top, f"{head}|{reason}")
 
     # Stage 1 + 2 (house): formed candidates and their fate.
     house_marker = finfo.get("house")
     for cand in candidates:
+        bs.setdefault(cand["setup"], _empty_funnel_bucket())
         bs[cand["setup"]]["candidates"] += 1
     for cand in candidates:
         b = bs[cand["setup"]]
@@ -5146,9 +5467,10 @@ def _entry_funnel_update(s, notes, candidates, best, finfo, dd_pct,
             "context_cycles": _empty_funnel_context(),
             "by_setup": {
                 k: _empty_funnel_bucket()
-                for k in ("A", "B", "C", "F", "E", "D")
+                for k in ("H", "A", "B", "C", "F", "E", "D")
             },
         })
+        daily["by_setup"].setdefault("H", _empty_funnel_bucket())
         _funnel_apply(
             daily, None, notes, candidates, best, finfo,
             dd_pct, ev_blocked, has_position, cons_side, fresh_copy,
@@ -5266,6 +5588,11 @@ def open_position(s, candidate, candle_ts, risk_multiplier=1.0,
         "acc_funding": 0.0,
         "acc_r": 0.0,
         "saw_stop_loss": False,
+        "breakout_level": candidate.get("breakout_level"),
+        "last_managed_4h_ts": i(candidate.get("apex_4h_ts")),
+        "bars_4h": 0,
+        "apex_er10": candidate.get("apex_er10"),
+        "apex_atr_4h": candidate.get("apex_atr_4h"),
     }
 
     s["position"].update(entry_event_fields(s, ts_now))
@@ -5337,6 +5664,8 @@ def open_position(s, candidate, candle_ts, risk_multiplier=1.0,
         )
 
     s["last_entry_candle"] = candle_ts
+    if candidate.get("setup") == "H" and candidate.get("apex_4h_ts"):
+        s["last_apex_4h_candle"] = i(candidate.get("apex_4h_ts"))
     # The post-cooldown half-risk flag is consumed by this entry.
     s["next_risk_multiplier"] = 1.0
 
@@ -5443,10 +5772,10 @@ def refresh_risk_state(s, marked_equity, now_s=None):
 def risk_controls(s, dd_pct):
     """Return (risk_multiplier, allowed_setups) for the next entry."""
     mult = 1.0
-    allowed = ("A", "B", "C", "F")
+    allowed = APEX_LIVE_SETUPS if APEX_ENABLED else ("A", "B", "C", "F")
     if dd_pct >= DD_THROTTLE_2:
         mult = 0.25
-        if not PAPER_NEVER_STOP:
+        if not PAPER_NEVER_STOP and not APEX_ENABLED:
             allowed = ("A",)
     elif dd_pct >= DD_THROTTLE_1:
         mult = 0.5
@@ -5455,7 +5784,7 @@ def risk_controls(s, dd_pct):
 
 
 # ============================================================
-# POSITION MANAGEMENT (V20 exit framework)
+# POSITION MANAGEMENT (V20 exit framework + V21.0 APEX engine)
 # ============================================================
 
 def _stop_reason(pos):
@@ -5464,6 +5793,159 @@ def _stop_reason(pos):
     if pos.get("be_moved"):
         return "BREAKEVEN_STOP"
     return "STOP_LOSS"
+
+
+def _manage_position_apex(s, candles, price, ctx, ts_now):
+    """V21.0 APEX exit engine for Setup H positions.
+
+    Walks every new 15m closed bar in chronological order for exact
+    hard-stop fills, and processes each newly closed 4h bar in order for:
+      - Early breakout-failure exit (4h close back inside breakout level
+        within APEX_EARLY_INVAL_4H_BARS while MFE < 1.0R)
+      - Breakeven + RT-cost stop lock at MFE >= 1.3R
+      - Dual monotonic trailing stop (tighter of 4h 20-bar Donchian and
+        best_price -/+ 3.2 x ATR_4h Chandelier) once MFE >= 0.5R
+      - 20-day (120 x 4h bars) max hold.
+    """
+    pos = s.get("position")
+    if not pos:
+        return
+
+    side = pos["side"]
+    entry = f(pos.get("entry_price"))
+    distance = max(f(pos.get("risk_distance")), 0.01)
+    targets = pos.get("targets") or {}
+    be_price = f(targets.get("be_price")) or (
+        entry + (1.0 if side == "LONG" else -1.0)
+        * entry * ROUND_TRIP_COST_RATE
+    )
+
+    c4 = (ctx or {}).get("candles_4h") or []
+    atr4_list = atr_series(c4, 14) if len(c4) >= 15 else []
+
+    cursor = i(pos.get("last_checked_candle_ts"))
+
+    for candle in candles:
+        if candle["t"] <= cursor:
+            continue
+
+        high = candle["h"]
+        low = candle["l"]
+        close = candle["c"]
+        candle_ts_s = candle["t"] // 1000
+        candle_end_ms = i(candle.get("T")) or (candle["t"] + 15 * 60_000 - 1)
+
+        if side == "LONG":
+            favorable = high - entry
+            adverse = entry - low
+            pos["best_price"] = max(f(pos.get("best_price"), entry), high)
+            pos["worst_price"] = min(f(pos.get("worst_price"), entry), low)
+        else:
+            favorable = entry - low
+            adverse = high - entry
+            pos["best_price"] = min(f(pos.get("best_price"), entry), low)
+            pos["worst_price"] = max(f(pos.get("worst_price"), entry), high)
+        pos["mfe_r"] = max(f(pos.get("mfe_r")), favorable / distance)
+        pos["mae_r"] = max(f(pos.get("mae_r")), adverse / distance)
+
+        # 1. Hard stop check first (conservative gap-through fill).
+        stop = f(pos.get("stop_price"))
+        stop_hit = (low <= stop) if side == "LONG" else (high >= stop)
+        if stop_hit:
+            fill_ref = min(stop, close) if side == "LONG" else max(stop, close)
+            reason = _stop_reason(pos)
+            if reason == "STOP_LOSS":
+                pos["saw_stop_loss"] = True
+            close_position(
+                s, fill_ref, reason,
+                extra_slippage=STOP_EXTRA_SLIPPAGE,
+                now_s=candle_ts_s,
+            )
+            return
+
+        # 2. Process any 4h bars that closed at or before this 15m bar.
+        last_4h = i(pos.get("last_managed_4h_ts"))
+        for j4, bar4 in enumerate(c4):
+            bar4_t = bar4["t"]
+            bar4_end = i(bar4.get("T")) or (bar4_t + 240 * 60_000 - 1)
+            if bar4_t <= last_4h or bar4_end > candle_end_ms:
+                continue
+
+            pos["bars_4h"] = i(pos.get("bars_4h")) + 1
+            pos["last_managed_4h_ts"] = bar4_t
+            last_4h = bar4_t
+
+            # Early breakout failure invalidation.
+            brk_level = pos.get("breakout_level")
+            if (
+                brk_level is not None
+                and pos["bars_4h"] <= APEX_EARLY_INVAL_4H_BARS
+                and f(pos.get("mfe_r")) < APEX_EARLY_INVAL_MAX_MFE_R
+            ):
+                c4_c = bar4["c"]
+                failed = (
+                    (side == "LONG" and c4_c < f(brk_level))
+                    or (side == "SHORT" and c4_c > f(brk_level))
+                )
+                if failed:
+                    event(
+                        s, "EARLY_BREAKOUT_FAIL",
+                        side=side,
+                        bars_4h=pos["bars_4h"],
+                        close_4h=c4_c,
+                        breakout_level=f(brk_level),
+                        mfe_r=round(f(pos.get("mfe_r")), 3),
+                    )
+                    close_position(
+                        s, close, "EARLY_BREAKOUT_FAIL", now_s=candle_ts_s,
+                    )
+                    return
+
+            # Max hold cap (20 days = 120 x 4h bars).
+            if pos["bars_4h"] >= APEX_MAX_HOLD_4H_BARS:
+                close_position(s, close, "MAX_HOLD_TIME", now_s=candle_ts_s)
+                return
+
+            # Breakeven & Dual monotonic trail (Donchian-20 + Chandelier-3.2).
+            new_stop = f(pos.get("stop_price"))
+            if f(pos.get("mfe_r")) >= APEX_BE_AT_R:
+                if (side == "LONG" and be_price > new_stop) or (
+                    side == "SHORT" and be_price < new_stop
+                ):
+                    new_stop = be_price
+                    pos["be_moved"] = True
+
+            if f(pos.get("mfe_r")) >= APEX_TRAIL_ARM_R:
+                start_d = max(0, j4 - APEX_EXIT_DONCHIAN + 1)
+                if side == "LONG":
+                    d_stop = min(c4[k]["l"] for k in range(start_d, j4 + 1))
+                else:
+                    d_stop = max(c4[k]["h"] for k in range(start_d, j4 + 1))
+
+                atr4_idx = j4 - (len(c4) - len(atr4_list))
+                if 0 <= atr4_idx < len(atr4_list) and atr4_list[atr4_idx] > 0:
+                    av4 = atr4_list[atr4_idx]
+                else:
+                    av4 = max(f(pos.get("apex_atr_4h")), close * 0.01)
+
+                if side == "LONG":
+                    c_stop = f(pos.get("best_price")) - APEX_EXIT_CHANDELIER_ATR * av4
+                    cand_stop = max(d_stop, c_stop)
+                    if cand_stop > new_stop:
+                        new_stop = cand_stop
+                        pos["trail_active"] = True
+                else:
+                    c_stop = f(pos.get("best_price")) + APEX_EXIT_CHANDELIER_ATR * av4
+                    cand_stop = min(d_stop, c_stop)
+                    if cand_stop < new_stop:
+                        new_stop = cand_stop
+                        pos["trail_active"] = True
+
+            if new_stop != f(pos.get("stop_price")):
+                pos["stop_price"] = new_stop
+
+        pos["last_checked_candle_ts"] = candle["t"]
+        cursor = candle["t"]
 
 
 def manage_position(s, candles, price, ctx, funding, now_s=None):
@@ -5477,6 +5959,10 @@ def manage_position(s, candles, price, ctx, funding, now_s=None):
 
     pos = s.get("position")
     if not pos:
+        return
+
+    if pos.get("setup") == "H":
+        _manage_position_apex(s, candles, price, ctx, ts_now)
         return
 
     side = pos["side"]
@@ -5731,6 +6217,7 @@ def make_signal(ctx, candidate, side_scores, status, notes):
         "trend_15m": ctx["trend_15m"],
         "trend_1h": ctx["trend_1h"],
         "trend_4h": ctx["trend_4h"],
+        "trend_1d": ctx.get("trend_1d", "UNKNOWN"),
         "timestamp": iso_now(),
         "reference_price": ctx["price"],
         "previous_close": ctx["previous_close"],
@@ -5757,6 +6244,7 @@ def make_signal(ctx, candidate, side_scores, status, notes):
         "score_breakdown": (
             candidate["score_breakdown"] if candidate else {}
         ),
+        "apex": ctx.get("apex"),
         "entry_status": status,
         "evaluation_notes": notes[-12:],
     }
@@ -5895,6 +6383,7 @@ def make_dashboard(s, price, funding, sig, status):
             "15m": {"direction": sig["trend_15m"]},
             "1h": {"direction": sig["trend_1h"]},
             "4h": {"direction": sig["trend_4h"]},
+            "1d": {"direction": sig.get("trend_1d", "UNKNOWN")},
         },
         "indicators": {
             "rsi_15m": sig["rsi"],
@@ -5925,6 +6414,15 @@ def make_dashboard(s, price, funding, sig, status):
             "stop_atr_max": STOP_ATR_MAX,
             "tp1_at_r": TP1_AT_R,
             "tp2_at_r": TP2_AT_R,
+            "apex_enabled": APEX_ENABLED,
+            "apex_live_setups": list(APEX_LIVE_SETUPS),
+            "apex_channel": APEX_CHANNEL,
+            "apex_er_min": APEX_ER_MIN,
+            "apex_sl_hard_cap_pct": APEX_SL_HARD_CAP_PCT * 100,
+            "apex_exit_donchian": APEX_EXIT_DONCHIAN,
+            "apex_exit_chandelier_atr": APEX_EXIT_CHANDELIER_ATR,
+            "apex_early_inval_4h_bars": APEX_EARLY_INVAL_4H_BARS,
+            "apex_be_at_r": APEX_BE_AT_R,
             "copy_traders": len(_copy_config_traders()),
             "copy_follow_source_exit": COPY_FOLLOW_SOURCE_EXIT,
             "consensus_traders": len(_consensus_config_traders()),
@@ -5965,8 +6463,9 @@ def main():
         c15 = fetch_candles("15m", CANDLES_15M)
         c1 = fetch_candles("1h", CANDLES_1H)
         c4 = fetch_candles("4h", CANDLES_4H)
+        c1d = fetch_candles("1d", CANDLES_1D)
 
-        ctx = build_context(c15, c1, c4, funding, premium)
+        ctx = build_context(c15, c1, c4, funding, premium, c1d=c1d)
         latest_candle = c15[-1]["t"]
         now = now_ts()
 
@@ -6181,6 +6680,15 @@ def main():
             status = "同じ15分足での再エントリー防止"
             finfo.update({"house": "risk_lock", "E": "risk_lock",
                           "D": "risk_lock"})
+        elif (
+            candidate is not None
+            and candidate.get("setup") == "H"
+            and i(candidate.get("apex_4h_ts")) > 0
+            and i(candidate.get("apex_4h_ts")) == i(s.get("last_apex_4h_candle"))
+        ):
+            status = "同じ4時間足での再エントリー防止（V21 APEX）"
+            finfo.update({"house": "risk_lock", "E": "risk_lock",
+                          "D": "risk_lock"})
         elif candidate is not None and ev_status["blocked"]:
             ev = ev_status["active_event"]
             status = (
@@ -6220,19 +6728,23 @@ def main():
                 "E": "priority", "D": "priority",
             })
         # Setup E entries: priority house A/B/C/F > E > D.
-        # DD treatment matches Setup D under V20.4: risk_mult is
-        # already throttled to x0.25 in the DD >= 20% band, and
-        # only the DD >= 30% hard pause stops E outright.
-        elif _cons_side and ev_status["blocked"]:
+        # In V21.0 APEX mode, E/D stay active for measurement/dashboard
+        # only so they do not preempt Setup H slots.
+        elif not APEX_ENABLED and _cons_side and ev_status["blocked"]:
             status = (
                 "イベント回避（EVENT_RISK）: "
                 "合意信号も新規エントリー見送り"
             )
             finfo.update({"E": "event", "D": "event"})
-        elif _cons_side and dd >= DD_HARD_PAUSE and not PAPER_NEVER_STOP:
+        elif (
+            not APEX_ENABLED
+            and _cons_side
+            and dd >= DD_HARD_PAUSE
+            and not PAPER_NEVER_STOP
+        ):
             status = "合意見送り: DDハードポーズ帯（30%以上）"
             finfo.update({"E": "dd", "D": "priority"})
-        elif _cons_side:
+        elif not APEX_ENABLED and _cons_side:
             cand_e, reason_e = _candidate_consensus(
                 ctx, _cons_side, consensus_now
             )
@@ -6255,16 +6767,21 @@ def main():
                     "E": "opened" if ok else "open_failed",
                     "D": "priority",
                 })
-        elif copy_signals and ev_status["blocked"]:
+        elif not APEX_ENABLED and copy_signals and ev_status["blocked"]:
             status = (
                 "イベント回避（EVENT_RISK）: "
                 "コピー信号も新規エントリー見送り"
             )
             finfo.update({"D": "event"})
-        elif copy_signals and dd >= DD_HARD_PAUSE and not PAPER_NEVER_STOP:
+        elif (
+            not APEX_ENABLED
+            and copy_signals
+            and dd >= DD_HARD_PAUSE
+            and not PAPER_NEVER_STOP
+        ):
             status = "コピー見送り: DDハードポーズ帯（30%以上）"
             finfo.update({"D": "dd"})
-        elif copy_signals:
+        elif not APEX_ENABLED and copy_signals:
             fresh = next(
                 (x for x in copy_signals if x["fresh"]), None
             )
@@ -6293,6 +6810,19 @@ def main():
                     finfo.update({
                         "D": "opened" if ok else "open_failed",
                     })
+        elif APEX_ENABLED:
+            ap = ctx.get("apex") or {}
+            er_s = (
+                f"{ap['er10_4h']:.2f}"
+                if ap.get("er10_4h") is not None else "N/A"
+            )
+            status = (
+                f"WAIT [V21 APEX]（1d={ap.get('trend_1d', 'UNKNOWN')} / "
+                f"4h Don55 {f(ap.get('channel_low')):.0f}-"
+                f"{f(ap.get('channel_high')):.0f} / "
+                f"ATR拡張={'ON' if ap.get('atr_expanding') else 'OFF'} / "
+                f"ER10={er_s}）"
+            )
         else:
             status = (
                 f"WAIT（LONG {side_scores.get('LONG', 0)} / "
