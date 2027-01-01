@@ -9930,12 +9930,6 @@
   ],
   "equity_history": [
     {
-      "timestamp": "2026-12-22T20:15:35.833965+00:00",
-      "equity": 781.540856250105,
-      "marked_equity": 781.540856250105,
-      "price": 45464.5
-    },
-    {
       "timestamp": "2026-12-22T20:30:45.515870+00:00",
       "equity": 781.540856250105,
       "marked_equity": 781.540856250105,
@@ -15928,6 +15922,12 @@
       "equity": 1000.0,
       "marked_equity": 1000.0,
       "price": 48899.5
+    },
+    {
+      "timestamp": "2027-01-01T21:00:48.266066+00:00",
+      "equity": 1000.0,
+      "marked_equity": 1000.0,
+      "price": 48798.5
     }
   ],
   "position": null,
@@ -17670,7 +17670,7 @@
           "side": "SHORT",
           "szi": -5.0,
           "entry_px": 49474.6,
-          "updated_ts": 1798836334
+          "updated_ts": 1798837248
         },
         "auto_disabled": false,
         "disabled_reason": null,
@@ -17701,7 +17701,7 @@
           "side": "SHORT"
         }
       ],
-      "ts": 1798836334,
+      "ts": 1798837248,
       "enabled_pool": 1
     }
   },
@@ -17718,9 +17718,9 @@
         "risk_distance": 493.0014184625832,
         "stop_price": 49430.00141846258,
         "tp_price": 48197.49787230613,
-        "mfe_r": 0.13590224589807143,
+        "mfe_r": 0.5192682828344222,
         "mae_r": 0.8904639693918412,
-        "bars_held": 5,
+        "bars_held": 6,
         "first_hit": {
           "1.0": null,
           "1.5": null,
@@ -23053,13 +23053,13 @@
       }
     },
     "last_bar_t": {
-      "G": 1798830000000,
+      "G": 1798833600000,
       "H": 1798819200000,
-      "I": 1798835400000,
-      "J": 1798835400000,
-      "K": 1798835400000,
-      "L": 1798835400000,
-      "M": 1798835400000
+      "I": 1798836300000,
+      "J": 1798836300000,
+      "K": 1798836300000,
+      "L": 1798836300000,
+      "M": 1798836300000
     },
     "next_id": 139,
     "events": [
@@ -23965,7 +23965,7 @@
       }
     ],
     "last_error": null,
-    "updated_at": "2027-01-01T20:45:34.226227+00:00"
+    "updated_at": "2027-01-01T21:00:48.199104+00:00"
   },
   "risk_shadow": {
     "version": 1,
@@ -24558,9 +24558,9 @@
   "entry_funnel": {
     "version": 1,
     "started_at": "2026-11-20T04:00:51.583397+00:00",
-    "cycles_evaluated": 4217,
+    "cycles_evaluated": 4218,
     "context_cycles": {
-      "flat": 3498,
+      "flat": 3499,
       "position_open": 719,
       "event_blocked": 94,
       "dd_band_10": 725,
@@ -24681,7 +24681,7 @@
         "gate_rejected": {
           "score": 0,
           "cost": 0,
-          "other": 72
+          "other": 74
         },
         "selected": 0,
         "blocked": {
@@ -24767,8 +24767,8 @@
       "F/SHORT|F zone-roomゲート（進行余地0.314R<0.5R）": 1,
       "F/LONG|EMA21から乖離しすぎ（追いかけ防止）": 3,
       "F/LONG|F zone-roomゲート（進行余地0.310R<0.5R）": 1,
-      "H/LONG|日足マクロ不一致（1d=DOWN）": 36,
-      "H/SHORT|4h ATR未拡張（ATR<=SMA50）": 36
+      "H/LONG|日足マクロ不一致（1d=DOWN）": 37,
+      "H/SHORT|4h ATR未拡張（ATR<=SMA50）": 37
     },
     "daily": {
       "2026-11-28": {
@@ -28853,7 +28853,7 @@
       },
       "2027-01-01": {
         "context_cycles": {
-          "flat": 88,
+          "flat": 89,
           "position_open": 0,
           "event_blocked": 0,
           "dd_band_10": 52,
@@ -28974,7 +28974,7 @@
             "gate_rejected": {
               "score": 0,
               "cost": 0,
-              "other": 72
+              "other": 74
             },
             "selected": 0,
             "blocked": {
@@ -29153,12 +29153,8 @@
     "start_equity": 78.21394105837564,
     "virtual_equity": 31.02347353384049,
     "peak_equity": 133.7507014049639,
-    "last_bar_t": 1798835400000,
+    "last_bar_t": 1798836300000,
     "oi_history": [
-      {
-        "ts": 1798778700,
-        "oi": 55514.02176
-      },
       {
         "ts": 1798779600,
         "oi": 55585.4013
@@ -29410,6 +29406,10 @@
       {
         "ts": 1798835400,
         "oi": 55739.39408
+      },
+      {
+        "ts": 1798836300,
+        "oi": 55733.37652
       }
     ],
     "active_events": {
@@ -29419,8 +29419,8 @@
         "started_bar_t": 1798834500000,
         "start_time": "2027-01-01T20:15:00+00:00",
         "ref_price": 48890.0,
-        "extreme": 48875.0,
-        "bars_active": 2,
+        "extreme": 48681.0,
+        "bars_active": 3,
         "alpha_fired": false,
         "alpha_attempted": false,
         "beta_fired": false,
@@ -29435,10 +29435,33 @@
           "no_shift"
         ],
         "track_high": 49051.0,
-        "track_low": 48875.0,
+        "track_low": 48681.0,
         "fire_failures": []
       },
-      "SHORT": null
+      "SHORT": {
+        "event_id": "REV-S-1798836300000",
+        "side": "SHORT",
+        "started_bar_t": 1798836300000,
+        "start_time": "2027-01-01T20:45:00+00:00",
+        "ref_price": 48832.0,
+        "extreme": 48951.0,
+        "bars_active": 1,
+        "alpha_fired": false,
+        "alpha_attempted": false,
+        "beta_fired": false,
+        "beta_pending": false,
+        "beta_resolved": false,
+        "beta_pending_info": null,
+        "beta_cancel_reason": null,
+        "best_score": 0.0,
+        "best_breakdown": null,
+        "stages_seen": [
+          "no_pressure"
+        ],
+        "track_high": 48951.0,
+        "track_low": 48681.0,
+        "fire_failures": []
+      }
     },
     "open_positions": [],
     "ledger": [
@@ -43328,10 +43351,10 @@
         "equity": 31.02347353384049
       }
     ],
-    "events_total": 473,
+    "events_total": 474,
     "unfilled_total": 370,
     "last_error": null,
-    "updated_at": "2027-01-01T20:30:00+00:00"
+    "updated_at": "2027-01-01T20:45:00+00:00"
   },
   "rev2": {
     "version": "REV_ENGINE_V2_2026-11-22",
@@ -43340,12 +43363,8 @@
     "start_equity": 78.21394105837564,
     "virtual_equity": -0.01857328283257522,
     "peak_equity": 78.21394105837564,
-    "last_bar_t": 1798835400000,
+    "last_bar_t": 1798836300000,
     "oi_history": [
-      {
-        "ts": 1798778700,
-        "oi": 55514.02176
-      },
       {
         "ts": 1798779600,
         "oi": 55585.4013
@@ -43597,6 +43616,10 @@
       {
         "ts": 1798835400,
         "oi": 55739.39408
+      },
+      {
+        "ts": 1798836300,
+        "oi": 55733.37652
       }
     ],
     "initialized": true,
@@ -43615,12 +43638,12 @@
           "peak": 49144.0,
           "trough": 48881.0
         },
-        "extreme": 48875.0,
-        "bars_active": 2,
+        "extreme": 48681.0,
+        "bars_active": 3,
         "track_high": 49051.0,
-        "track_low": 48875.0,
+        "track_low": 48681.0,
         "fav16": 0.329310697484142,
-        "adv16": -0.0306811208836133,
+        "adv16": -0.42749028431171565,
         "outcome": null,
         "returns": {
           "ret_15m_pct": 0.0,
@@ -43632,15 +43655,15 @@
           "L": {
             "detected": false,
             "first_detected_t": null,
-            "best_score": 26.42493906028267,
+            "best_score": 55.751565464532234,
             "best_breakdown": {
               "pressure": 20.0,
               "structure": 0.0,
-              "volume": 0.1978328331764407,
-              "wick": 6.227106227106227,
-              "rsi": 0.0,
-              "oi": 0.0,
-              "funding": 0.0
+              "volume": 15.0,
+              "wick": 10.0,
+              "rsi": 2.7515654645322343,
+              "oi": 3.0,
+              "funding": 5.0
             },
             "best_stage": "no_shift",
             "alpha_attempted": false,
@@ -43678,11 +43701,11 @@
           "F": {
             "detected": false,
             "first_detected_t": null,
-            "best_score": 30.0,
+            "best_score": 37.0,
             "best_breakdown": {
               "break": 15.0,
               "recovery": 0.0,
-              "close_pos": 0.0,
+              "close_pos": 7.0,
               "volume": 15.0,
               "structure": 0.0,
               "rsi_dyn": 0.0,
@@ -43739,10 +43762,10 @@
           "trough": 48926.0
         },
         "extreme": 49144.0,
-        "bars_active": 6,
+        "bars_active": 7,
         "track_high": 49144.0,
-        "track_low": 48875.0,
-        "fav16": 0.4339146023468077,
+        "track_low": 48681.0,
+        "fav16": 0.8291232073011745,
         "adv16": -0.11408083441981631,
         "outcome": null,
         "returns": {
@@ -43783,11 +43806,11 @@
             "best_stage": "absorption_candidate",
             "alpha_attempted": true,
             "alpha_fired": false,
-            "beta_pending": true,
+            "beta_pending": false,
             "beta_info": {
               "bar_t": 1798834500000,
               "signal_extreme_bar": 48881.0,
-              "bars": 1,
+              "bars": 2,
               "score": 73.98784722377164,
               "breakdown": {
                 "decline": 7.987847223771631,
@@ -43800,13 +43823,18 @@
               },
               "atr": 127.69397954488987
             },
-            "beta_resolved": false,
+            "beta_resolved": true,
             "beta_fired": false,
-            "beta_cancel_reason": null,
+            "beta_cancel_reason": "beta_fire_failed",
             "fire_failures": [
               {
                 "mode": "alpha",
                 "bar_t": 1798834500000,
+                "reason": "sizing_failed"
+              },
+              {
+                "mode": "beta",
+                "bar_t": 1798836300000,
                 "reason": "sizing_failed"
               }
             ]
@@ -97376,7 +97404,7 @@
     ],
     "candidates_total": 357,
     "last_error": null,
-    "updated_at": "2027-01-01T20:30:00+00:00"
+    "updated_at": "2027-01-01T20:45:00+00:00"
   },
   "rev_eval": {
     "version": "REV_EVAL_V1",
@@ -164382,9 +164410,9 @@
       ]
     },
     "pending_trades": {},
-    "last_bar_t": 1798835400000,
+    "last_bar_t": 1798836300000,
     "last_error": null,
-    "updated_at": "2027-01-01T20:30:00+00:00"
+    "updated_at": "2027-01-01T20:45:00+00:00"
   },
   "season_started_at": "2027-01-01T12:16:18.153796+00:00",
   "season_note": "Season 4 Start: V21.0 APEX (4h Donchian-55 + 1d macro) + $1,000.00 reset (owner decision 2027-01-01)",
