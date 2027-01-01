@@ -1,10 +1,11 @@
 {
-  "build": "BTC_PAPER_V20_22_PRO_2026-12-28",
+  "build": "BTC_PAPER_V21_0_APEX_2026-12-31",
+  "season": 4,
   "initial_equity": 1000.0,
-  "equity": 877.8670755721133,
-  "peak_equity": 1000.5742593369134,
-  "max_drawdown_pct": 12.263675846120496,
-  "realized_pnl": -122.24338158223482,
+  "equity": 1000.0,
+  "peak_equity": 1000.0,
+  "max_drawdown_pct": 0.0,
+  "realized_pnl": 0.0,
   "trades": [
     {
       "side": "SHORT",
@@ -9929,12 +9930,6 @@
   ],
   "equity_history": [
     {
-      "timestamp": "2026-12-22T11:30:49.099336+00:00",
-      "equity": 781.540856250105,
-      "marked_equity": 781.540856250105,
-      "price": 45520.5
-    },
-    {
       "timestamp": "2026-12-22T11:45:36.609310+00:00",
       "equity": 781.540856250105,
       "marked_equity": 781.540856250105,
@@ -15927,18 +15922,25 @@
       "equity": 877.8670755721133,
       "marked_equity": 877.8670755721133,
       "price": 49450.5
+    },
+    {
+      "timestamp": "2027-01-01T12:16:19.548539+00:00",
+      "equity": 1000.0,
+      "marked_equity": 1000.0,
+      "price": 49437.0
     }
   ],
   "position": null,
   "last_close_ts": 1798404300,
   "last_entry_candle": 1798404300000,
-  "consecutive_losses": 3,
+  "last_apex_4h_candle": 0,
+  "consecutive_losses": 0,
   "consecutive_lock_until": 0,
   "daily_date": "2027-01-01",
-  "daily_start_equity": 877.8670755721133,
+  "daily_start_equity": 1000.0,
   "daily_loss_lock": false,
   "daily_stop_count": 0,
-  "next_risk_multiplier": 0.5,
+  "next_risk_multiplier": 1.0,
   "drawdown_pause_until": 0,
   "stats_by_setup": {
     "LEGACY": {
@@ -16078,21 +16080,6 @@
   },
   "last_error": null,
   "events": [
-    {
-      "timestamp": "2026-12-23T03:00:51.810209+00:00",
-      "type": "POSITION_OPENED",
-      "side": "LONG",
-      "setup": "F",
-      "regime": "TREND_UP",
-      "score": 10,
-      "entry_price": 47475.4932,
-      "stop_price": 46472.11673750791,
-      "quantity": 0.0008933284807949537,
-      "leverage": 40.0,
-      "effective_risk_pct": 0.12499999999999979,
-      "clamp_action": "none",
-      "margin_pct": 0.24
-    },
     {
       "timestamp": "2026-12-23T03:15:34.380784+00:00",
       "type": "PAPER_FUNDING_ESTIMATE",
@@ -17398,6 +17385,17 @@
     {
       "timestamp": "2027-01-01T00:00:54.408227+00:00",
       "type": "DAILY_RESET"
+    },
+    {
+      "timestamp": "2027-01-01T12:16:18.153823+00:00",
+      "type": "SEASON_RESET",
+      "from_season": 3,
+      "to_season": 4,
+      "prev_equity": 877.8671,
+      "prev_peak_equity": 1000.5743,
+      "prev_realized_pnl": -122.2434,
+      "prev_max_drawdown_pct": 12.2637,
+      "new_equity": 1000.0
     }
   ],
   "econ_calendar": {
@@ -17673,7 +17671,7 @@
           "side": null,
           "szi": 0.0,
           "entry_px": null,
-          "updated_ts": 1798805734
+          "updated_ts": 1798805779
         },
         "auto_disabled": false,
         "disabled_reason": null,
@@ -17704,7 +17702,7 @@
           "side": null
         }
       ],
-      "ts": 1798805734,
+      "ts": 1798805779,
       "enabled_pool": 1
     }
   },
@@ -23943,7 +23941,7 @@
       }
     ],
     "last_error": null,
-    "updated_at": "2027-01-01T12:15:34.851341+00:00"
+    "updated_at": "2027-01-01T12:16:19.456695+00:00"
   },
   "risk_shadow": {
     "version": 1,
@@ -24536,9 +24534,9 @@
   "entry_funnel": {
     "version": 1,
     "started_at": "2026-11-20T04:00:51.583397+00:00",
-    "cycles_evaluated": 4181,
+    "cycles_evaluated": 4182,
     "context_cycles": {
-      "flat": 3462,
+      "flat": 3463,
       "position_open": 719,
       "event_blocked": 94,
       "dd_band_10": 725,
@@ -24653,6 +24651,24 @@
           "risk_lock": 32
         },
         "opened": 0
+      },
+      "H": {
+        "candidates": 0,
+        "gate_rejected": {
+          "score": 0,
+          "cost": 0,
+          "other": 2
+        },
+        "selected": 0,
+        "blocked": {
+          "event": 0,
+          "dd": 0,
+          "priority": 0,
+          "position_open": 0,
+          "open_failed": 0,
+          "risk_lock": 0
+        },
+        "opened": 0
       }
     },
     "top_reasons": {
@@ -24726,7 +24742,9 @@
       "F/SHORT|F zone-roomゲート（進行余地0.045R<0.5R）": 1,
       "F/SHORT|F zone-roomゲート（進行余地0.314R<0.5R）": 1,
       "F/LONG|EMA21から乖離しすぎ（追いかけ防止）": 3,
-      "F/LONG|F zone-roomゲート（進行余地0.310R<0.5R）": 1
+      "F/LONG|F zone-roomゲート（進行余地0.310R<0.5R）": 1,
+      "H/LONG|日足マクロ不一致（1d=DOWN）": 1,
+      "H/SHORT|4h ATR未拡張（ATR<=SMA50）": 1
     },
     "daily": {
       "2026-11-28": {
@@ -28811,7 +28829,7 @@
       },
       "2027-01-01": {
         "context_cycles": {
-          "flat": 52,
+          "flat": 53,
           "position_open": 0,
           "event_blocked": 0,
           "dd_band_10": 52,
@@ -28926,6 +28944,24 @@
               "risk_lock": 0
             },
             "opened": 0
+          },
+          "H": {
+            "candidates": 0,
+            "gate_rejected": {
+              "score": 0,
+              "cost": 0,
+              "other": 2
+            },
+            "selected": 0,
+            "blocked": {
+              "event": 0,
+              "dd": 0,
+              "priority": 0,
+              "position_open": 0,
+              "open_failed": 0,
+              "risk_lock": 0
+            },
+            "opened": 0
           }
         }
       }
@@ -28933,19 +28969,19 @@
   },
   "stage0": {
     "version": 1,
-    "current_window_id": "W1",
+    "current_window_id": "W2",
     "windows": [
       {
         "id": "W1",
         "label": "現行ウィンドウ（V20系・全期間）",
         "started_at": "2026-10-22",
-        "ended_at": null,
-        "status": "active",
+        "ended_at": "2027-01-01",
+        "status": "closed",
         "basis": "all-time counters (records = official count, round trips shown alongside)",
         "start_equity": 1000.0,
-        "end_equity": 877.8670755721133,
-        "peak_equity": 1000.5742593369134,
-        "max_dd_pct": 12.263675846120496,
+        "end_equity": 1000.0,
+        "peak_equity": 1000.0,
+        "max_dd_pct": 0.0,
         "closed_records": 133,
         "round_trips": 93,
         "pf": 0.4569059168236675,
@@ -28962,24 +28998,30 @@
       {
         "id": "W2",
         "label": "新測定ウィンドウ",
-        "started_at": null,
+        "started_at": "2027-01-01",
         "ended_at": null,
-        "status": "not_started",
+        "status": "active",
         "basis": "window counters from activation",
-        "start_equity": null,
-        "end_equity": null,
-        "peak_equity": null,
+        "start_equity": 1000.0,
+        "end_equity": 1000.0,
+        "peak_equity": 1000.0,
         "max_dd_pct": 0.0,
         "closed_records": 0,
         "round_trips": 0,
         "gross_win": 0.0,
         "gross_loss": 0.0,
         "net_pnl": 0.0,
-        "pf": null,
+        "pf": 0.0,
         "expectancy_per_record": null,
-        "trades_len_at_start": null,
-        "verdict": null,
-        "verdict_note": "未開始（開始は本隊変更の採用時に別途承認）"
+        "trades_len_at_start": 133,
+        "verdict": {
+          "trades": false,
+          "period": false,
+          "expectancy": false,
+          "pf": false,
+          "dd": true
+        },
+        "verdict_note": ""
       }
     ]
   },
@@ -163097,10 +163139,9 @@
     "last_error": null,
     "updated_at": "2027-01-01T12:00:00+00:00"
   },
-  "season": 3,
-  "season_started_at": "2026-12-27T11:45:45.671945+00:00",
-  "season_note": "Season 3 start: balance reset to $1000.00 and margin band restored to 25-50% (owner decision 2026-12-27 20:42-20:43 JST). Season 2 final state archived at archive/season2_state.json. Open position at reset was NOT closed and carries over unchanged; its PnL will settle into the reset balance. Trade history and all-time counters retained; strategy parameters other than the margin band unchanged.",
-  "previous_season_archive": "archive/season2_state.json",
+  "season_started_at": "2027-01-01T12:16:18.153796+00:00",
+  "season_note": "Season 4 Start: V21.0 APEX (4h Donchian-55 + 1d macro) + $1,000.00 reset (owner decision 2027-01-01)",
+  "previous_season_archive": "archive/season3_state.json",
   "f_zone_rejected_keys": [
     "1798542000000:SHORT",
     "1798556400000:SHORT",

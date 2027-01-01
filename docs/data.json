@@ -1,18 +1,18 @@
 {
-  "build": "BTC_PAPER_V20_22_PRO_2026-12-28",
-  "generated_at": "2027-01-01T12:15:34.929102+00:00",
+  "build": "BTC_PAPER_V21_0_APEX_2026-12-31",
+  "generated_at": "2027-01-01T12:16:19.548554+00:00",
   "market_status": "OK",
-  "price": 49450.5,
-  "funding_rate": 6.9328e-06,
-  "funding_rate_pct": 0.00069328,
+  "price": 49437.0,
+  "funding_rate": 6.857e-06,
+  "funding_rate_pct": 0.0006857,
   "initial_equity": 1000.0,
-  "equity": 877.8670755721133,
-  "marked_equity": 877.8670755721133,
-  "realized_pnl": -122.24338158223482,
+  "equity": 1000.0,
+  "marked_equity": 1000.0,
+  "realized_pnl": 0.0,
   "unrealized_pnl": 0.0,
   "unrealized_pnl_gross": 0.0,
-  "net_pnl": -122.13292442788668,
-  "net_pnl_pct": -12.213292442788667,
+  "net_pnl": 0.0,
+  "net_pnl_pct": 0.0,
   "position": null,
   "open_position": null,
   "has_position": false,
@@ -29,7 +29,8 @@
     "trend_15m": "UP",
     "trend_1h": "DOWN",
     "trend_4h": "UP",
-    "timestamp": "2027-01-01T12:15:34.928975+00:00",
+    "trend_1d": "DOWN",
+    "timestamp": "2027-01-01T12:16:19.548437+00:00",
     "reference_price": 49458.0,
     "previous_close": 49441.0,
     "reasons": [
@@ -71,19 +72,29 @@
     "structure_bias": "MIXED",
     "support": 49423.0,
     "resistance": 49471.0,
-    "premium": -0.0004325644,
+    "premium": -0.0003254886,
     "setup": null,
     "score_breakdown": {},
-    "entry_status": "WAIT（LONG 0 / SHORT 0、必要スコア 8、レジーム NEUTRAL）",
+    "apex": {
+      "enabled": true,
+      "trend_1d": "DOWN",
+      "ema20_1d": 48891.439934813585,
+      "ema50_1d": 54489.6074755892,
+      "candle_4h_ts": 1798790400000,
+      "close_4h": 49441.0,
+      "channel_high": 51750.0,
+      "channel_low": 46138.0,
+      "atr_4h": 776.224606650633,
+      "atr_4h_sma50": 863.8935732344888,
+      "atr_expanding": false,
+      "er10_4h": 0.1969319271332694,
+      "funding": 6.857e-06,
+      "ready": true
+    },
+    "entry_status": "WAIT [V21 APEX]（1d=DOWN / 4h Don55 46138-51750 / ATR拡張=OFF / ER10=0.20）",
     "evaluation_notes": [
-      "A/LONG: 上位足バイアス不一致",
-      "B/LONG: 上位足が逆行",
-      "C/LONG: レンジレジーム限定",
-      "F/LONG: レジーム不一致（確立したトレンド限定）",
-      "A/SHORT: 上位足バイアス不一致",
-      "B/SHORT: 上位足が逆行",
-      "C/SHORT: レンジレジーム限定",
-      "F/SHORT: レジーム不一致（確立したトレンド限定）"
+      "H/LONG: 日足マクロ不一致（1d=DOWN）",
+      "H/SHORT: 4h ATR未拡張（ATR<=SMA50）"
     ],
     "paper_only": true,
     "live_trading_enabled": false
@@ -93,13 +104,13 @@
     "daily_loss_limit_pct": 10.0,
     "daily_loss_lock": false,
     "daily_stop_count": 0,
-    "drawdown_pct": 12.263675846120496,
-    "current_drawdown_pct": 12.263675846120496,
-    "max_drawdown_pct": 12.263675846120496,
+    "drawdown_pct": 0.0,
+    "current_drawdown_pct": 0.0,
+    "max_drawdown_pct": 0.0,
     "drawdown_limit_pct": 30.0,
     "drawdown_pause_until": 0,
     "drawdown_lock": false,
-    "consecutive_losses": 3,
+    "consecutive_losses": 0,
     "consecutive_lock_until": 0,
     "consecutive_loss_lock": false,
     "leverage": 40.0,
@@ -114,7 +125,7 @@
     "wins": 71,
     "losses": 62,
     "win_rate": 53.383458646616546,
-    "total_net_pnl": -122.24338158223482,
+    "total_net_pnl": 0.0,
     "average_trade": -3.063232726266716,
     "average_win": 4.827530165419285,
     "average_loss": 12.099428940939394,
@@ -29891,12 +29902,6 @@
   ],
   "equity_history": [
     {
-      "timestamp": "2026-12-22T11:30:49.099336+00:00",
-      "equity": 781.540856250105,
-      "marked_equity": 781.540856250105,
-      "price": 45520.5
-    },
-    {
       "timestamp": "2026-12-22T11:45:36.609310+00:00",
       "equity": 781.540856250105,
       "marked_equity": 781.540856250105,
@@ -35889,15 +35894,15 @@
       "equity": 877.8670755721133,
       "marked_equity": 877.8670755721133,
       "price": 49450.5
+    },
+    {
+      "timestamp": "2027-01-01T12:16:19.548539+00:00",
+      "equity": 1000.0,
+      "marked_equity": 1000.0,
+      "price": 49437.0
     }
   ],
   "events": [
-    {
-      "timestamp": "2026-12-25T02:00:51.892152+00:00",
-      "type": "PAPER_FUNDING_ESTIMATE",
-      "amount": -0.00040865,
-      "hours": 0.255
-    },
     {
       "timestamp": "2026-12-25T02:15:35.248381+00:00",
       "type": "PAPER_FUNDING_ESTIMATE",
@@ -36558,6 +36563,17 @@
     {
       "timestamp": "2027-01-01T00:00:54.408227+00:00",
       "type": "DAILY_RESET"
+    },
+    {
+      "timestamp": "2027-01-01T12:16:18.153823+00:00",
+      "type": "SEASON_RESET",
+      "from_season": 3,
+      "to_season": 4,
+      "prev_equity": 877.8671,
+      "prev_peak_equity": 1000.5743,
+      "prev_realized_pnl": -122.2434,
+      "prev_max_drawdown_pct": 12.2637,
+      "new_equity": 1000.0
     }
   ],
   "stats_by_setup": {
@@ -36705,6 +36721,9 @@
     },
     "4h": {
       "direction": "UP"
+    },
+    "1d": {
+      "direction": "DOWN"
     }
   },
   "indicators": {
@@ -36759,6 +36778,17 @@
     "stop_atr_max": 2.6,
     "tp1_at_r": 1.5,
     "tp2_at_r": 3.0,
+    "apex_enabled": true,
+    "apex_live_setups": [
+      "H"
+    ],
+    "apex_channel": 55,
+    "apex_er_min": 0.3,
+    "apex_sl_hard_cap_pct": 1.6,
+    "apex_exit_donchian": 20,
+    "apex_exit_chandelier_atr": 3.2,
+    "apex_early_inval_4h_bars": 4,
+    "apex_be_at_r": 1.3,
     "copy_traders": 3,
     "copy_follow_source_exit": true,
     "consensus_traders": 10,
@@ -36851,7 +36881,7 @@
     "short_ratio": 0.0,
     "enabled_pool": 1,
     "valid": false,
-    "updated_ts": 1798805734,
+    "updated_ts": 1798805779,
     "traders": [
       {
         "address": "0xe6ccc91418221ea04c4dac609b0eaee7f34ef79d",
@@ -38166,7 +38196,7 @@
       }
     ],
     "last_error": null,
-    "updated_at": "2027-01-01T12:15:34.851341+00:00"
+    "updated_at": "2027-01-01T12:16:19.456695+00:00"
   },
   "risk_monitor": {
     "note": "リスク上限はShadow測定のみ（本隊の見送り・サイズ変更は行わない）。variant_equityは決済ベース近似で、見送りによる後続トレードのサイズ変化は再現しない。",
@@ -38557,9 +38587,9 @@
   },
   "entry_funnel": {
     "started_at": "2026-11-20T04:00:51.583397+00:00",
-    "cycles_evaluated": 4181,
+    "cycles_evaluated": 4182,
     "context_cycles": {
-      "flat": 3462,
+      "flat": 3463,
       "position_open": 719,
       "event_blocked": 94,
       "dd_band_10": 725,
@@ -38674,6 +38704,24 @@
           "risk_lock": 32
         },
         "opened": 0
+      },
+      "H": {
+        "candidates": 0,
+        "gate_rejected": {
+          "score": 0,
+          "cost": 0,
+          "other": 2
+        },
+        "selected": 0,
+        "blocked": {
+          "event": 0,
+          "dd": 0,
+          "priority": 0,
+          "position_open": 0,
+          "open_failed": 0,
+          "risk_lock": 0
+        },
+        "opened": 0
       }
     },
     "top_reasons": {
@@ -38701,19 +38749,19 @@
   },
   "stage0": {
     "version": 1,
-    "current_window_id": "W1",
+    "current_window_id": "W2",
     "windows": [
       {
         "id": "W1",
         "label": "現行ウィンドウ（V20系・全期間）",
         "started_at": "2026-10-22",
-        "ended_at": null,
-        "status": "active",
+        "ended_at": "2027-01-01",
+        "status": "closed",
         "basis": "all-time counters (records = official count, round trips shown alongside)",
         "start_equity": 1000.0,
-        "end_equity": 877.8670755721133,
-        "peak_equity": 1000.5742593369134,
-        "max_dd_pct": 12.263675846120496,
+        "end_equity": 1000.0,
+        "peak_equity": 1000.0,
+        "max_dd_pct": 0.0,
         "closed_records": 133,
         "round_trips": 93,
         "pf": 0.4569059168236675,
@@ -38730,24 +38778,30 @@
       {
         "id": "W2",
         "label": "新測定ウィンドウ",
-        "started_at": null,
+        "started_at": "2027-01-01",
         "ended_at": null,
-        "status": "not_started",
+        "status": "active",
         "basis": "window counters from activation",
-        "start_equity": null,
-        "end_equity": null,
-        "peak_equity": null,
+        "start_equity": 1000.0,
+        "end_equity": 1000.0,
+        "peak_equity": 1000.0,
         "max_dd_pct": 0.0,
         "closed_records": 0,
         "round_trips": 0,
         "gross_win": 0.0,
         "gross_loss": 0.0,
         "net_pnl": 0.0,
-        "pf": null,
+        "pf": 0.0,
         "expectancy_per_record": null,
-        "trades_len_at_start": null,
-        "verdict": null,
-        "verdict_note": "未開始（開始は本隊変更の採用時に別途承認）"
+        "trades_len_at_start": 133,
+        "verdict": {
+          "trades": false,
+          "period": false,
+          "expectancy": false,
+          "pf": false,
+          "dd": true
+        },
+        "verdict_note": ""
       }
     ]
   },
@@ -42405,7 +42459,7 @@
     "last_error": null
   },
   "chart": {
-    "generated_at": "2027-01-01T12:15:36Z",
+    "generated_at": "2027-01-01T12:16:20Z",
     "source": "Hyperliquid candleSnapshot",
     "timeframes": {
       "1h": {
@@ -43457,8 +43511,8 @@
             1798804800,
             49443.0,
             49511.0,
-            49442.0,
-            49450.0
+            49436.0,
+            49447.0
           ]
         ],
         "lines": {
@@ -44542,8 +44596,8 @@
             1798804800,
             49443.0,
             49511.0,
-            49442.0,
-            49450.0
+            49436.0,
+            49447.0
           ]
         ],
         "lines": {
@@ -45628,7 +45682,7 @@
             49372.0,
             49634.0,
             49055.0,
-            49450.0
+            49447.0
           ]
         ],
         "lines": {
@@ -46713,7 +46767,7 @@
             49992.0,
             51750.0,
             48881.0,
-            49450.0
+            49448.0
           ]
         ],
         "lines": {
@@ -47371,7 +47425,7 @@
             58904.0,
             59627.0,
             40806.0,
-            49450.0
+            49448.0
           ]
         ],
         "lines": {
