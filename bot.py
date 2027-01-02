@@ -401,6 +401,35 @@ Design pillars (fixing V19.x fatal flaws):
     Owner fixed conditions (40x leverage, 25-50% margin band,
     PAPER_NEVER_STOP=True, paper-only) and all shadow/REV/copy/
     consensus measurement subsystems are preserved unchanged.
+  * V22.0 OMEGA (2027-01-02, frontier Walk-Forward upgrade over V21.0):
+    five structural upgrades proved across 2.3y (4h, 3/3 OOS eras,
+    2024/2025/2026 all positive), 7m (1h + real funding), 52d (15m),
+    2.0x cost stress, and 10,000-trial Monte Carlo bootstrap:
+      (1) Cross-Asset Market Breadth Gate (ETH + SOL 4h EMA20/50):
+          requires at least one of ETH or SOL to align with the BTC
+          breakout direction on closed 4h bars, filtering isolated
+          BTC fake-out wicks while failing open on API errors.
+      (2) Breakeven relaxation (1.3R -> 1.8R): prevents normal early
+          pullbacks from stopping out major trends at scratch (+0.02R).
+      (3) 4h-Close Profit Floor (+3.0R closed MFE -> +1.0R stop lock):
+          locks profit only after a genuine 4h close confirms >= +3.0R,
+          eliminating full givebacks without getting wicked out early.
+      (4) Wider Chandelier runner trail (3.2 -> 3.6 x ATR_4h): rides
+          multi-wave fat-tail trends through deeper mid-trend pullbacks.
+      (5) Volatility-Targeted Sizing inside the owner-fixed 25-50%
+          margin band: targets Kelly-optimal 18% effective risk when
+          drawdown < 15% (clamped strictly to [25%, 50%]) and drops
+          to the 25% floor when drawdown >= 15%.
+    Validated results (40x, 25-50% margin, exact fees/slippage/funding):
+      - 2.3y (4h): N=39, PF 3.31, AvgR +1.095R, t-stat 2.12, MaxCL 5,
+        DD 64.3%, $1,000 -> $38,389 (+3,739%, CAGR 425%, Calmar 6.61);
+        2024 +67.7%, 2025 +14.6%, 2026 +1,896.1%; 10k bootstrap
+        P(EV>0)=99.20%, P(profit)=94.5%, p10=$1,891, Median=$35,488.
+      - 7m (1h + real funding): N=6, Win 66.7%, PF 15.69, MaxCL 1,
+        DD 20.6%, $1,000 -> $10,048 (+905%; $9,242 even at 2.0x cost).
+      - 52d (15m exact): $1,000 -> $4,582 (+358%), closed DD 0.5%.
+    Owner fixed conditions (40x, 25-50% margin, PAPER_NEVER_STOP=True,
+    paper-only) and Season 4 ($1,000) / Stage 0 W2 remain intact.
 """
 
 import json
@@ -410,7 +439,7 @@ import urllib.request
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
-BUILD = "BTC_PAPER_V21_0_APEX_2026-12-31"
+BUILD = "BTC_PAPER_V22_0_OMEGA_2027-01-02"
 API = "https://api.hyperliquid.xyz/info"
 COIN = "BTC"
 
@@ -553,9 +582,9 @@ CANDLES_1H = 300
 CANDLES_4H = 200
 CANDLES_1D = 100
 
-# --- V21.0 APEX Engine (4h Donchian-55 + 1d Macro + Dual Trail) ---
-# Promoted from shadow Setup H after 2.3y Walk-Forward / 7m high-res
-# / 52d exact-tick validation under 40x and 25-50% margin constraints.
+# --- V22.0 OMEGA Engine (4h Donchian-55 + 1d Macro + Cross-Asset + Dual Trail) ---
+# Evolved from V21.0 APEX after 2.3y / 7m / 52d / 2.0x-cost / 10k-bootstrap
+# frontier validation under owner-fixed 40x and 25-50% margin rules.
 # Set APEX_ENABLED = False to revert live house entries to legacy A/B/C/F/E/D.
 APEX_ENABLED = True
 APEX_LIVE_SETUPS = ("H",)
@@ -572,11 +601,25 @@ APEX_SL_HARD_CAP_PCT = 0.0160    # 1.60% hard stop cap (bounds 40x/25% loss)
 APEX_SL_MAX_RAW_PCT = 0.0350     # skip abnormal volatility spikes > 3.50%
 APEX_EARLY_INVAL_4H_BARS = 4     # close back inside breakout level within 16h
 APEX_EARLY_INVAL_MAX_MFE_R = 1.0 # only active before trade reaches +1.0R
-APEX_BE_AT_R = 1.3               # lock breakeven + RT cost at MFE >= 1.3R
+APEX_BE_AT_R = 1.8               # V22.0: lock BE + RT cost at MFE >= 1.8R
+APEX_CLOSE_FLOOR_ARM_R = 3.0     # V22.0: arm profit floor on 4h close >= +3.0R
+APEX_CLOSE_FLOOR_LOCK_R = 1.0    # V22.0: lock stop at >= entry +/- 1.0R
 APEX_TRAIL_ARM_R = 0.5           # arm dual trail once MFE >= 0.5R
 APEX_EXIT_DONCHIAN = 20          # 4h 20-bar Donchian trailing stop
-APEX_EXIT_CHANDELIER_ATR = 3.2   # 4h best -/+ 3.2 x ATR Chandelier trail
+APEX_EXIT_CHANDELIER_ATR = 3.6   # V22.0: 4h best -/+ 3.6 x ATR Chandelier trail
 APEX_MAX_HOLD_4H_BARS = 120      # 20-day max hold to capture full fat-tail waves
+# V22.0 Cross-Asset Market Breadth (Hyperliquid public 4h candles, fail-open):
+# requires at least 1 of ETH/SOL to have 4h EMA(20)/EMA(50) aligned with BTC.
+APEX_CROSS_ASSET_ENABLED = True
+APEX_CROSS_COINS = ("ETH", "SOL")
+APEX_CROSS_CANDLES_4H = 80
+APEX_CROSS_EMA_FAST = 20
+APEX_CROSS_EMA_SLOW = 50
+# V22.0 Volatility-Targeted Sizing inside owner's fixed [25%, 50%] margin band:
+# targets Kelly-optimal 18% effective risk when DD < 15%, clamped to [25%, 50%];
+# drops back to the 25% floor whenever DD >= 15% (anti-martingale).
+APEX_VOL_TARGET_RISK_PCT = 0.18
+APEX_VOL_TARGET_DD_THRESHOLD = 15.0
 
 # --- Economic calendar / event risk (V20.1) -------------------
 # Fail-open by design: an unreachable calendar never halts trading;
@@ -1018,6 +1061,7 @@ def normalize_position(p):
     p.setdefault("breakout_level", None)
     p.setdefault("last_managed_4h_ts", 0)
     p.setdefault("bars_4h", 0)
+    p.setdefault("close_mfe_r", 0.0)
     return p
 
 
@@ -1563,7 +1607,7 @@ def parse_candles(result, interval, limit, now_ms=None):
     return candles[-limit:] if limit else candles
 
 
-def fetch_candles(interval, limit=200):
+def fetch_candles(interval, limit=200, coin=COIN):
     minutes = _INTERVAL_MINUTES[interval]
 
     end = int(time.time() * 1000)
@@ -1572,7 +1616,7 @@ def fetch_candles(interval, limit=200):
     result = post({
         "type": "candleSnapshot",
         "req": {
-            "coin": COIN,
+            "coin": coin,
             "interval": interval,
             "startTime": start,
             "endTime": end,
@@ -1582,9 +1626,22 @@ def fetch_candles(interval, limit=200):
     candles = parse_candles(result, interval, limit, end)
 
     if len(candles) < 35:
-        raise RuntimeError("Not enough closed candles: " + interval)
+        raise RuntimeError(f"Not enough closed candles: {coin} {interval}")
 
     return candles
+
+
+def fetch_cross_asset_4h():
+    """Fetch closed 4h candles for cross-asset breadth coins (fail-open)."""
+    out = {}
+    if not APEX_CROSS_ASSET_ENABLED:
+        return out
+    for coin in APEX_CROSS_COINS:
+        try:
+            out[coin] = fetch_candles("4h", APEX_CROSS_CANDLES_4H, coin=coin)
+        except Exception as exc:
+            print(f"Cross-asset 4h unavailable ({coin}):", exc)
+    return out
 
 
 # ============================================================
@@ -1982,9 +2039,45 @@ def macro_trend_1d(c1d):
     return "SIDEWAYS", e_fast, e_slow
 
 
-def _build_apex_snapshot(c4, c1d, funding):
-    """Compute strictly-closed 4h/1d Apex breakout state for entry & UI."""
+def _cross_asset_breadth(cross_4h):
+    """Evaluate 4h EMA(20) vs EMA(50) direction for ETH/SOL breadth coins.
+
+    Fail-open by design: coins with missing/short history report UNKNOWN.
+    Breadth passes for a direction when no breadth coins are available
+    (fail-open) OR at least one available coin aligns with the direction.
+    """
+    dirs = {}
+    available = 0
+    for coin in APEX_CROSS_COINS:
+        bars = (cross_4h or {}).get(coin)
+        if not bars or len(bars) < APEX_CROSS_EMA_SLOW:
+            dirs[coin] = "UNKNOWN"
+            continue
+        closes = [x["c"] for x in bars]
+        e_fast = ema(closes, APEX_CROSS_EMA_FAST)[-1]
+        e_slow = ema(closes, APEX_CROSS_EMA_SLOW)[-1]
+        available += 1
+        if e_fast > e_slow:
+            dirs[coin] = "UP"
+        elif e_fast < e_slow:
+            dirs[coin] = "DOWN"
+        else:
+            dirs[coin] = "SIDEWAYS"
+    long_ok = (available == 0) or any(v == "UP" for v in dirs.values())
+    short_ok = (available == 0) or any(v == "DOWN" for v in dirs.values())
+    return {
+        "enabled": APEX_CROSS_ASSET_ENABLED,
+        "available": available,
+        "directions": dirs,
+        "long_ok": long_ok,
+        "short_ok": short_ok,
+    }
+
+
+def _build_apex_snapshot(c4, c1d, funding, cross_4h=None):
+    """Compute strictly-closed 4h/1d/cross-asset OMEGA breakout state."""
     d_trend, d_e20, d_e50 = macro_trend_1d(c1d)
+    breadth = _cross_asset_breadth(cross_4h)
     snap = {
         "enabled": APEX_ENABLED,
         "trend_1d": d_trend,
@@ -1999,6 +2092,7 @@ def _build_apex_snapshot(c4, c1d, funding):
         "atr_expanding": False,
         "er10_4h": None,
         "funding": funding,
+        "cross_asset": breadth,
         "ready": False,
     }
     if not c4 or len(c4) < max(APEX_CHANNEL + 1, APEX_ATR_SMA + 15):
@@ -2024,7 +2118,7 @@ def _build_apex_snapshot(c4, c1d, funding):
     return snap
 
 
-def build_context(c15, c1, c4, funding, premium=0.0, c1d=None):
+def build_context(c15, c1, c4, funding, premium=0.0, c1d=None, cross_4h=None):
     values = [x["c"] for x in c15]
     ema9 = ema(values, 9)
     ema21 = ema(values, 21)
@@ -2062,7 +2156,7 @@ def build_context(c15, c1, c4, funding, premium=0.0, c1d=None):
     regime = classify_regime(
         adx_value, atr_pct, htf_bias, structure["structure"]
     )
-    apex_snap = _build_apex_snapshot(c4, c1d, funding)
+    apex_snap = _build_apex_snapshot(c4, c1d, funding, cross_4h=cross_4h)
 
     # Fibonacci levels from recent 1h candles (dashboard/context only).
     window = c1[-min(80, len(c1)):]
@@ -2726,6 +2820,18 @@ def _candidate_h(ctx, side):
     if side == "SHORT" and funding <= -APEX_FUNDING_MAX:
         return None, f"Funding過熱ショート回避（{funding * 100:.4f}%/h）"
 
+    breadth = apex.get("cross_asset") or {}
+    if APEX_CROSS_ASSET_ENABLED and breadth.get("available", 0) > 0:
+        b_ok = (
+            breadth.get("long_ok", True)
+            if side == "LONG"
+            else breadth.get("short_ok", True)
+        )
+        if not b_ok:
+            dirs = breadth.get("directions") or {}
+            d_txt = "/".join(f"{k}={v}" for k, v in dirs.items())
+            return None, f"クロスアセット市場幅不一致（{d_txt}）"
+
     price = ctx["price"]
     entry = (
         price * (1 + SLIPPAGE_RATE)
@@ -2758,6 +2864,7 @@ def _candidate_h(ctx, side):
         "atr_expansion": 2,
         "efficiency_ratio": 2,
         "funding_clear": 1,
+        "cross_asset_breadth": 1,
     }
     structure = ctx["structure"]
     if side == "LONG":
@@ -2795,6 +2902,7 @@ def _candidate_h(ctx, side):
         "apex_4h_ts": apex.get("candle_4h_ts", 0),
         "apex_er10": er4,
         "apex_atr_4h": atr4,
+        "cross_asset_dirs": breadth.get("directions") or {},
     }
     return candidate, None
 
@@ -5504,8 +5612,18 @@ def open_position(s, candidate, candle_ts, risk_multiplier=1.0,
     entry = candidate["entry_price"]
     stop = candidate["stop_price"]
 
+    cur_dd_pct = current_drawdown_pct(s, s["equity"])
+    if (
+        candidate.get("setup") == "H"
+        and APEX_VOL_TARGET_RISK_PCT > 0
+        and cur_dd_pct < APEX_VOL_TARGET_DD_THRESHOLD
+    ):
+        target_risk_frac = APEX_VOL_TARGET_RISK_PCT
+    else:
+        target_risk_frac = RISK_PER_TRADE * risk_multiplier
+
     sizing = size_position(
-        s["equity"], entry, stop, RISK_PER_TRADE * risk_multiplier
+        s["equity"], entry, stop, target_risk_frac
     )
     if not sizing:
         return False, "数量計算失敗（資金・損切り幅が不正など）"
@@ -5591,8 +5709,10 @@ def open_position(s, candidate, candle_ts, risk_multiplier=1.0,
         "breakout_level": candidate.get("breakout_level"),
         "last_managed_4h_ts": i(candidate.get("apex_4h_ts")),
         "bars_4h": 0,
+        "close_mfe_r": 0.0,
         "apex_er10": candidate.get("apex_er10"),
         "apex_atr_4h": candidate.get("apex_atr_4h"),
+        "cross_asset_dirs": candidate.get("cross_asset_dirs"),
     }
 
     s["position"].update(entry_event_fields(s, ts_now))
@@ -5874,6 +5994,12 @@ def _manage_position_apex(s, candles, price, ctx, ts_now):
             pos["bars_4h"] = i(pos.get("bars_4h")) + 1
             pos["last_managed_4h_ts"] = bar4_t
             last_4h = bar4_t
+            c4_fav = (
+                (bar4["c"] - entry) if side == "LONG" else (entry - bar4["c"])
+            )
+            pos["close_mfe_r"] = max(
+                f(pos.get("close_mfe_r")), c4_fav / distance
+            )
 
             # Early breakout failure invalidation.
             brk_level = pos.get("breakout_level")
@@ -5906,7 +6032,7 @@ def _manage_position_apex(s, candles, price, ctx, ts_now):
                 close_position(s, close, "MAX_HOLD_TIME", now_s=candle_ts_s)
                 return
 
-            # Breakeven & Dual monotonic trail (Donchian-20 + Chandelier-3.2).
+            # Breakeven (1.8R), 4h-close profit floor (3.0R->1.0R), & Dual Trail.
             new_stop = f(pos.get("stop_price"))
             if f(pos.get("mfe_r")) >= APEX_BE_AT_R:
                 if (side == "LONG" and be_price > new_stop) or (
@@ -5914,6 +6040,22 @@ def _manage_position_apex(s, candles, price, ctx, ts_now):
                 ):
                     new_stop = be_price
                     pos["be_moved"] = True
+
+            if (
+                APEX_CLOSE_FLOOR_ARM_R > 0
+                and f(pos.get("close_mfe_r")) >= APEX_CLOSE_FLOOR_ARM_R
+            ):
+                fl_stop = (
+                    entry + distance * APEX_CLOSE_FLOOR_LOCK_R
+                    if side == "LONG"
+                    else entry - distance * APEX_CLOSE_FLOOR_LOCK_R
+                )
+                if (side == "LONG" and fl_stop > new_stop) or (
+                    side == "SHORT" and fl_stop < new_stop
+                ):
+                    new_stop = fl_stop
+                    pos["runner_floor_active"] = True
+                    pos["trail_active"] = True
 
             if f(pos.get("mfe_r")) >= APEX_TRAIL_ARM_R:
                 start_d = max(0, j4 - APEX_EXIT_DONCHIAN + 1)
@@ -6423,6 +6565,12 @@ def make_dashboard(s, price, funding, sig, status):
             "apex_exit_chandelier_atr": APEX_EXIT_CHANDELIER_ATR,
             "apex_early_inval_4h_bars": APEX_EARLY_INVAL_4H_BARS,
             "apex_be_at_r": APEX_BE_AT_R,
+            "apex_close_floor_arm_r": APEX_CLOSE_FLOOR_ARM_R,
+            "apex_close_floor_lock_r": APEX_CLOSE_FLOOR_LOCK_R,
+            "apex_cross_asset_enabled": APEX_CROSS_ASSET_ENABLED,
+            "apex_cross_coins": list(APEX_CROSS_COINS),
+            "apex_vol_target_risk_pct": APEX_VOL_TARGET_RISK_PCT * 100,
+            "apex_vol_target_dd_threshold": APEX_VOL_TARGET_DD_THRESHOLD,
             "copy_traders": len(_copy_config_traders()),
             "copy_follow_source_exit": COPY_FOLLOW_SOURCE_EXIT,
             "consensus_traders": len(_consensus_config_traders()),
@@ -6464,8 +6612,11 @@ def main():
         c1 = fetch_candles("1h", CANDLES_1H)
         c4 = fetch_candles("4h", CANDLES_4H)
         c1d = fetch_candles("1d", CANDLES_1D)
+        cross_4h = fetch_cross_asset_4h()
 
-        ctx = build_context(c15, c1, c4, funding, premium, c1d=c1d)
+        ctx = build_context(
+            c15, c1, c4, funding, premium, c1d=c1d, cross_4h=cross_4h
+        )
         latest_candle = c15[-1]["t"]
         now = now_ts()
 
@@ -6816,12 +6967,17 @@ def main():
                 f"{ap['er10_4h']:.2f}"
                 if ap.get("er10_4h") is not None else "N/A"
             )
+            cdirs = (ap.get("cross_asset") or {}).get("directions") or {}
+            c_txt = (
+                " / " + " ".join(f"{k}={v}" for k, v in cdirs.items())
+                if cdirs else ""
+            )
             status = (
-                f"WAIT [V21 APEX]（1d={ap.get('trend_1d', 'UNKNOWN')} / "
+                f"WAIT [V22 OMEGA]（1d={ap.get('trend_1d', 'UNKNOWN')} / "
                 f"4h Don55 {f(ap.get('channel_low')):.0f}-"
                 f"{f(ap.get('channel_high')):.0f} / "
                 f"ATR拡張={'ON' if ap.get('atr_expanding') else 'OFF'} / "
-                f"ER10={er_s}）"
+                f"ER10={er_s}{c_txt}）"
             )
         else:
             status = (

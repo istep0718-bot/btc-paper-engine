@@ -496,7 +496,7 @@ function renderAnalysis(){
     const pf=x.gross_loss>0?(x.gross_win/x.gross_loss):null;
     return"<tr><td><b>"+k+"</b></td><td>"+rt+"</td><td>"+wr.toFixed(1)+"%</td><td>"+(pf==null?"—":pf.toFixed(3))+"</td><td class='"+(x.net_pnl>=0?"pos":"neg")+"'>"+fmt$(x.net_pnl)+"</td></tr>"}).join("");
   $("setupBody").innerHTML="<table><tr><th>セットアップ</th><th>RT</th><th>勝率</th><th>PF</th><th>純損益</th></tr>"+rows+"</table>"
-    +"<div class='note'>H（V21 APEX: 4h Donchian-55 + 1dマクロ）が現行主砲。F / D 等の旧実績も含め data.json の stats_by_setup をそのまま表示。</div>";
+    +"<div class='note'>H（V22 OMEGA: 4h Donchian-55 + 1dマクロ + ETH/SOL市場幅）が現行主砲。F / D 等の旧実績も含め data.json の stats_by_setup をそのまま表示。</div>";
   /* TF summary (breakdown) */
   let tfs={};
   if(AN&&AN.timeframes){for(const tf of TFS){const a=AN.timeframes[tf];if(a)tfs[tf]={trend:a.trend_label,stance:a.stance,res:a.resistance,sup:a.support,med:a.expected_range_pct&&a.expected_range_pct.typical}}}

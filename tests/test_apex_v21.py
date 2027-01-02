@@ -228,6 +228,109 @@ class TestApexV21(unittest.TestCase):
             finally:
                 bot.STATE_FILE = orig
 
+    def test_v22_cross_asset_breadth_gate_and_fail_open(self):
+        c15 = _make_trend_candles(200, 48000.0, 10.0, 15, spread=100.0)
+        c1 = _make_trend_candles(200, 45000.0, 25.0, 60, spread=200.0)
+        c4 = _make_trend_candles(120, 40000.0, 50.0, 240, spread=300.0)
+        prior_hi = max(x["h"] for x in c4[-56:-1])
+        c4[-1]["h"] = prior_hi + 1600.0
+        c4[-1]["l"] = prior_hi - 800.0
+        c4[-1]["c"] = prior_hi + 1400.0
+        c15[-1]["c"] = c4[-1]["c"]
+        c1d = _make_trend_candles(80, 35000.0, 250.0, 1440, spread=500.0)
+
+        eth_dn = _make_trend_candles(80, 4000.0, -20.0, 240, spread=30.0)
+        sol_dn = _make_trend_candles(80, 200.0, -1.0, 240, spread=2.0)
+        sol_up = _make_trend_candles(80, 100.0, 1.0, 240, spread=2.0)
+
+        # Both ETH and SOL DOWN -> must block BTC LONG breakout
+        ctx_block = bot.build_context(
+            c15, c1, c4, 0.0001, 0.0, c1d=c1d,
+            cross_4h={"ETH": eth_dn, "SOL": sol_dn},
+        )
+        cand_b, reason_b = bot._candidate_h(ctx_block, "LONG")
+        self.assertIsNone(cand_b)
+        self.assertIn("クロスアセット市場幅不一致", reason_b)
+
+        # One of ETH/SOL UP (SOL=UP) -> must pass
+        ctx_pass = bot.build_context(
+            c15, c1, c4, 0.0001, 0.0, c1d=c1d,
+            cross_4h={"ETH": eth_dn, "SOL": sol_up},
+        )
+        cand_p, reason_p = bot._candidate_h(ctx_pass, "LONG")
+        self.assertIsNotNone(cand_p, f"Expected pass, got {reason_p}")
+        self.assertEqual(cand_p["cross_asset_dirs"]["SOL"], "UP")
+
+        # Empty cross_4h (API failure) -> must fail-open and pass
+        ctx_open = bot.build_context(
+            c15, c1, c4, 0.0001, 0.0, c1d=c1d, cross_4h={},
+        )
+        cand_o, reason_o = bot._candidate_h(ctx_open, "LONG")
+        self.assertIsNotNone(cand_o, f"Expected fail-open pass, got {reason_o}")
+
+    def test_v22_close_based_profit_floor_and_vol_targeted_sizing(self):
+        s = bot.default_state()
+        s["initial_equity"] = 1000.0
+        s["equity"] = 1000.0
+        s["peak_equity"] = 1000.0
+        s["daily_start_equity"] = 1000.0
+
+        t0 = 1_750_000_000_000
+        # Tight SL (0.90% = $450 on $50,000) with DD=0% -> vol-targeted sizing should raise margin > 25% (still <= 50%)
+        cand = {
+            "side": "LONG",
+            "setup": "H",
+            "regime": "TREND_UP",
+            "score": 12,
+            "score_breakdown": {"macro_1d": 3},
+            "entry_price": 50000.0,
+            "reference_price": 50000.0,
+            "stop_price": 49550.0,
+            "initial_stop_price": 49550.0,
+            "risk_distance": 450.0,
+            "targets": {"tp1_price": 50900.0, "tp2_price": 51800.0, "be_price": 50095.0},
+            "breakout_level": 49900.0,
+            "apex_4h_ts": t0,
+            "apex_er10": 0.55,
+            "apex_atr_4h": 300.0,
+        }
+        ok, _ = bot.open_position(s, cand, t0, risk_multiplier=1.0, now_s=t0 // 1000)
+        self.assertTrue(ok)
+        margin_pct = s["position"]["sizing"]["margin_pct"]
+        self.assertGreater(margin_pct, 25.0)
+        self.assertLessEqual(margin_pct, 50.0)
+
+        # Wick touches +3.2R (51440) but 4h closes at +1.5R (50675) -> close floor must NOT arm yet
+        bar4_t = t0 + 240 * 60_000
+        bar4_end = bar4_t + 240 * 60_000 - 1
+        c4 = _make_trend_candles(30, 48000.0, 20.0, 240, spread=200.0, start_t=t0 - 29 * 240 * 60_000)
+        c4.append({
+            "t": bar4_t, "T": bar4_end,
+            "o": 50000.0, "h": 51440.0, "l": 50000.0, "c": 50675.0, "v": 200.0, "n": 50,
+        })
+        c15 = [{
+            "t": bar4_end - 15 * 60_000 + 1, "T": bar4_end,
+            "o": 50500.0, "h": 51440.0, "l": 50400.0, "c": 50675.0, "v": 50.0, "n": 10,
+        }]
+        ctx = {"candles_4h": c4, "atr": 100.0}
+        bot.manage_position(s, c15, 50675.0, ctx, funding=0.0, now_s=bar4_end // 1000)
+        self.assertFalse(s["position"]["runner_floor_active"])
+
+        # Next 4h bar closes at +3.2R (51440) -> close floor MUST arm and lock >= +1.0R (50450)
+        bar4_t2 = bar4_t + 240 * 60_000
+        bar4_end2 = bar4_t2 + 240 * 60_000 - 1
+        c4.append({
+            "t": bar4_t2, "T": bar4_end2,
+            "o": 50675.0, "h": 51500.0, "l": 50600.0, "c": 51440.0, "v": 200.0, "n": 50,
+        })
+        c15_2 = [{
+            "t": bar4_end2 - 15 * 60_000 + 1, "T": bar4_end2,
+            "o": 51200.0, "h": 51500.0, "l": 51100.0, "c": 51440.0, "v": 50.0, "n": 10,
+        }]
+        bot.manage_position(s, c15_2, 51440.0, {"candles_4h": c4, "atr": 100.0}, funding=0.0, now_s=bar4_end2 // 1000)
+        self.assertTrue(s["position"]["runner_floor_active"])
+        self.assertGreaterEqual(s["position"]["stop_price"], 50450.0)
+
 
 if __name__ == "__main__":
     unittest.main()
