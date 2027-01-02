@@ -1,10 +1,10 @@
 {
-  "build": "BTC_PAPER_V21_0_APEX_2026-12-31",
-  "generated_at": "2027-01-02T12:30:53.182538+00:00",
+  "build": "BTC_PAPER_V22_0_OMEGA_2027-01-02",
+  "generated_at": "2027-01-02T12:42:50.111005+00:00",
   "market_status": "OK",
-  "price": 47015.5,
-  "funding_rate": 5.3401e-06,
-  "funding_rate_pct": 0.00053401,
+  "price": 46950.5,
+  "funding_rate": 5.9209e-06,
+  "funding_rate_pct": 0.0005920900000000001,
   "initial_equity": 1000.0,
   "equity": 1000.0,
   "marked_equity": 1000.0,
@@ -30,7 +30,7 @@
     "trend_1h": "DOWN",
     "trend_4h": "DOWN",
     "trend_1d": "DOWN",
-    "timestamp": "2027-01-02T12:30:53.182438+00:00",
+    "timestamp": "2027-01-02T12:42:50.110889+00:00",
     "reference_price": 47058.0,
     "previous_close": 47179.0,
     "reasons": [
@@ -72,7 +72,7 @@
     "structure_bias": "UP",
     "support": 47000.0,
     "resistance": 47282.0,
-    "premium": -0.0003401288,
+    "premium": -0.0004045135,
     "setup": null,
     "score_breakdown": {},
     "apex": {
@@ -88,10 +88,20 @@
       "atr_4h_sma50": 844.3752882006162,
       "atr_expanding": false,
       "er10_4h": 0.6246065808297568,
-      "funding": 5.3401e-06,
+      "funding": 5.9209e-06,
+      "cross_asset": {
+        "enabled": true,
+        "available": 2,
+        "directions": {
+          "ETH": "UP",
+          "SOL": "DOWN"
+        },
+        "long_ok": true,
+        "short_ok": true
+      },
       "ready": true
     },
-    "entry_status": "WAIT [V21 APEX]（1d=DOWN / 4h Don55 46384-51750 / ATR拡張=OFF / ER10=0.62）",
+    "entry_status": "WAIT [V22 OMEGA]（1d=DOWN / 4h Don55 46384-51750 / ATR拡張=OFF / ER10=0.62 / ETH=UP SOL=DOWN）",
     "evaluation_notes": [
       "H/LONG: 日足マクロ不一致（1d=DOWN）",
       "H/SHORT: 4h ATR未拡張（ATR<=SMA50）"
@@ -29902,12 +29912,6 @@
   ],
   "equity_history": [
     {
-      "timestamp": "2026-12-23T11:45:35.772382+00:00",
-      "equity": 781.4130477890471,
-      "marked_equity": 781.4130477890471,
-      "price": 47167.5
-    },
-    {
       "timestamp": "2026-12-23T12:00:55.275442+00:00",
       "equity": 781.4130477890471,
       "marked_equity": 781.4130477890471,
@@ -35900,6 +35904,12 @@
       "equity": 1000.0,
       "marked_equity": 1000.0,
       "price": 47015.5
+    },
+    {
+      "timestamp": "2027-01-02T12:42:50.110992+00:00",
+      "equity": 1000.0,
+      "marked_equity": 1000.0,
+      "price": 46950.5
     }
   ],
   "events": [
@@ -36794,9 +36804,18 @@
     "apex_er_min": 0.3,
     "apex_sl_hard_cap_pct": 1.6,
     "apex_exit_donchian": 20,
-    "apex_exit_chandelier_atr": 3.2,
+    "apex_exit_chandelier_atr": 3.6,
     "apex_early_inval_4h_bars": 4,
-    "apex_be_at_r": 1.3,
+    "apex_be_at_r": 1.8,
+    "apex_close_floor_arm_r": 3.0,
+    "apex_close_floor_lock_r": 1.0,
+    "apex_cross_asset_enabled": true,
+    "apex_cross_coins": [
+      "ETH",
+      "SOL"
+    ],
+    "apex_vol_target_risk_pct": 18.0,
+    "apex_vol_target_dd_threshold": 15.0,
     "copy_traders": 3,
     "copy_follow_source_exit": true,
     "consensus_traders": 10,
@@ -36889,7 +36908,7 @@
     "short_ratio": 1.0,
     "enabled_pool": 1,
     "valid": false,
-    "updated_ts": 1798893052,
+    "updated_ts": 1798893769,
     "traders": [
       {
         "address": "0xe6ccc91418221ea04c4dac609b0eaee7f34ef79d",
@@ -38242,7 +38261,7 @@
       }
     ],
     "last_error": null,
-    "updated_at": "2027-01-02T12:30:53.111665+00:00"
+    "updated_at": "2027-01-02T12:42:50.028241+00:00"
   },
   "risk_monitor": {
     "note": "リスク上限はShadow測定のみ（本隊の見送り・サイズ変更は行わない）。variant_equityは決済ベース近似で、見送りによる後続トレードのサイズ変化は再現しない。",
@@ -38633,9 +38652,9 @@
   },
   "entry_funnel": {
     "started_at": "2026-11-20T04:00:51.583397+00:00",
-    "cycles_evaluated": 4282,
+    "cycles_evaluated": 4283,
     "context_cycles": {
-      "flat": 3563,
+      "flat": 3564,
       "position_open": 719,
       "event_blocked": 94,
       "dd_band_10": 725,
@@ -38756,7 +38775,7 @@
         "gate_rejected": {
           "score": 0,
           "cost": 0,
-          "other": 202
+          "other": 204
         },
         "selected": 0,
         "blocked": {
@@ -42501,7 +42520,7 @@
     "last_error": null
   },
   "chart": {
-    "generated_at": "2027-01-02T12:30:54Z",
+    "generated_at": "2027-01-02T12:42:51Z",
     "source": "Hyperliquid candleSnapshot",
     "timeframes": {
       "1h": {
@@ -43553,8 +43572,8 @@
             1798891200,
             47155.0,
             47219.0,
-            46981.0,
-            47028.0
+            46922.0,
+            46954.0
           ]
         ],
         "lines": {
@@ -44638,8 +44657,8 @@
             1798891200,
             47155.0,
             47219.0,
-            46981.0,
-            47028.0
+            46922.0,
+            46954.0
           ]
         ],
         "lines": {
@@ -45736,7 +45755,7 @@
             47360.0,
             47375.0,
             46384.0,
-            47028.0
+            46954.0
           ]
         ],
         "lines": {
@@ -46821,7 +46840,7 @@
             49992.0,
             51750.0,
             46384.0,
-            47028.0
+            46954.0
           ]
         ],
         "lines": {
@@ -47485,7 +47504,7 @@
             47360.0,
             47375.0,
             46384.0,
-            47028.0
+            46954.0
           ]
         ],
         "lines": {
